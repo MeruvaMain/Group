@@ -8,14 +8,15 @@ Trang tĩnh thuần HTML/CSS/JS, deploy trên Netlify tại [meruva.vn](https://
 | Thư mục / file | Nội dung |
 |---|---|
 | `index.html`, `meruva.css`, `meruva.js` | Trang chủ + core style/script |
-| `meruva-tokens.css`, `meruva-shared.*` | Design token và thành phần dùng chung |
+| `meruva-tokens.css` | Bảng màu duy nhất của toàn site |
+| `meruva-shared.*`, `meruva_lang.js` | Hệ cũ — giờ chỉ còn Vemil dùng |
 | `meruva_lang.js`, `home-lang.js` | Chuỗi đa ngôn ngữ (VI / EN / JA) |
 | `Meruva3D/` | Nhánh Thiết kế & 3D |
 | `MeruvaB2B/` — `MeruvaB2B/Vemil/` | Nhánh B2B và dự án Vemil |
 | `MeruvaCard/` | Nhánh Card |
 | `MeruvaKitchen/` | Nhánh Kitchen (gộp từ Coffee + Bakery) |
 | `MeruvaStay/` | Nhánh Stay |
-| `MeruvaNews/` | Trang tin + `build.js` sinh HTML tĩnh từ Supabase |
+| `MeruvaNews/` | Trang tin + `build.js` sinh HTML tĩnh từ Supabase, đồng thời chèn 3 tin mới nhất vào mục **Tin mới** của `index.html` (giữa hai mốc `NEWS:START` / `NEWS:END`) |
 | `admin/` | Trang quản trị nội bộ (chạy cục bộ, Netlify chặn publish) |
 | `demo/` | Bản demo sản phẩm dựng riêng cho khách |
 | `og/` | Ảnh Open Graph từng nhánh |

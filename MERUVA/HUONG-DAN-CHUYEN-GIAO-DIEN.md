@@ -2,7 +2,14 @@
 
 Tài liệu mô tả — không chứa mã. Dùng để đọc trước và trong lúc làm từng trang.
 
-Bốn trang chưa chuyển: **B2B · News · Stay · Card**.
+> **Trạng thái (11/2026): ĐÃ CHUYỂN XONG cả bốn trang.** Mọi trang MERUVA
+> giờ nạp `meruva-tokens.css → meruva.css + meruva.js`; `meruva-legacy.css`
+> đã xoá. Bản dịch của Stay và Card tách ra `MeruvaStay/stay-lang.js`,
+> `MeruvaCard/card-lang.js`. Màu nhánh theo khoá accent của bài báo chỉ
+> còn khai ở MỘT nơi: class `.ac-*` trong `meruva.css`. Tài liệu bên dưới
+> giữ lại làm hồ sơ quyết định và danh sách kiểm.
+
+Bốn trang (lúc viết tài liệu) chưa chuyển: **B2B · News · Stay · Card**.
 Ba trang đã chuyển xong làm mẫu tham chiếu: **index · Kitchen · Thiết kế**.
 
 ---

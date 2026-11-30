@@ -8,11 +8,10 @@
 
    ─────────────────────────────────────────────────────────────
    THỨ TỰ NẠP
-     Trang mới  (index · Kitchen · Thiết kế)
+     Mọi trang MERUVA (index · Kitchen · Thiết kế · B2B · Stay · Card · News)
          meruva-tokens.css  →  meruva.css        + meruva.js
-     Trang cũ   (Stay · Card · News)
-         meruva-shared.css  →  meruva-tokens.css →  meruva-legacy.css
-     Vemil dùng bảng màu riêng (vemil-tokens.css).
+     Vemil (đối tác) dùng bảng màu riêng (vemil-tokens.css) và vẫn chạy
+     trên meruva-shared.css / meruva-shared.js / meruva_lang.js.
 
    Bảng màu KHÔNG khai báo ở đây — nó nằm trong meruva-tokens.css.
    Một nguồn màu duy nhất: đổi ở đó là cả site đổi theo.

@@ -4,15 +4,13 @@
    ĐÂY LÀ NƠI DUY NHẤT KHAI BÁO MÀU CHO TOÀN SITE.
    Muốn đổi tông cả website: sửa file này, không sửa chỗ nào khác.
 
-   Thứ tự nạp:
-     Trang mới  (index, Kitchen, Thiết kế)
+   Thứ tự nạp — MỌI trang MERUVA (index, Kitchen, Thiết kế, B2B,
+   Stay, Card, News):
        meruva-tokens.css → meruva.css          + meruva.js
-     Trang cũ   (Stay, Card, News)
-       meruva-shared.css → meruva-tokens.css → meruva-legacy.css
      Vemil dùng bảng riêng (vemil-tokens.css), không nạp file này.
 
-   Toàn bộ giao diện mới nằm trong MỘT file meruva.css.
-   Lớp tương thích cho hệ cũ tách riêng ở meruva-legacy.css.
+   Toàn bộ giao diện nằm trong MỘT file meruva.css. Lớp tương thích
+   meruva-legacy.css đã xoá khi Stay, Card, News chuyển sang hệ mới.
    ═══════════════════════════════════════════════════════════════ */
 :root{
   /* bề mặt: giấy (nền trang) < trắng (thẻ nổi) < giấy-2 (lõm/hover)
