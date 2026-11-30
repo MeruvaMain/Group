@@ -582,6 +582,51 @@
   }
 
 
+  /* ── TIN MỚI (trang chủ) ──────────────────────
+     build.js chèn #news-data (3 bài mới nhất, đủ 3 ngôn ngữ) và thẻ
+     tĩnh tiếng Việt. Ở đây chỉ vẽ lại theo ngôn ngữ đang chọn và điền
+     dải tin trên cùng. Thiếu dữ liệu thì giữ nguyên thẻ tĩnh. */
+  function initNews() {
+    var src = document.getElementById('news-data'); if (!src) return;
+    var data; try { data = JSON.parse(src.textContent); } catch (e) { return; }
+    var grid = document.getElementById('newsGrid'),
+        tick = document.getElementById('newsTick'),
+        all = document.getElementById('newsAll');
+    var FILE = { vi: 'Main_news.html', en: 'Main_news.en.html', ja: 'Main_news.ja.html' };
+    var FRESH = 30 * 864e5;   /* bài trong 30 ngày gần nhất được gắn nhãn "Mới" */
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function cls(a) { return /^[\w-]+$/.test(a) ? a : 'news'; }
+
+    function render() {
+      var L = dict(currentLang), items = data[currentLang] || data.vi || [];
+      var allUrl = 'MeruvaNews/' + (FILE[currentLang] || FILE.vi);
+      if (all) all.href = allUrl;
+      if (grid && items.length) {
+        grid.innerHTML = items.map(function (it, i) {
+          var fresh = it.dateISO && (Date.now() - new Date(it.dateISO + 'T00:00:00')) < FRESH;
+          return '<a class="nw-card' + (i === 0 ? ' nw-lead' : '') + ' ac-' + cls(it.accent) + '" href="' + esc(it.url) + '">' +
+            '<span class="nw-meta"><span class="nw-br">' + esc(it.brand) + '</span>' +
+            '<time datetime="' + esc(it.dateISO) + '">' + esc(it.date) + '</time></span>' +
+            (fresh ? '<span class="nw-badge">' + esc(L.news_tick_k || 'Mới') + '</span>' : '') +
+            '<span class="nw-t">' + esc(it.title) + '</span>' +
+            '<span class="nw-x">' + esc(it.excerpt) + '</span></a>';
+        }).join('');
+      }
+      if (tick && items[0]) {
+        var a = tick.querySelector('a'), t = tick.querySelector('.t');
+        a.href = items[0].url;
+        t.removeAttribute('data-i18n');
+        t.textContent = items[0].brand + ' — ' + items[0].title;
+      }
+    }
+    render();
+    document.addEventListener('meruva:lang', render);
+  }
+
   /* ── LƯỚI AN TOÀN CHO MÀN CHỜ ─────────────────
      Màn chờ (.ldr) vốn tự tắt bằng CSS. Nhưng khi trang được mở ở
      TAB NỀN, trình duyệt tạm dừng hoạt ảnh CSS — màn chờ sẽ đứng
@@ -603,7 +648,7 @@
     initReveal(); initHeader(); initNav(); initRows(); initCount();
     initForm(); initBookButtons();
     /* trang chủ — tự bỏ qua nếu không có markup */
-    initDiagram(); initWorks(); initQuestionBank(); initSignals(); initRoad();
+    initDiagram(); initWorks(); initQuestionBank(); initSignals(); initRoad(); initNews();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();

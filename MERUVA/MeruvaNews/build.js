@@ -204,17 +204,17 @@ function buildHreflang(board){
   return links.join('\n');
 }
 
-/* ── bộ chuyển ngôn ngữ (điều hướng giữa các file) ─────────── */
+/* ── bộ chuyển ngôn ngữ (điều hướng giữa các file) ─────────
+   Mỗi ngôn ngữ là một trang riêng nên nút là <a> thật — Google đi
+   theo được, và không cần JS. Class lang-btn/lang-active khớp
+   meruva.css như mọi trang khác. */
 function buildLangSwitcher(board, current){
   const label = { vi:'VI', en:'EN', ja:'JA' };
-  const parts = [];
-  board.languages.forEach((l, i) => {
-    if (i) parts.push('      <span class="lang-sep"></span>');
+  return board.languages.map(l => {
     const active = l===current ? ' lang-active' : '';
-    parts.push('      <button class="lang-btn'+active+'" data-lang="'+l+
-      '" onclick="location.href=\''+fileFor(board,l)+'\'">'+label[l]+'</button>');
-  });
-  return parts.join('\n');
+    return '        <a class="lang-btn'+active+'" data-lang="'+l+'" hreflang="'+l+
+      '" href="'+fileFor(board,l)+'"'+(l===current?' aria-current="page"':'')+'>'+label[l]+'</a>';
+  }).join('\n');
 }
 
 /* ── JSON-LD tĩnh (Blog + từng BlogPosting + Breadcrumb) ───── */
@@ -292,7 +292,11 @@ function buildBoard(slug, template, dbPosts){
       '%FOOTER_HTML%':   I.footerHtml,
       '%CLOSE_LABEL%':   esc(I.closeLabel),
       '%LANG_SWITCHER%': buildLangSwitcher(board, lang),
-      '%POSTS%':         buildPosts(posts, lang)
+      '%POSTS%':         buildPosts(posts, lang),
+      '%UI_JSON%':       JSON.stringify(I.ui || {}).replace(/</g, '\\u003c'),
+      '%NAV_ALL%':       esc((I.ui || {}).navAll || 'News'),
+      '%NAV_HOME%':      esc((I.ui || {}).navHome || 'Home'),
+      '%BRAND_SUB%':     esc((I.ui || {}).brandSub || 'News')
     };
     Object.keys(map).forEach(k => { html = replaceAll(html, k, map[k]); });
 
@@ -303,6 +307,58 @@ function buildBoard(slug, template, dbPosts){
     const note = missing ? '  ⚠ '+missing+' bài chưa dịch (tạm dùng tiếng Việt)' : '';
     console.log('   ✓ '+path.relative(ROOT, outPath)+note);
   });
+  return { slug, board, posts };
+}
+
+/* ── TIN MỚI TRÊN TRANG CHỦ ────────────────────────────────────
+   Lấy HOME_COUNT bài mới nhất của bảng tin chính, chèn vào index.html
+   giữa hai mốc <!-- NEWS:START --> … <!-- NEWS:END -->:
+     • thẻ bài tĩnh tiếng Việt  → Google đọc được, chạy cả khi tắt JS
+     • khối JSON 3 ngôn ngữ      → meruva.js vẽ lại khi khách đổi ngôn ngữ
+   Netlify chạy build.js mỗi lần deploy nên trang chủ luôn khớp bài mới. */
+const HOME_FILE  = path.join(ROOT, '..', 'index.html');
+const HOME_BOARD = 'tin-tong-hop';
+const HOME_COUNT = 3;
+
+function homeItems(res, lang){
+  return res.posts.slice(0, HOME_COUNT).map(p => {
+    const d = pick(p, lang), m = p.meta;
+    return { id: m.id, title: d.title, excerpt: d.excerpt, date: m.date || '',
+      dateISO: m.dateiso || '', brand: m.brand || 'MERUVA', accent: m.accent || 'news',
+      tag: d.tag || '', url: 'MeruvaNews/' + fileFor(res.board, lang) + '#' + m.id };
+  });
+}
+
+function homeCard(it, i){
+  return '        <a class="nw-card'+(i===0?' nw-lead':'')+' ac-'+esc(it.accent)+'" href="'+esc(it.url)+'">\n' +
+    '          <span class="nw-meta"><span class="nw-br">'+esc(it.brand)+'</span>' +
+      '<time datetime="'+esc(it.dateISO)+'">'+esc(it.date)+'</time></span>\n' +
+    '          <span class="nw-t">'+esc(it.title)+'</span>\n' +
+    '          <span class="nw-x">'+esc(it.excerpt)+'</span>\n' +
+    '        </a>';
+}
+
+function injectHome(res){
+  if (!res || !fs.existsSync(HOME_FILE)) return;
+  let html = fs.readFileSync(HOME_FILE, 'utf8');
+  const A = '<!-- NEWS:START -->', B = '<!-- NEWS:END -->';
+  const a = html.indexOf(A), b = html.indexOf(B);
+  if (a < 0 || b < a){ console.log('⚠ index.html thiếu mốc NEWS:START/END — bỏ qua tin trang chủ'); return; }
+  const nl = html.indexOf('\r\n') >= 0 ? '\r\n' : '\n';
+  const data = {};
+  res.board.languages.forEach(l => { data[l] = homeItems(res, l); });
+  const block = [
+    A,
+    '      <script type="application/json" id="news-data">' +
+      JSON.stringify(data).replace(/</g, '\\u003c') + '</script>',
+    '      <div class="nw-grid" id="newsGrid">',
+    homeItems(res, 'vi').map(homeCard).join('\n'),
+    '      </div>',
+    '      ' + B
+  ].join('\n').split('\n').join(nl);
+  html = html.slice(0, a) + block + html.slice(b + B.length);
+  fs.writeFileSync(HOME_FILE, html, 'utf8');
+  console.log('\n🏠 Trang chủ: đã cập nhật ' + data.vi.length + ' tin mới nhất');
 }
 
 /* ── chạy toàn bộ ──────────────────────────────────────────── */
@@ -314,7 +370,8 @@ async function main(){
   if (!boards.length){ console.log('Không tìm thấy bảng tin nào trong content/'); return; }
   const dbPosts = await fetchDbPosts();
   console.log('☁ Bài đã xuất bản từ database: ' + dbPosts.length);
-  boards.forEach(slug => buildBoard(slug, template, dbPosts));
+  const results = boards.map(slug => buildBoard(slug, template, dbPosts));
+  injectHome(results.find(r => r && r.slug === HOME_BOARD));
   console.log('\n✅ Xong. Đã sinh HTML tĩnh cho '+boards.length+' bảng tin.\n');
 }
 main();

@@ -33,6 +33,7 @@ vi: {
 
   brand_sub: 'Consulting · AI &amp; ROI',
   nav_signs: 'Dấu hiệu', nav_how: 'Cách làm', nav_work: 'Sản phẩm',
+  nav_news: 'Tin mới', news_lbl: 'Tin mới', news_h2: 'Có gì mới ở MERUVA tuần này.', news_all: 'Xem tất cả tin →', news_tick_k: 'Mới', news_tick_t: 'Xem có gì mới ở MERUVA',
   nav_faq: 'Câu hỏi', nav_svc: 'Dịch vụ', nav_book: 'Đặt lịch',
   aria_burger: 'Mở menu', aria_road: 'Các bước trong lộ trình', aria_branches: 'Các nhánh của MERUVA',
 
@@ -290,6 +291,7 @@ en: {
 
   brand_sub: 'Consulting · AI &amp; ROI',
   nav_signs: 'Signs', nav_how: 'Method', nav_work: 'Work',
+  nav_news: 'News', news_lbl: 'Latest', news_h2: 'What\'s new at MERUVA this week.', news_all: 'See all news →', news_tick_k: 'New', news_tick_t: 'See what\'s new at MERUVA',
   nav_faq: 'Questions', nav_svc: 'Services', nav_book: 'Book',
   aria_burger: 'Open menu', aria_road: 'Roadmap steps', aria_branches: 'MERUVA branches',
 
@@ -533,6 +535,7 @@ ja: {
 
   brand_sub: 'Consulting · AI &amp; ROI',
   nav_signs: '兆候', nav_how: '進め方', nav_work: '制作物',
+  nav_news: '新着', news_lbl: '新着情報', news_h2: '今週のMERUVA、新しいこと。', news_all: 'すべてのニュース →', news_tick_k: '新着', news_tick_t: 'MERUVAの新着を見る',
   nav_faq: 'よくある質問', nav_svc: 'サービス', nav_book: '予約',
   aria_burger: 'メニューを開く', aria_road: 'ロードマップの各段階', aria_branches: 'MERUVAの事業一覧',
 

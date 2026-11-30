@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <!-- ╔══════════════════════════════════════════════════════════════╗
-     ║  FILE NÀY ĐƯỢC SINH TỰ ĐỘNG bởi build.js — ĐỪNG SỬA TRỰC TIẾP ║
-     ║  Sửa nội dung trong  content/<bảng-tin>/posts/*.post          ║
-     ║  rồi chạy:  node build.js                                     ║
+     ║  KHUÔN TRANG BÁO — build.js đọc file này để sinh              ║
+     ║  Main_news.html / .en.html / .ja.html                         ║
+     ║  Sửa giao diện Ở ĐÂY, rồi chạy:  node MeruvaNews/build.js     ║
+     ║  Sửa thẳng vào 3 file sinh ra sẽ bị ghi đè ở lần deploy sau.  ║
      ╚══════════════════════════════════════════════════════════════╝ -->
 <html lang="ja">
 <head>
@@ -40,24 +41,17 @@ gtag('config', 'G-FTTBTTNR0R');
 <link rel="alternate" hreflang="ja" href="https://meruva.vn/MeruvaNews/Main_news.ja.html">
 <link rel="alternate" hreflang="x-default" href="https://meruva.vn/MeruvaNews/Main_news.html">
 
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Mot request duy nhat cho ca 3 ho font dang dung tren trang nay.
-     Truoc day tach lam 2 lan goi Google Fonts (Cormorant+Inter nap luoi,
-     Archivo chan hien thi) — tuc 2 vong mang. Da bo IBM Plex Mono vi
-     khong trang he cu nao dung toi no. -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700;800&display=swap">
-<link rel="manifest" href="../manifest.json">
-<link rel="stylesheet" href="../meruva-shared.css?v=6">
-<!-- He v2 (chi token): nap SAU shared.css de anh xa bang mau cu sang
-     bang giay-muc-an son. Phai nam trong template — build.js sinh lai
-     Main_news.*.html moi lan deploy nen sua tay vao file sinh ra se mat. -->
+<link rel="manifest" href="/manifest.json">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Cormorant+Garamond:wght@700&display=swap">
 <link rel="stylesheet" href="../meruva-tokens.css?v=4">
-<link rel="stylesheet" href="../meruva-legacy.css?v=2">
-<link rel="stylesheet" href="Main_news.css?v=5">
+<link rel="stylesheet" href="../meruva.css?v=11">
+<link rel="stylesheet" href="Main_news.css?v=6">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Blog","name":"MERUVA News","description":"MERUVAエコシステムの週刊ニュース＆日記。","url":"https://meruva.vn/MeruvaNews/Main_news.ja.html","inLanguage":"ja","blogPost":[{"@type":"BlogPosting","headline":"なぜ私たちは一釜ずつゆっくり焙煎するのか","datePublished":"2026-06-18","description":"速い焙煎は便利ですが、香りの層を失います。一釜14分、そしてMERUVAが急がない理由の物語。","inLanguage":"ja","url":"https://meruva.vn/MeruvaNews/Main_news.ja.html#coffee-rang-cham","image":"https://meruva.vn/og/og-news.png","author":{"@type":"Person","name":"Phạm Duy Kha (Bin)"},"publisher":{"@type":"Organization","name":"MERUVA","logo":{"@type":"ImageObject","url":"https://meruva.vn/logo-full.png"}}},{"@type":"BlogPosting","headline":"クアンチュン通り沿いの9つのスタジオが完成","datePublished":"2026-06-18","description":"17㎡ · 21㎡ · 24㎡ — 独立型、設備完備、早期予約特典あり。「頂から」暮らす住まい。","inLanguage":"ja","url":"https://meruva.vn/MeruvaNews/Main_news.ja.html#stay-9-studio","image":"https://meruva.vn/og/og-news.png","author":{"@type":"Person","name":"Phạm Duy Kha (Bin)"},"publisher":{"@type":"Organization","name":"MERUVA","logo":{"@type":"ImageObject","url":"https://meruva.vn/logo-full.png"}}},{"@type":"BlogPosting","headline":"「売り切れたら、それで終わり」— 数量限定という哲学","datePublished":"2026-06-11","description":"なぜMERUVAは売り続けるために焼きすぎないのか。朝7時のクロワッサンと、妥協しない新鮮さの物語。","inLanguage":"ja","url":"https://meruva.vn/MeruvaNews/Main_news.ja.html#bakery-het-la-het","image":"https://meruva.vn/og/og-news.png","author":{"@type":"Person","name":"Phạm Duy Kha (Bin)"},"publisher":{"@type":"Organization","name":"MERUVA","logo":{"@type":"ImageObject","url":"https://meruva.vn/logo-full.png"}}},{"@type":"BlogPosting","headline":"ベトナムのフリーランスのためのパーソナルシステム","datePublished":"2026-06-11","description":"ワークフロー、自動化、パーソナルブランディング — すべてを一度のコンサルティングで。ベトナム初のこの種のサービス。","inLanguage":"ja","url":"https://meruva.vn/MeruvaNews/Main_news.ja.html#service-freelancer","image":"https://meruva.vn/og/og-news.png","author":{"@type":"Person","name":"Phạm Duy Kha (Bin)"},"publisher":{"@type":"Organization","name":"MERUVA","logo":{"@type":"ImageObject","url":"https://meruva.vn/logo-full.png"}}},{"@type":"BlogPosting","headline":"アイデアから実物へ、3〜5日で","datePublished":"2026-06-04","description":"ブランディング、3Dビジュアライゼーション、3Dプリント（PLA、PETG、レジン）。ひとつのプロセス、6つのステップ、手に取れる成果。","inLanguage":"ja","url":"https://meruva.vn/MeruvaNews/Main_news.ja.html#3d-y-tuong-thanh-vat","image":"https://meruva.vn/og/og-news.png","author":{"@type":"Person","name":"Phạm Duy Kha (Bin)"},"publisher":{"@type":"Organization","name":"MERUVA","logo":{"@type":"ImageObject","url":"https://meruva.vn/logo-full.png"}}},{"@type":"BlogPosting","headline":"早期登録の方へ、Peak会員が無料","datePublished":"2026-06-04","description":"一枚のカードがエコシステムのすべての扉を開く — ポイント、最大15%オフ、限定イベント。2026年9月1日まで無料。","inLanguage":"ja","url":"https://meruva.vn/MeruvaNews/Main_news.ja.html#card-peak-mien-phi","image":"https://meruva.vn/og/og-news.png","author":{"@type":"Person","name":"Phạm Duy Kha (Bin)"},"publisher":{"@type":"Organization","name":"MERUVA","logo":{"@type":"ImageObject","url":"https://meruva.vn/logo-full.png"}}}]}
@@ -67,7 +61,7 @@ gtag('config', 'G-FTTBTTNR0R');
 </script>
 <link rel="stylesheet" href="../meruva-loader.css?v=1">
 </head>
-<body class="subpage">
+<body>
 
 <div class="ldr" aria-hidden="true">
   <div class="ldr-in">
@@ -77,43 +71,53 @@ gtag('config', 'G-FTTBTTNR0R');
   </div>
 </div>
 
-<div id="cursor"></div>
-<div id="cursor-ring"></div>
-<div id="lang-overlay"></div>
-<div id="read-progress"></div>
+<div id="bar"></div>
 
-<img class="wm" src="../logo-mark.png" alt="" aria-hidden="true">
-
-<nav id="nav">
-  <a href="../index.html" class="logo-wrap">
-    <img class="logo-mark" src="../logo-mark.png" alt="MERUVA">
-    <div class="logo-text">MERUVA</div>
-  </a>
-  <div class="nav-right">
-    <div class="lang-switcher">
-      <button class="lang-btn" data-lang="vi" onclick="location.href='Main_news.html'">VI</button>
-      <span class="lang-sep"></span>
-      <button class="lang-btn" data-lang="en" onclick="location.href='Main_news.en.html'">EN</button>
-      <span class="lang-sep"></span>
-      <button class="lang-btn lang-active" data-lang="ja" onclick="location.href='Main_news.ja.html'">JA</button>
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="../index.html">
+      <img src="../logo-mark-96.png" alt="MERUVA" width="32" height="32">
+      <span><b>MERUVA</b><i>News · 新着</i></span>
+    </a>
+    <nav class="hdr-nav" id="nav">
+      <a href="#bai-viet">すべての記事</a>
+      <a href="../index.html">ホーム</a>
+    </nav>
+    <div class="hdr-right">
+      <div class="langs">
+        <a class="lang-btn" data-lang="vi" hreflang="vi" href="Main_news.html">VI</a>
+        <a class="lang-btn" data-lang="en" hreflang="en" href="Main_news.en.html">EN</a>
+        <a class="lang-btn lang-active" data-lang="ja" hreflang="ja" href="Main_news.ja.html" aria-current="page">JA</a>
+      </div>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </div>
-</nav>
+</header>
 
-<div id="floating-back"><a href="../index.html">← エコシステム</a></div>
+<main>
 
-<div class="jr-wrap">
+  <!-- ════ ĐẦU TRANG ════ -->
+  <section class="nw-hero">
+    <div class="wrap">
+      <a class="back rv" href="../index.html">ホーム</a>
+      <p class="lbl rv">MERUVA News · ジャーナル</p>
+      <h1 class="rv">エコシステム<em>日記</em></h1>
+      <p class="lead rv">毎週、MERUVAの内側からひとつの断面を。コーヒー、ベーカリー、スタジオ、コンサルティング、デザインの舞台裏。<em>"From the summit, we serve"</em> の精神を、実際のストーリーで綴ります。</p>
+    </div>
+  </section>
 
-  <!-- ════ HEADER ════ -->
-  <header class="jr-head">
-    <div class="jr-kicker">MERUVA News · ジャーナル</div>
-    <h1 class="jr-title">エコシステム<em>日記</em></h1>
-    <p class="jr-intro">毎週、MERUVAの内側からひとつの断面を。コーヒー、ベーカリー、スタジオ、コンサルティング、デザインの舞台裏。<em>"From the summit, we serve"</em> の精神を、実際のストーリーで綴ります。</p>
-  </header>
+  <!-- ════ BÀI MỚI NHẤT + DANH SÁCH — Main_news.js vẽ từ kho #posts ════ -->
+  <section class="nw-list blk-white" id="bai-viet">
+    <div class="wrap">
+      <div class="nw-feat rv" id="nwFeat"></div>
+      <div class="nw-bar rv" id="nwBar" role="group"></div>
+      <div class="jr-timeline" id="jrTimeline" aria-live="polite"></div>
+    </div>
+  </section>
 
-  <!-- ════ TIMELINE — tự render từ các bài bên dưới ════ -->
-  <section class="jr-timeline" id="jrTimeline"></section>
-</div>
+</main>
 
 <!-- ╔══════════════════════════════════════════════════════════════╗
      ║  KHO BÀI VIẾT (sinh tự động) — nội dung tĩnh cho Google index ║
@@ -207,30 +211,49 @@ gtag('config', 'G-FTTBTTNR0R');
 </div>
 <!-- ══════ HẾT KHO BÀI VIẾT ══════ -->
 
-<footer class="jr-foot">
-  <p>© 2026 MERUVA · From the summit, we serve. · <a href="../index.html">エコシステムへ戻る</a></p>
+<footer>
+  <div class="wrap f-in">
+    <div>
+      <div class="f-name">MERUVA</div>
+      <div class="f-tag">From the summit, we serve.</div>
+    </div>
+    <ul class="f-links">
+      <li><a href="#bai-viet">すべての記事</a></li>
+      <li><a href="../index.html">ホーム</a></li>
+      <li><a href="../MeruvaKitchen/MeruvaKitchen.html">Kitchen</a></li>
+      <li><a href="../MeruvaStay/MeruvaStay.html">Stay</a></li>
+      <li><a href="../MeruvaCard/MeruvaCard.html">Card</a></li>
+    </ul>
+    <div class="f-right">
+      <div class="f-copy">© 2026 MERUVA · From the summit, we serve.</div>
+    </div>
+  </div>
 </footer>
 
-<!-- ════ POPUP BÀI ĐĂNG — kính lỏng mờ ════ -->
+<!-- ════ HỘP ĐỌC BÀI ════
+     Mở tại chỗ, không chuyển trang — giữ nguyên vị trí đang lướt.
+     Nút đóng nằm NGOÀI vùng cuộn nên luôn thấy, kể cả giữa bài dài. -->
 <div id="article-overlay" class="art-overlay" aria-hidden="true">
   <article class="art-modal" role="dialog" aria-modal="true" aria-labelledby="artTitle">
-    <span class="art-accent" id="artAccent" aria-hidden="true"></span>
-    <button class="art-close" type="button" aria-label="記事を閉じる">✕</button>
+    <div class="art-top">
+      <span class="art-kicker" id="artKicker"></span>
+      <button class="art-close" type="button" aria-label="記事を閉じる">
+        <span aria-hidden="true">✕</span><span class="art-close-t">記事を閉じる</span>
+      </button>
+      <span class="art-prog" id="artProg" aria-hidden="true"></span>
+    </div>
     <div class="art-scroll">
-      <header class="art-head">
-        <div class="art-kicker" id="artKicker"></div>
-        <h2 class="art-title" id="artTitle"></h2>
-      </header>
+      <h2 class="art-title" id="artTitle"></h2>
       <div class="art-content" id="artContent"></div>
-      <footer class="art-foot" id="artFoot"></footer>
+      <div class="art-foot" id="artFoot"></div>
     </div>
   </article>
 </div>
 
+<script type="application/json" id="news-ui">{"brandSub":"News · 新着","navAll":"すべての記事","navHome":"ホーム","filterAria":"ブランド別に絞り込む","all":"すべて","latest":"最新","read":"読む","min":"分で読めます","share":"この記事を共有","copied":"リンクをコピーしました ✓","explore":"見る","empty":"このブランドの記事はまだありません。","count":"件","open":"記事を開く","branches":{"kitchen":"Kitchen","design":"デザイン","stay":"Stay","card":"Card","consult":"コンサル"}}</script>
 <!-- Đồng bộ ngôn ngữ toàn site theo ngôn ngữ của trang này -->
 <script>try{localStorage.setItem('meruva_lang','ja');}catch(e){}</script>
-<script src="../meruva_lang.js?v=6"></script>
-<script src="../meruva-shared.js?v=3"></script>
-<script src="Main_news.js?v=5"></script>
+<script src="../meruva.js?v=3"></script>
+<script src="Main_news.js?v=6"></script>
 </body>
 </html>

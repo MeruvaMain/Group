@@ -17,11 +17,34 @@
       "kicker": "MERUVA News · Báo",
       "titleHtml": "Nhật ký <em>hệ sinh thái</em>",
       "introHtml": "Mỗi tuần, một lát cắt từ bên trong MERUVA — chuyện hậu trường của cà phê, bánh, studio, tư vấn và thiết kế. Nơi tinh thần <em>\"From the summit, we serve\"</em> được kể bằng những câu chuyện thật.",
-      "backLabel": "← Hệ sinh thái",
-      "footerHtml": "© 2026 MERUVA · From the summit, we serve. · <a href=\"../index.html\">Quay lại Hệ sinh thái</a>",
+      "backLabel": "Trang chủ",
+      "footerHtml": "© 2026 MERUVA · From the summit, we serve.",
       "closeLabel": "Đóng bài đọc",
       "blogName": "MERUVA News",
-      "blogDesc": "Tin tức & nhật ký hằng tuần của hệ sinh thái MERUVA."
+      "blogDesc": "Tin tức & nhật ký hằng tuần của hệ sinh thái MERUVA.",
+      "ui": {
+        "brandSub": "News · Tin mới",
+        "navAll": "Tất cả bài",
+        "navHome": "Trang chủ",
+        "filterAria": "Lọc bài theo nhánh",
+        "all": "Tất cả",
+        "latest": "Mới nhất",
+        "read": "Đọc bài",
+        "min": "phút đọc",
+        "share": "Chia sẻ bài này",
+        "copied": "Đã copy link ✓",
+        "explore": "Khám phá",
+        "empty": "Chưa có bài nào ở nhánh này.",
+        "count": "bài",
+        "open": "Mở bài",
+        "branches": {
+          "kitchen": "Kitchen",
+          "design": "Thiết kế",
+          "stay": "Stay",
+          "card": "Card",
+          "consult": "Tư vấn"
+        }
+      }
     },
     "en": {
       "ogLocale": "en_US",
@@ -31,11 +54,34 @@
       "kicker": "MERUVA News · Journal",
       "titleHtml": "Ecosystem <em>journal</em>",
       "introHtml": "Each week, a slice from inside MERUVA — the behind-the-scenes of coffee, bakery, studios, consulting and design. Where the spirit of <em>\"From the summit, we serve\"</em> is told through real stories.",
-      "backLabel": "← Ecosystem",
-      "footerHtml": "© 2026 MERUVA · From the summit, we serve. · <a href=\"../index.html\">Back to the ecosystem</a>",
+      "backLabel": "Home",
+      "footerHtml": "© 2026 MERUVA · From the summit, we serve.",
       "closeLabel": "Close article",
       "blogName": "MERUVA News",
-      "blogDesc": "Weekly news & journal of the MERUVA ecosystem."
+      "blogDesc": "Weekly news & journal of the MERUVA ecosystem.",
+      "ui": {
+        "brandSub": "News · What's new",
+        "navAll": "All posts",
+        "navHome": "Home",
+        "filterAria": "Filter posts by branch",
+        "all": "All",
+        "latest": "Latest",
+        "read": "Read",
+        "min": "min read",
+        "share": "Share this post",
+        "copied": "Link copied ✓",
+        "explore": "Explore",
+        "empty": "No posts in this branch yet.",
+        "count": "posts",
+        "open": "Open post",
+        "branches": {
+          "kitchen": "Kitchen",
+          "design": "Design",
+          "stay": "Stay",
+          "card": "Card",
+          "consult": "Consulting"
+        }
+      }
     },
     "ja": {
       "ogLocale": "ja_JP",
@@ -45,11 +91,34 @@
       "kicker": "MERUVA News · ジャーナル",
       "titleHtml": "エコシステム<em>日記</em>",
       "introHtml": "毎週、MERUVAの内側からひとつの断面を。コーヒー、ベーカリー、スタジオ、コンサルティング、デザインの舞台裏。<em>\"From the summit, we serve\"</em> の精神を、実際のストーリーで綴ります。",
-      "backLabel": "← エコシステム",
-      "footerHtml": "© 2026 MERUVA · From the summit, we serve. · <a href=\"../index.html\">エコシステムへ戻る</a>",
+      "backLabel": "ホーム",
+      "footerHtml": "© 2026 MERUVA · From the summit, we serve.",
       "closeLabel": "記事を閉じる",
       "blogName": "MERUVA News",
-      "blogDesc": "MERUVAエコシステムの週刊ニュース＆日記。"
+      "blogDesc": "MERUVAエコシステムの週刊ニュース＆日記。",
+      "ui": {
+        "brandSub": "News · 新着",
+        "navAll": "すべての記事",
+        "navHome": "ホーム",
+        "filterAria": "ブランド別に絞り込む",
+        "all": "すべて",
+        "latest": "最新",
+        "read": "読む",
+        "min": "分で読めます",
+        "share": "この記事を共有",
+        "copied": "リンクをコピーしました ✓",
+        "explore": "見る",
+        "empty": "このブランドの記事はまだありません。",
+        "count": "件",
+        "open": "記事を開く",
+        "branches": {
+          "kitchen": "Kitchen",
+          "design": "デザイン",
+          "stay": "Stay",
+          "card": "Card",
+          "consult": "コンサル"
+        }
+      }
     }
   }
 }

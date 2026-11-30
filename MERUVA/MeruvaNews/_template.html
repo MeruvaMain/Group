@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <!-- ╔══════════════════════════════════════════════════════════════╗
-     ║  FILE NÀY ĐƯỢC SINH TỰ ĐỘNG bởi build.js — ĐỪNG SỬA TRỰC TIẾP ║
-     ║  Sửa nội dung trong  content/<bảng-tin>/posts/*.post          ║
-     ║  rồi chạy:  node build.js                                     ║
+     ║  KHUÔN TRANG BÁO — build.js đọc file này để sinh              ║
+     ║  Main_news.html / .en.html / .ja.html                         ║
+     ║  Sửa giao diện Ở ĐÂY, rồi chạy:  node MeruvaNews/build.js     ║
+     ║  Sửa thẳng vào 3 file sinh ra sẽ bị ghi đè ở lần deploy sau.  ║
      ╚══════════════════════════════════════════════════════════════╝ -->
 <html lang="%LANG%">
 <head>
@@ -37,29 +38,22 @@ gtag('config', 'G-FTTBTTNR0R');
 <meta name="twitter:image" content="%OG_IMAGE%">
 %HREFLANG%
 
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Mot request duy nhat cho ca 3 ho font dang dung tren trang nay.
-     Truoc day tach lam 2 lan goi Google Fonts (Cormorant+Inter nap luoi,
-     Archivo chan hien thi) — tuc 2 vong mang. Da bo IBM Plex Mono vi
-     khong trang he cu nao dung toi no. -->
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700;800&display=swap">
-<link rel="manifest" href="../manifest.json">
-<link rel="stylesheet" href="../meruva-shared.css?v=6">
-<!-- He v2 (chi token): nap SAU shared.css de anh xa bang mau cu sang
-     bang giay-muc-an son. Phai nam trong template — build.js sinh lai
-     Main_news.*.html moi lan deploy nen sua tay vao file sinh ra se mat. -->
+<link rel="manifest" href="/manifest.json">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Cormorant+Garamond:wght@700&display=swap">
 <link rel="stylesheet" href="../meruva-tokens.css?v=4">
-<link rel="stylesheet" href="../meruva-legacy.css?v=2">
-<link rel="stylesheet" href="Main_news.css?v=5">
+<link rel="stylesheet" href="../meruva.css?v=11">
+<link rel="stylesheet" href="Main_news.css?v=6">
 
 %JSONLD%
 <link rel="stylesheet" href="../meruva-loader.css?v=1">
 </head>
-<body class="subpage">
+<body>
 
 <div class="ldr" aria-hidden="true">
   <div class="ldr-in">
@@ -69,39 +63,51 @@ gtag('config', 'G-FTTBTTNR0R');
   </div>
 </div>
 
-<div id="cursor"></div>
-<div id="cursor-ring"></div>
-<div id="lang-overlay"></div>
-<div id="read-progress"></div>
+<div id="bar"></div>
 
-<img class="wm" src="../logo-mark.png" alt="" aria-hidden="true">
-
-<nav id="nav">
-  <a href="../index.html" class="logo-wrap">
-    <img class="logo-mark" src="../logo-mark.png" alt="MERUVA">
-    <div class="logo-text">MERUVA</div>
-  </a>
-  <div class="nav-right">
-    <div class="lang-switcher">
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="../index.html">
+      <img src="../logo-mark-96.png" alt="MERUVA" width="32" height="32">
+      <span><b>MERUVA</b><i>%BRAND_SUB%</i></span>
+    </a>
+    <nav class="hdr-nav" id="nav">
+      <a href="#bai-viet">%NAV_ALL%</a>
+      <a href="../index.html">%NAV_HOME%</a>
+    </nav>
+    <div class="hdr-right">
+      <div class="langs">
 %LANG_SWITCHER%
+      </div>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </div>
-</nav>
+</header>
 
-<div id="floating-back"><a href="../index.html">%BACK_LABEL%</a></div>
+<main>
 
-<div class="jr-wrap">
+  <!-- ════ ĐẦU TRANG ════ -->
+  <section class="nw-hero">
+    <div class="wrap">
+      <a class="back rv" href="../index.html">%BACK_LABEL%</a>
+      <p class="lbl rv">%KICKER%</p>
+      <h1 class="rv">%TITLE_HTML%</h1>
+      <p class="lead rv">%INTRO_HTML%</p>
+    </div>
+  </section>
 
-  <!-- ════ HEADER ════ -->
-  <header class="jr-head">
-    <div class="jr-kicker">%KICKER%</div>
-    <h1 class="jr-title">%TITLE_HTML%</h1>
-    <p class="jr-intro">%INTRO_HTML%</p>
-  </header>
+  <!-- ════ BÀI MỚI NHẤT + DANH SÁCH — Main_news.js vẽ từ kho #posts ════ -->
+  <section class="nw-list blk-white" id="bai-viet">
+    <div class="wrap">
+      <div class="nw-feat rv" id="nwFeat"></div>
+      <div class="nw-bar rv" id="nwBar" role="group"></div>
+      <div class="jr-timeline" id="jrTimeline" aria-live="polite"></div>
+    </div>
+  </section>
 
-  <!-- ════ TIMELINE — tự render từ các bài bên dưới ════ -->
-  <section class="jr-timeline" id="jrTimeline"></section>
-</div>
+</main>
 
 <!-- ╔══════════════════════════════════════════════════════════════╗
      ║  KHO BÀI VIẾT (sinh tự động) — nội dung tĩnh cho Google index ║
@@ -112,30 +118,49 @@ gtag('config', 'G-FTTBTTNR0R');
 </div>
 <!-- ══════ HẾT KHO BÀI VIẾT ══════ -->
 
-<footer class="jr-foot">
-  <p>%FOOTER_HTML%</p>
+<footer>
+  <div class="wrap f-in">
+    <div>
+      <div class="f-name">MERUVA</div>
+      <div class="f-tag">From the summit, we serve.</div>
+    </div>
+    <ul class="f-links">
+      <li><a href="#bai-viet">%NAV_ALL%</a></li>
+      <li><a href="../index.html">%NAV_HOME%</a></li>
+      <li><a href="../MeruvaKitchen/MeruvaKitchen.html">Kitchen</a></li>
+      <li><a href="../MeruvaStay/MeruvaStay.html">Stay</a></li>
+      <li><a href="../MeruvaCard/MeruvaCard.html">Card</a></li>
+    </ul>
+    <div class="f-right">
+      <div class="f-copy">%FOOTER_HTML%</div>
+    </div>
+  </div>
 </footer>
 
-<!-- ════ POPUP BÀI ĐĂNG — kính lỏng mờ ════ -->
+<!-- ════ HỘP ĐỌC BÀI ════
+     Mở tại chỗ, không chuyển trang — giữ nguyên vị trí đang lướt.
+     Nút đóng nằm NGOÀI vùng cuộn nên luôn thấy, kể cả giữa bài dài. -->
 <div id="article-overlay" class="art-overlay" aria-hidden="true">
   <article class="art-modal" role="dialog" aria-modal="true" aria-labelledby="artTitle">
-    <span class="art-accent" id="artAccent" aria-hidden="true"></span>
-    <button class="art-close" type="button" aria-label="%CLOSE_LABEL%">✕</button>
+    <div class="art-top">
+      <span class="art-kicker" id="artKicker"></span>
+      <button class="art-close" type="button" aria-label="%CLOSE_LABEL%">
+        <span aria-hidden="true">✕</span><span class="art-close-t">%CLOSE_LABEL%</span>
+      </button>
+      <span class="art-prog" id="artProg" aria-hidden="true"></span>
+    </div>
     <div class="art-scroll">
-      <header class="art-head">
-        <div class="art-kicker" id="artKicker"></div>
-        <h2 class="art-title" id="artTitle"></h2>
-      </header>
+      <h2 class="art-title" id="artTitle"></h2>
       <div class="art-content" id="artContent"></div>
-      <footer class="art-foot" id="artFoot"></footer>
+      <div class="art-foot" id="artFoot"></div>
     </div>
   </article>
 </div>
 
+<script type="application/json" id="news-ui">%UI_JSON%</script>
 <!-- Đồng bộ ngôn ngữ toàn site theo ngôn ngữ của trang này -->
 <script>try{localStorage.setItem('meruva_lang','%LANG%');}catch(e){}</script>
-<script src="../meruva_lang.js?v=6"></script>
-<script src="../meruva-shared.js?v=3"></script>
-<script src="Main_news.js?v=5"></script>
+<script src="../meruva.js?v=3"></script>
+<script src="Main_news.js?v=6"></script>
 </body>
 </html>

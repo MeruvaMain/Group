@@ -272,6 +272,45 @@ footer{background:var(--ink);color:var(--paper);padding:0 0 2.6rem}
 .ci-v{font-size:1rem;color:var(--paper)}
 
 
+/* ── màu nhánh theo khoá accent của bài báo ──
+   NƠI DUY NHẤT gắn khoá accent (coffee, stay, 3d…) với màu nhánh.
+   Trang Báo và mục "Tin mới" trên trang chủ đều chỉ gắn class
+   .ac-<khoá>; không file JS nào giữ mã màu. Giá trị khớp --ac mà
+   từng trang nhánh tự đặt (Kitchen #826A30, Thiết kế #547078…). */
+.ac-coffee,.ac-bakery,.ac-kitchen{--ac:#826A30;--ac-lt:#B69443}
+.ac-3d,.ac-design{--ac:#547078;--ac-lt:#7E9DA5}
+.ac-stay{--ac:#41766D;--ac-lt:#6FA89D}
+.ac-card{--ac:#716E60;--ac-lt:#A19D8C}
+.ac-service,.ac-consult,.ac-news,.ac-promo{--ac:var(--shu-text,#B64A35);--ac-lt:var(--shu-text-on-ink,#CF6D59)}
+
+/* ── tin mới (trang chủ) — thẻ do build.js sinh, meruva.js đổi ngôn ngữ ── */
+.news-tick{background:var(--ink);color:var(--paper);font-size:.84rem}
+.news-tick a{display:flex;align-items:center;gap:.9rem;padding:.62rem 0;text-decoration:none;min-width:0}
+.news-tick .k{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--shu);color:#fff;padding:.18rem .5rem;border-radius:2px;flex-shrink:0}
+.news-tick .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;color:rgba(242,240,238,.86)}
+.news-tick .g{margin-left:auto;font-family:var(--mono);font-size:.68rem;color:rgba(242,240,238,.62);
+  flex-shrink:0;white-space:nowrap;transition:color .22s}
+.news-tick a:hover .t{color:#fff}
+.news-tick a:hover .g{color:var(--shu-text-on-ink,#CF6D59)}
+.nw-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.8rem}
+.nw-head h2{margin:.55rem 0 0;max-width:24ch}
+.nw-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:1.4rem}
+.nw-card{display:flex;flex-direction:column;gap:.7rem;text-decoration:none;background:var(--paper);
+  border:1px solid var(--line);border-top:3px solid var(--ac);border-radius:3px;padding:1.4rem 1.4rem 1.5rem;
+  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s,border-color .35s}
+.nw-card:hover{transform:translateY(-3px);box-shadow:0 18px 34px -26px rgba(35,34,31,.4)}
+.nw-card:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
+.nw-meta{display:flex;justify-content:space-between;gap:.8rem;font-family:var(--mono);font-size:.66rem;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint)}
+.nw-meta .nw-br{color:var(--ac);font-weight:500}
+.nw-t{font-size:1.14rem;font-weight:600;letter-spacing:-.018em;line-height:1.35}
+.nw-lead .nw-t{font-size:1.42rem}
+.nw-x{font-size:.9rem;color:var(--ink-soft);line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;
+  -webkit-box-orient:vertical;overflow:hidden}
+.nw-badge{align-self:flex-start;font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;
+  color:#fff;background:var(--shu);padding:.15rem .45rem;border-radius:2px}
+
 /* ═══════════════════════════════════════════════════════════════
    4 · TRANG CHỦ
    Chủ yếu index.html dùng. Giữ trong cùng file để một nơi kiểm soát,
@@ -553,6 +592,8 @@ input[type=range].slider:focus-visible{outline:2px solid var(--shu);outline-offs
   .book{grid-template-columns:1fr;gap:2.6rem}
   .pillars,.vows{grid-template-columns:1fr}
   .works{grid-template-columns:repeat(2,1fr)}
+  .nw-grid{grid-template-columns:1fr 1fr}
+  .nw-lead{grid-column:1/-1}
   .figs{grid-template-columns:repeat(2,1fr)}
   .fig{padding:2rem 1rem 2rem 0}
   .stance-in{grid-template-columns:1fr;gap:.9rem}
@@ -605,6 +646,8 @@ input[type=range].slider:focus-visible{outline:2px solid var(--shu);outline-offs
   .sig-out{flex-direction:column;align-items:flex-start;gap:.9rem;padding:1.2rem}
   .sig-out .btn{width:100%}
   .works{grid-template-columns:1fr}
+  .nw-grid{grid-template-columns:1fr}
+  .news-tick .g{display:none}
   .port{max-width:none;aspect-ratio:4/5}
   .step-when{margin-left:0;width:100%}
   .step h3{font-size:1.4rem}
