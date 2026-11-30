@@ -30,663 +30,266 @@ gtag('config', 'G-FTTBTTNR0R');
 <meta name="twitter:image" content="https://meruva.vn/og/og-stay.png">
 <link rel="alternate" hreflang="vi" href="https://meruva.vn/MeruvaStay/MeruvaStay.html">
 <link rel="alternate" hreflang="x-default" href="https://meruva.vn/MeruvaStay/MeruvaStay.html">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Mot request duy nhat cho ca 3 ho font dang dung tren trang nay.
-     Truoc day tach lam 2 lan goi Google Fonts (Cormorant+Inter nap luoi,
-     Archivo chan hien thi) — tuc 2 vong mang. Da bo IBM Plex Mono vi
-     khong trang he cu nao dung toi no. -->
+
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="../meruva-shared.css?v=6">
-<!-- Lop tuong thich he cu: nap SAU shared.css. Anh xa bang bien cu
-     (--black/--cream/--gold/--silver) sang bang mau moi, nen component
-     cu doi mau ma khong phai sua markup. meruva-legacy.css khong mang
-     theo quy tac component cua he moi nen khong de len bo cuc rieng
-     cua trang. Trang nay chua viet lai tren meruva.css. -->
+<link rel="manifest" href="/manifest.json">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://ztqyojsyafhpkmhrawtd.supabase.co">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Cormorant+Garamond:wght@700&display=swap">
 <link rel="stylesheet" href="../meruva-tokens.css?v=4">
-<link rel="stylesheet" href="../meruva-legacy.css?v=2">
+<link rel="stylesheet" href="../meruva.css?v=11">
 
-<style>
-/* --- FIX: page-loader không bao giờ block scroll/click --- */
-#page-loader { pointer-events:none; }
-
-/* --- STAY ACCENT -------------------------- */
-:root {
-  --stay: #26695C;
-  --stay-light: #3D9E8C;
-  --stay-dark: #1F5A4E;
-  --stay-glow: rgba(38,105,92,0.12);
-  --stay-glow2: rgba(38,105,92,0.25);
-  --stay-line: rgba(38,105,92,0.3);
-}
-
-/* --- HERO --------------------------------- */
-.stay-hero {
-  min-height:100vh;
-  display:flex;align-items:flex-end;
-  padding:0 3rem 6rem;
-  position:relative;overflow:hidden;
-}
-.stay-hero-bg {
-  position:absolute;inset:0;
-  background:linear-gradient(135deg,#E4EDE9 0%,#F2F0EE 60%);
-}
-.stay-hero-radial {
-  position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(ellipse 70% 60% at 60% 40%,rgba(38,105,92,.18),transparent);
-}
-.stay-hero-grid-line {
-  position:absolute;inset:0;pointer-events:none;
-  background-image:
-    linear-gradient(rgba(35,34,31,.018) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(35,34,31,.018) 1px,transparent 1px);
-  background-size:80px 80px;
-  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black,transparent);
-  -webkit-mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black,transparent);
-}
-.particles {
-  position:absolute;inset:0;pointer-events:none;overflow:hidden;
-}
-.particle {
-  position:absolute;width:2px;height:2px;
-  background:var(--stay);border-radius:50%;
-  opacity:0;animation:particleFloat var(--dur,8s) var(--delay,0s) linear infinite;
-}
-@keyframes particleFloat {
-  0%{opacity:0;transform:translateY(100vh) scale(0)}
-  10%{opacity:.5}
-  90%{opacity:.2}
-  100%{opacity:0;transform:translateY(-20vh) scale(1) translateX(var(--drift,20px))}
-}
-.stay-hero-inner {
-  position:relative;z-index:2;
-  max-width:1400px;margin:0 auto;width:100%;
-  display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:end;
-}
-.stay-eyebrow {
-  font-size:.65rem;letter-spacing:.45em;text-transform:uppercase;
-  color:var(--stay);
-  display:flex;align-items:center;gap:.7rem;margin-bottom:2rem;
-  font-weight:500;
-}
-.stay-hero-title {
-  font-family:'Cormorant Garamond',serif;font-weight:300;
-  font-size:clamp(4rem,8vw,7.5rem);
-  line-height:.9;letter-spacing:-.02em;color:var(--cream);
-}
-.stay-hero-title em {
-  font-style:italic;font-weight:600;
-  color:var(--stay);display:block;
-}
-.stay-hero-right {align-self:flex-end}
-.stay-hero-desc {
-  font-size:1.1rem;color:var(--silver);line-height:1.8;
-  max-width:420px;margin-bottom:2.5rem;
-}
-.stay-coming-note {
-  font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;
-  color:rgba(35,34,31,.62);margin-bottom:2rem;
-}
-
-/* --- PRICE BADGE ------------------------- */
-.stay-price-badge {
-  border:1px solid var(--stay);padding:1.8rem 2.2rem;
-  margin-bottom:2.5rem;position:relative;overflow:hidden;
-}
-.stay-price-badge::before {
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(ellipse 80% 80% at 50% 50%,rgba(38,105,92,.07),transparent);
-  pointer-events:none;
-}
-.stay-price-badge-label {
-  font-size:.58rem;letter-spacing:.4em;text-transform:uppercase;
-  color:var(--stay);margin-bottom:1.4rem;font-weight:600;
-}
-.stay-price-grid {
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:1px;background:rgba(38,105,92,.15);
-  border:1px solid rgba(38,105,92,.2);margin-bottom:1.2rem;
-}
-.stay-price-cell {
-  background:rgba(252,251,248,.85);padding:1rem 1.2rem;text-align:center;
-}
-.stay-price-cell.featured {
-  background:rgba(38,105,92,.1);
-}
-.stay-price-size {
-  font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--silver-soft);margin-bottom:.4rem;
-}
-.stay-price-cell.featured .stay-price-size { color:var(--stay); }
-.stay-price-val {
-  font-family:'Cormorant Garamond',serif;
-  font-size:1.45rem;color:var(--cream);font-weight:600;line-height:1;
-}
-.stay-price-cell.featured .stay-price-val { color:var(--stay); }
-.stay-price-mo {
-  font-size:.62rem;color:var(--silver-soft);margin-top:.25rem;
-}
-.stay-early-bird {
-  font-size:.8rem;color:var(--gold);
-  display:flex;align-items:center;gap:.5rem;
-}
-.btn-stay {
-  display:inline-flex;align-items:center;gap:.8rem;
-  padding:1.1rem 2.4rem;background:var(--stay);border-color:var(--stay);
-  color:var(--black);text-decoration:none;
-  font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;font-weight:700;
-  transition:all .4s;border:1px solid var(--stay);
-  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 100%,0 100%);
-  cursor:pointer;font-family:'Inter',sans-serif;
-}
-.btn-stay:hover {
-  background:transparent;color:var(--stay);transform:translateX(4px);
-}
-
-/* --- INFO STRIP --------------------------- */
-.stay-info-strip {
-  display:grid;grid-template-columns:repeat(4,1fr);
-  background:var(--black-2);
-  border-top:1px solid var(--line-soft);
-  border-bottom:1px solid var(--line-soft);
-}
-.stay-info-cell {
-  padding:2rem 2.5rem;border-right:1px solid var(--line-soft);
-  display:flex;flex-direction:column;gap:.4rem;
-}
-.stay-info-cell:last-child {border-right:none}
-.stay-ic-label {
-  font-size:.6rem;letter-spacing:.32em;text-transform:uppercase;color:var(--silver-soft);
-}
-.stay-ic-val {
-  font-family:'Cormorant Garamond',serif;
-  font-size:1.25rem;color:var(--cream);font-weight:500;
-}
-.stay-ic-sub { font-size:.75rem;color:var(--silver-soft);margin-top:.2rem; }
-
-/* --- SECTIONS ----------------------------- */
-.stay-section {
-  padding:5rem 3rem;
-  position:relative;z-index:1;
-}
-.stay-section-dark { background:var(--black); }
-.stay-section-mid { background:var(--black-2); }
-.stay-section .container { max-width:1400px;margin:0 auto; }
-.stay-section-label {
-  font-size:.65rem;letter-spacing:.45em;text-transform:uppercase;
-  color:var(--stay);font-weight:500;
-  display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem;
-}
-.stay-section-label::before { content:"?";font-size:.55rem; }
-.stay-section-title {
-  font-family:'Cormorant Garamond',serif;font-weight:300;
-  font-size:clamp(2.2rem,4vw,4rem);
-  line-height:1;letter-spacing:-.01em;color:var(--cream);
-  margin-bottom:2.5rem;
-}
-.stay-section-title em { font-style:italic;font-weight:500;color:var(--stay); }
-.stay-section-hint {
-  color:var(--silver-soft);font-size:.8rem;
-  letter-spacing:.1em;text-transform:uppercase;
-  margin-top:.4rem;margin-bottom:3rem;
-}
-
-/* --- FLOOR EXPLORER ----------------------- */
-.stay-floor-explorer {
-  display:grid;grid-template-columns:1fr 170px;
-  gap:0;margin-top:3.5rem;align-items:start;
-}
-.stay-fse-stack { position:relative;height:460px;max-width:500px; }
-.sfl {
-  position:absolute;top:0;left:0;width:80%;
-  cursor:pointer;
-  transition:transform .65s cubic-bezier(.22,1,.36,1),
-             opacity .5s,filter .5s;
-}
-.sfl[data-floor="4"] { transform:translate(0px,0px);z-index:4; }
-.sfl[data-floor="3"] { transform:translate(24px,88px);z-index:3; }
-.sfl[data-floor="2"] { transform:translate(48px,176px);z-index:2; }
-.sfl[data-floor="1"] { transform:translate(72px,264px);z-index:1; }
-.sfl[data-floor="4"].sfl-active { transform:translate(0px,-18px);z-index:10; }
-.sfl[data-floor="3"].sfl-active { transform:translate(24px,70px);z-index:10; }
-.sfl[data-floor="2"].sfl-active { transform:translate(48px,158px);z-index:10; }
-.sfl[data-floor="1"].sfl-active { transform:translate(72px,246px);z-index:10; }
-.sfl.sfl-dim { opacity:.18;filter:saturate(.2); }
-.sfl-inner {
-  /* Vien cu la xanh nhat .12 — sinh ra cho nen toi, tren the sang thi
-     tang hinh. Doi sang muc nhat de vien tro lai thay duoc. */
-  border:1px solid rgba(35,34,31,.10);
-  background:rgba(252,251,248,.7);
-  transition:border-color .5s,box-shadow .5s;
-  overflow:hidden;
-}
-.sfl-active .sfl-inner {
-  border-color:rgba(38,105,92,.7);
-  /* Bong den .7 la cua nen toi; tren nen giay thanh vet xam nang.
-     Ha xuong muc bong do binh thuong cua he sang. */
-  box-shadow:0 0 40px rgba(38,105,92,.22),0 16px 44px rgba(35,34,31,.16);
-}
-.stay-fse-nav {
-  height:460px;display:flex;flex-direction:column;
-  justify-content:space-between;padding:22px 0 4px;
-}
-.sfn-item {
-  display:flex;align-items:center;gap:.9rem;
-  cursor:pointer;padding:.25rem 0;
-  transition:all .3s;opacity:.3;
-}
-.sfn-item:hover { opacity:.65; }
-.sfn-item.sfn-active { opacity:1; }
-.sfn-line {
-  width:32px;height:1px;background:var(--gold);
-  transition:width .4s,background .35s;flex-shrink:0;
-}
-.sfn-item.sfn-active .sfn-line { width:52px;background:var(--stay); }
-.sfn-label {
-  font-family:'Cormorant Garamond',serif;
-  font-size:1.3rem;font-weight:600;color:var(--gold);
-  transition:color .35s,transform .35s;white-space:nowrap;
-}
-.sfn-item.sfn-active .sfn-label { color:var(--stay);transform:translateX(4px); }
-.stay-floor-panel { margin-top:2.5rem;min-height:100px; }
-.sfp-inner {
-  display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:start;
-  opacity:0;transform:translateY(14px);
-  transition:opacity .45s .12s,transform .45s .12s cubic-bezier(.22,1,.36,1);
-  pointer-events:none;
-}
-.sfp-inner.sfp-vis { opacity:1;transform:translateY(0);pointer-events:auto; }
-.sfp-tag {
-  font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;
-  color:var(--stay);border:1px solid rgba(38,105,92,.45);
-  padding:.65rem 1.1rem;white-space:nowrap;flex-shrink:0;
-}
-.sfp-title {
-  font-family:'Cormorant Garamond',serif;font-weight:500;
-  font-size:1.5rem;color:var(--cream);margin-bottom:.3rem;
-}
-.sfp-sub { font-size:.78rem;color:var(--silver-soft);margin-bottom:1.4rem;letter-spacing:.08em; }
-.sfp-rooms {
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-  gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);
-}
-.sfp-room {
-  background:var(--black);padding:1.1rem 1.4rem;
-  display:flex;justify-content:space-between;align-items:center;gap:1rem;
-  transition:background .3s;
-}
-.sfp-room:hover { background:var(--black-3); }
-.sfp-room-n { font-size:.82rem;color:var(--cream);font-weight:500; }
-.sfp-room-d { font-size:.72rem;color:var(--silver-soft); }
-.sfp-room-right { display:flex;align-items:center;gap:.9rem; }
-.sfp-room-status { font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;white-space:nowrap; }
-.sfp-room-status.free { color:#24702F; }
-.sfp-room-status.occupied { color:#9A3F2D; }
-
-/* --- ROOM TYPE CARDS ---------------------- */
-.stay-types-grid {
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:2px;margin-top:2.5rem;
-}
-.stay-type-card {
-  padding:3rem;background:var(--black-2);border:1px solid var(--line-soft);
-  position:relative;overflow:hidden;transition:border-color .4s;
-}
-.stay-type-card:hover { border-color:rgba(38,105,92,.35); }
-.stay-type-name {
-  font-size:.62rem;letter-spacing:.35em;text-transform:uppercase;
-  color:var(--stay);font-weight:600;margin-bottom:.8rem;
-}
-.stay-type-size {
-  font-family:'Cormorant Garamond',serif;
-  font-size:4rem;font-weight:300;color:var(--cream);line-height:1;margin-bottom:2rem;
-}
-.stay-type-list {
-  list-style:none;display:flex;flex-direction:column;gap:.75rem;margin-bottom:2rem;
-}
-.stay-type-list li {
-  font-size:.9rem;color:var(--silver);
-  display:flex;align-items:center;gap:.8rem;
-}
-.stay-type-list li::before { content:"—";color:var(--stay);font-size:.7rem;flex-shrink:0; }
-.stay-type-avail {
-  font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;
-  color:var(--silver-soft);margin-bottom:1.5rem;
-}
-.stay-type-footer {
-  padding-top:1.5rem;border-top:1px solid var(--line-soft);
-  display:flex;justify-content:space-between;align-items:center;gap:1rem;
-}
-.stay-type-price-label {
-  font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;
-  color:var(--silver-soft);margin-bottom:.3rem;
-}
-.stay-type-price-val {
-  font-family:'Cormorant Garamond',serif;
-  font-size:1.6rem;color:var(--stay);font-weight:600;
-}
-.stay-type-btn {
-  font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--stay);
-  border:1px solid var(--stay);padding:.6rem 1.2rem;
-  cursor:pointer;transition:all .3s;white-space:nowrap;background:transparent;
-  font-family:'Inter',sans-serif;
-}
-.stay-type-btn:hover { background:var(--stay);color:var(--black); }
-.stay-type-badge {
-  position:absolute;top:1.2rem;right:1.2rem;
-  font-size:.55rem;letter-spacing:.25em;text-transform:uppercase;
-  color:var(--stay);border:1px solid rgba(38,105,92,.5);padding:.3rem .7rem;
-}
-
-/* --- AMENITIES GRID ----------------------- */
-.stay-amenities-grid {
-  display:grid;grid-template-columns:repeat(5,1fr);
-  gap:1px;margin-top:2.5rem;background:var(--line-soft);
-}
-.stay-amenity {
-  background:var(--black);padding:2.6rem 1.5rem 2.2rem;
-  display:flex;flex-direction:column;align-items:center;gap:1rem;text-align:center;
-  transition:background .35s,box-shadow .35s;
-  position:relative;overflow:hidden;
-}
-.stay-amenity::after {
-  content:"";position:absolute;bottom:0;left:0;right:0;height:2px;
-  background:var(--stay);transform:scaleX(0);transform-origin:left;
-  transition:transform .4s cubic-bezier(.22,1,.36,1);
-}
-.stay-amenity:hover { background:rgba(38,105,92,.05); }
-.stay-amenity:hover::after { transform:scaleX(1); }
-.stay-amenity-icon {
-  width:44px;height:44px;color:var(--stay);
-  opacity:.7;transition:opacity .3s,transform .3s;
-}
-.stay-amenity:hover .stay-amenity-icon { opacity:1;transform:translateY(-2px); }
-.stay-amenity-name {
-  font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--silver);line-height:1.5;font-weight:500;
-}
-
-/* --- LOCATION ----------------------------- */
-.stay-location-grid {
-  display:grid;grid-template-columns:1fr 1.5fr;gap:4rem;
-  margin-top:2.5rem;align-items:start;
-}
-.stay-location-points { display:flex;flex-direction:column;gap:1.8rem; }
-.stay-location-point { display:flex;gap:1.2rem;align-items:flex-start; }
-.stay-location-dot {
-  width:6px;height:6px;border-radius:50%;background:var(--stay);
-  flex-shrink:0;margin-top:.5rem;
-}
-.stay-loc-title { font-size:.88rem;color:var(--cream);font-weight:500;margin-bottom:.25rem; }
-.stay-loc-desc { font-size:.78rem;color:var(--silver-soft); }
-.stay-map-box {
-  height:300px;border:1px solid var(--line-soft);
-  display:flex;align-items:center;justify-content:center;flex-direction:column;
-  gap:1rem;color:var(--silver-soft);
-  background:var(--black-2);position:relative;overflow:hidden;
-}
-.stay-map-box::before {
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(38,105,92,.06),transparent);
-}
-
-/* --- PROCESS STEPS ------------------------ */
-.stay-steps-wrap {
-  display:grid;grid-template-columns:repeat(5,1fr);
-  gap:2rem;margin-top:3rem;position:relative;
-}
-.stay-steps-wrap::before {
-  content:"";position:absolute;top:27px;
-  left:calc(10% + 1rem);right:calc(10% + 1rem);
-  height:1px;background:var(--line-soft);z-index:0;
-}
-.stay-step {
-  display:flex;flex-direction:column;align-items:center;
-  text-align:center;gap:.9rem;position:relative;z-index:1;
-}
-.stay-step-num {
-  width:56px;height:56px;border:1px solid var(--stay);
-  display:flex;align-items:center;justify-content:center;
-  font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:500;
-  color:var(--stay);background:var(--black);
-}
-.stay-step-title {
-  font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;
-  color:var(--cream);font-weight:600;
-}
-.stay-step-note { font-size:.75rem;color:var(--silver-soft);line-height:1.6; }
-
-/* --- BOOKING FORM ------------------------- */
-.stay-form-grid { display:grid;grid-template-columns:1fr 1fr;gap:0 2.5rem; }
-.cf-row { margin-bottom:2rem; }
-.cf-row label {
-  display:block;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;
-  color:var(--silver-soft);margin-bottom:.7rem;
-}
-.cf-row input,.cf-row textarea {
-  width:100%;background:transparent;
-  border:none;border-bottom:1px solid var(--line-soft);
-  color:var(--cream);font-family:'Inter',sans-serif;font-size:1rem;
-  padding:.7rem 0;outline:none;transition:border-color .3s;
-}
-.cf-row input:focus,.cf-row textarea:focus { border-bottom-color:var(--stay); }
-.cf-row input:invalid:not(:placeholder-shown) { border-bottom-color:rgba(220,60,60,.5); }
-.cf-row textarea { resize:none;min-height:80px; }
-.stay-select {
-  width:100%;background:transparent;border:none;
-  border-bottom:1px solid var(--line-soft);
-  color:var(--cream);font-family:'Inter',sans-serif;font-size:1rem;
-  padding:.7rem 0;outline:none;transition:border-color .3s;cursor:pointer;
-  -webkit-appearance:none;appearance:none;
-}
-.stay-select:focus { border-bottom-color:var(--stay); }
-.stay-select option { background:var(--black-2);color:var(--cream); }
-.btn-submit-stay {
-  display:inline-flex;align-items:center;gap:.8rem;
-  padding:1.2rem 2.8rem;background:transparent;
-  border:1px solid var(--stay);color:var(--stay);
-  font-family:'Inter',sans-serif;font-size:.7rem;
-  letter-spacing:.3em;text-transform:uppercase;font-weight:600;
-  cursor:pointer;transition:all .4s;
-}
-.btn-submit-stay:hover:not(:disabled) { background:var(--stay);color:var(--black); }
-.btn-submit-stay:disabled { opacity:.5;cursor:not-allowed; }
-
-/* Thank-you state */
-.stay-form-thanks {
-  display:none;flex-direction:column;align-items:flex-start;
-  gap:1.5rem;padding:3rem;border:1px solid var(--stay-line);
-  background:rgba(38,105,92,.04);max-width:700px;
-}
-.stay-form-thanks.visible { display:flex; }
-.stay-form-thanks-icon {
-  width:52px;height:52px;border:1px solid var(--stay);border-radius:50%;
-  display:flex;align-items:center;justify-content:center;color:var(--stay);
-}
-.stay-form-thanks-title {
-  font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;
-  color:var(--cream);line-height:1.2;
-}
-.stay-form-thanks-title em { font-style:italic;color:var(--stay); }
-.stay-form-thanks-sub { font-size:.85rem;color:var(--silver);line-height:1.7; }
-.stay-form-thanks-note {
-  font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--stay);opacity:.7;
-}
-
-/* --- FAQ ---------------------------------- */
-.stay-faq-list { margin-top:2rem; }
-.stay-faq-item { border-bottom:1px solid var(--line-soft); }
-.stay-faq-item:first-child { border-top:1px solid var(--line-soft); }
-.stay-faq-q {
-  padding:1.5rem 0;display:flex;align-items:center;
-  justify-content:space-between;
-  cursor:pointer;font-size:.95rem;color:var(--cream);font-weight:500;gap:1rem;
-  transition:color .3s;
-}
-.stay-faq-q:hover { color:var(--stay); }
-.stay-faq-toggle {
-  flex-shrink:0;width:24px;height:24px;border:1px solid var(--line-soft);
-  display:flex;align-items:center;justify-content:center;
-  color:var(--stay);font-size:1.1rem;font-weight:300;
-  transition:transform .35s,border-color .3s;
-}
-.stay-faq-item.open .stay-faq-toggle { transform:rotate(45deg);border-color:var(--stay); }
-.stay-faq-a {
-  font-size:.9rem;color:var(--silver);line-height:1.85;
-  max-height:0;overflow:hidden;
-  transition:max-height .45s cubic-bezier(.22,1,.36,1),padding .45s;
-}
-.stay-faq-item.open .stay-faq-a { max-height:200px;padding-bottom:1.5rem; }
-
-/* --- FOOTER ------------------------------- */
-.stay-footer {
-  padding:3rem;
-  border-top:1px solid rgba(35,34,31,.06);
-  display:flex;justify-content:space-between;align-items:center;
-  font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;
-  /* Do mo .3 dung cho chu sang tren nen toi; tren nen giay chi con
-     ty le tuong phan 1.8:1. Dung mau muc nhat dac cua bang mau. */
-  color:var(--ink-faint);
-}
-.stay-footer a {
-  color:var(--stay);text-decoration:none;
-  transition:color .3s;
-}
-.stay-footer a:hover { color:var(--stay-light); }
-
-/* --- RESPONSIVE --------------------------- */
-@media(max-width:1024px) {
-  .stay-hero-inner { grid-template-columns:1fr;gap:3rem; }
-  .stay-hero { padding:0 2rem 4rem;align-items:flex-end; }
-  .stay-info-strip { grid-template-columns:repeat(2,1fr); }
-  .stay-info-cell { border-bottom:1px solid var(--line-soft); }
-  .stay-floor-explorer { grid-template-columns:1fr; }
-  .stay-fse-stack { height:400px;max-width:100%; }
-  .stay-fse-nav {
-    flex-direction:row;height:auto;gap:1.5rem;
-    padding:1.5rem 0 0;justify-content:flex-start;flex-wrap:wrap;
-  }
-  .sfp-inner { grid-template-columns:1fr;gap:1.2rem; }
-  .stay-types-grid { grid-template-columns:repeat(2,1fr); }
-  .stay-location-grid { grid-template-columns:1fr; }
-  .stay-steps-wrap { grid-template-columns:repeat(5,1fr);gap:1rem; }
-}
-@media(max-width:768px) {
-  #navBurger { display:flex !important; }
-
-  /* -- Hero ------------------------------- */
-  .stay-hero { padding:6rem 1.4rem 3.5rem; }
-  .stay-hero-h1 { font-size:clamp(2.4rem,9vw,3.2rem); }
-  .stay-hero-desc { font-size:.92rem; }
-  /* Hero price table compact */
-  .stay-hero-price-table { padding:1.2rem 1.4rem 1rem; }
-  .stay-hero-price-col { padding:.6rem 1rem; }
-  .stay-hero-price-val { font-size:1.7rem; }
-
-  /* -- Info strip ------------------------ */
-  .stay-section { padding:3.5rem 1.4rem; }
-  .stay-info-strip { grid-template-columns:1fr 1fr; }
-  .stay-info-cell { padding:1.5rem 1.2rem; }
-  .stay-info-val { font-size:1.3rem; }
-
-  /* -- Floor plan ------------------------ */
-  .stay-floor-explorer { grid-template-columns:1fr; }
-  .stay-fse-stack { height:280px;max-width:100%; }
-  .sfl[data-floor="4"] { transform:translate(0px,0px)!important; }
-  .sfl[data-floor="3"] { transform:translate(14px,60px)!important; }
-  .sfl[data-floor="2"] { transform:translate(28px,120px)!important; }
-  .sfl[data-floor="1"] { transform:translate(42px,180px)!important; }
-  .sfl[data-floor="4"].sfl-active { transform:translate(0px,-12px)!important; }
-  .sfl[data-floor="3"].sfl-active { transform:translate(14px,48px)!important; }
-  .sfl[data-floor="2"].sfl-active { transform:translate(28px,108px)!important; }
-  .sfl[data-floor="1"].sfl-active { transform:translate(42px,168px)!important; }
-  .stay-fse-nav {
-    flex-direction:row;height:auto;gap:.8rem;
-    padding:1.2rem 0 0;flex-wrap:wrap;
-  }
-  .sfn-line { width:18px; }
-  .sfn-item.sfn-active .sfn-line { width:28px; }
-  .sfn-label { font-size:1.05rem; }
-
-  /* -- Studio type cards ----------------- */
-  .stay-types-grid { grid-template-columns:1fr; gap:1px; }
-  .stay-type-card { padding:2rem 1.4rem; }
-  .stay-type-size { font-size:3rem; margin-bottom:1.5rem; }
-  .stay-type-list { gap:.6rem; margin-bottom:1.5rem; }
-  .stay-type-list li { font-size:.85rem; }
-  /* FIX: footer stack vertically ? button full-width, clears calc fab */
-  .stay-type-footer {
-    flex-direction:column;
-    align-items:flex-start;
-    gap:.9rem;
-  }
-  .stay-type-btn {
-    width:100%;text-align:center;
-    display:block;padding:.8rem;
-  }
-
-  /* -- Amenities ------------------------- */
-  .stay-amenities-grid { grid-template-columns:repeat(2,1fr); gap:1px; }
-  .stay-amenity { padding:1.6rem .8rem 1.4rem; }
-  .stay-amenity-name { font-size:.62rem; letter-spacing:.18em; }
-
-  /* -- Process steps — grid 2-col (num | content) -- */
-  .stay-steps-wrap { grid-template-columns:1fr;gap:0; }
-  .stay-steps-wrap::before { display:none; }
-  .stay-step {
-    display:grid;
-    grid-template-columns:3rem 1fr;
-    grid-template-rows:auto auto;
-    align-items:start;
-    gap:.1rem 1.1rem;
-    text-align:left;
-    padding:1.4rem 0;
-    border-bottom:1px solid var(--line-soft);
-    flex-direction:unset;
-  }
-  .stay-step:last-child { border-bottom:none; }
-  /* Number spans both rows on col 1 */
-  .stay-step-num {
-    grid-column:1; grid-row:1 / 3;
-    width:auto;height:auto;border:none;background:transparent;
-    font-family:'Cormorant Garamond',serif;
-    font-size:2.2rem;font-weight:300;line-height:1;
-    color:var(--stay);padding:0;
-    display:flex;align-items:flex-start;justify-content:flex-start;
-  }
-  .stay-step-title {
-    grid-column:2; grid-row:1;
-    font-size:.8rem;text-align:left;letter-spacing:.18em;margin-bottom:0;
-    min-width:0;
-  }
-  .stay-step-note {
-    grid-column:2; grid-row:2;
-    font-size:.75rem;text-align:left;
-    min-width:0;word-break:break-word;
-  }
-
-  /* -- Location -------------------------- */
-  .stay-location-grid { grid-template-columns:1fr; gap:2rem; }
-
-  /* -- Booking form ---------------------- */
-  .stay-form-grid { grid-template-columns:1fr; }
-  /* Add bottom padding to clear calc fab */
-  .stay-section:last-of-type { padding-bottom:6rem; }
-
-  /* -- Footer ---------------------------- */
-  .stay-footer { flex-direction:column;gap:1rem;text-align:center; }
-}
-</style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LodgingBusiness","name":"MERUVA Stay","description":"9 studio khép kín mặt tiền Quang Trung, Gò Vấp. 17m² · 21m² · 24m². Tiện nghi đầy đủ.","url":"https://meruva.vn/MeruvaStay/MeruvaStay.html","address":{"@type":"PostalAddress","streetAddress":"654A Quang Trung","addressLocality":"Gò Vấp, Ho Chi Minh City","addressCountry":"VN"},"parentOrganization":{"@type":"Organization","name":"MERUVA","url":"https://meruva.vn"},"priceRange":"$$"}
 </script>
+
+<style>
+/* ═══ riêng của MERUVA Stay — phần chung nằm ở meruva.css ═══
+   Màu nhánh Stay: --ac (nền giấy) / --ac-lt (nền mực). */
+:root{ --ac:#41766D; --ac-lt:#6FA89D }
+
+/* ── hero ── */
+.s-hero h1 em{font-style:normal;color:var(--ac);display:block}
+.s-hero h1 span{display:block}
+.s-soon{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:.72rem;
+  letter-spacing:.06em;color:var(--ink-soft);margin-top:-.4rem}
+.s-soon::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ac);
+  box-shadow:0 0 0 4px rgba(65,118,109,.16)}
+.s-price{background:var(--white);border:1px solid var(--line);border-radius:3px;padding:1.5rem 1.5rem 1.3rem;
+  box-shadow:0 18px 40px -30px rgba(35,34,31,.32)}
+.s-price-k{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)}
+.s-price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);margin:1rem 0 1.1rem}
+.stay-price-cell{background:var(--white);padding:1.1rem .8rem;text-align:center}
+.stay-price-cell.featured{background:var(--paper)}
+.stay-price-cell.featured .stay-price-val{color:var(--ac)}
+.stay-price-size{font-family:var(--mono);font-size:.7rem;color:var(--ink-faint)}
+.stay-price-val{font-size:2rem;font-weight:700;letter-spacing:-.045em;line-height:1.15;margin-top:.2rem}
+.stay-price-mo{font-family:var(--mono);font-size:.64rem;color:var(--ink-faint)}
+.s-early{font-size:.9rem;color:var(--ink-soft);line-height:1.5}
+.s-early span{color:var(--ac)}
+
+/* ── sơ đồ tầng ── */
+.s-floor{display:grid;grid-template-columns:1.25fr 1fr;gap:3rem;align-items:start}
+.stay-floor-explorer{display:grid;grid-template-columns:1fr auto;gap:1.4rem;align-items:center}
+.stay-fse-stack{display:flex;flex-direction:column;gap:.55rem}
+.sfl{cursor:pointer;border:1px solid var(--line);border-radius:3px;background:var(--white);padding:.4rem;
+  transition:opacity .35s,transform .35s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .3s}
+.sfl:hover{border-color:var(--line-2)}
+.sfl-dim{opacity:.42}
+.sfl-active{opacity:1;border-color:var(--ac);transform:translateX(6px);
+  box-shadow:0 14px 30px -24px rgba(35,34,31,.5)}
+.stay-fse-nav{display:flex;flex-direction:column;gap:.55rem;border-left:1.5px solid var(--line)}
+.sfn-item{display:flex;align-items:center;gap:.7rem;cursor:pointer;padding:.55rem 0 .55rem 1rem;
+  margin-left:-1.5px;border-left:1.5px solid transparent;transition:border-color .3s,color .3s;color:var(--ink-faint)}
+.sfn-item:hover{color:var(--ink)}
+.sfn-line{display:none}
+.sfn-label{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.sfn-active{border-left-color:var(--ac);color:var(--ink)}
+.stay-floor-panel{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--ac);border-radius:3px;
+  padding:1.6rem 1.6rem 1.4rem;position:sticky;top:6.5rem}
+.sfp-inner{opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.sfp-inner.sfp-vis{opacity:1;transform:none}
+.sfp-tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ac)}
+.sfp-title{font-size:1.6rem;font-weight:700;letter-spacing:-.03em;margin:.5rem 0 .4rem}
+.sfp-sub{color:var(--ink-soft);font-size:.94rem;line-height:1.58}
+.sfp-rooms{margin-top:1.2rem;border-top:1.5px solid var(--ink)}
+.sfp-room{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line)}
+.sfp-room-n{font-weight:600;font-size:1rem}
+.sfp-room-d{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);margin-top:.2rem}
+.sfp-room-status{font-family:var(--mono);font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;
+  padding:.25rem .55rem;border-radius:2px;white-space:nowrap}
+.sfp-room-status.free{background:var(--ac);color:#fff}
+.sfp-room-status.occupied{background:var(--paper-2);color:var(--ink-soft)}
+
+/* ── loại phòng ── */
+.s-type{display:flex;flex-direction:column;position:relative}
+.s-type.s-pop{border-color:var(--ac);box-shadow:inset 0 3px 0 var(--ac)}
+.s-type-badge{position:absolute;top:1.1rem;right:1.1rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;
+  text-transform:uppercase;color:#fff;background:var(--ac);padding:.22rem .5rem;border-radius:2px}
+.s-type-size{font-size:2.6rem;font-weight:700;letter-spacing:-.05em;line-height:1;margin:.2rem 0 1rem}
+.s-type ul{list-style:none;display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.2rem}
+.s-type li{font-size:.93rem;color:var(--ink-soft);padding-left:1.3rem;position:relative;line-height:1.5}
+.s-type li::before{content:"";position:absolute;left:0;top:.62rem;width:8px;height:1.5px;background:var(--ac)}
+.s-type-avail{font-family:var(--mono);font-size:.7rem;color:var(--ink-faint);margin-bottom:1.2rem}
+.s-type-foot{margin-top:auto;padding-top:1.1rem;border-top:1px solid var(--line);display:flex;
+  justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap}
+.s-type-pk{font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}
+.stay-type-price-val{font-size:1.3rem;font-weight:700;letter-spacing:-.03em}
+.stay-type-price-val span{font-size:.8rem;font-weight:400;color:var(--ink-faint);letter-spacing:0}
+.stay-type-size{display:none}  /* giữ cho JS đọc diện tích, hiển thị ở .s-type-size */
+
+/* ── tiện ích ── */
+.s-amen{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.stay-amenity{background:var(--white);padding:1.6rem 1rem 1.4rem;display:flex;flex-direction:column;
+  align-items:center;gap:.8rem;text-align:center;transition:background .3s}
+.stay-amenity:hover{background:var(--paper)}
+.stay-amenity-icon{width:38px;height:38px;color:var(--ac)}
+.stay-amenity-name{font-size:.9rem;font-weight:500}
+
+/* ── vị trí (nền mực) ── */
+.s-loc{display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:stretch}
+.s-loc-i{display:grid;grid-template-columns:1.2rem 1fr;gap:.9rem;padding:1.15rem 0;border-bottom:1px solid var(--line-dark)}
+.s-loc-i:first-child{border-top:1px solid var(--line-dark)}
+.s-loc-i::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ac-lt);margin-top:.5rem}
+.s-loc-t{font-weight:600;font-size:1.05rem;color:var(--paper)}
+.s-loc-d{font-size:.92rem;color:rgba(242,240,238,.66);margin-top:.2rem;line-height:1.55}
+.s-map{border:1px solid var(--line-dark);border-radius:3px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:.6rem;padding:2rem;text-align:center;
+  background-image:linear-gradient(rgba(242,240,238,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(242,240,238,.05) 1px,transparent 1px);
+  background-size:28px 28px}
+.s-map b{font-size:1.1rem;color:var(--paper)}
+.s-map span{font-family:var(--mono);font-size:.7rem;color:rgba(242,240,238,.6)}
+.s-map i{font-style:normal;margin-top:.6rem;font-family:var(--mono);font-size:.64rem;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ac-lt);border:1px solid currentColor;padding:.3rem .7rem}
+
+/* ── quy trình ── */
+.s-steps{display:grid;grid-template-columns:repeat(5,1fr);border-top:1.5px solid var(--ink)}
+.s-step{padding:1.5rem 1.2rem 1.4rem 0;border-right:1px solid var(--line)}
+.s-step + .s-step{padding-left:1.2rem}
+.s-step:last-child{border-right:0}
+.s-step-n{font-family:var(--mono);font-size:.72rem;color:var(--shu-text)}
+.s-step-t{font-size:1.15rem;font-weight:600;letter-spacing:-.02em;margin:.6rem 0 .35rem}
+.s-step-p{font-size:.9rem;color:var(--ink-soft);line-height:1.5}
+
+/* ── form (nền mực) ── */
+.s-book{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem}
+.f-row select{width:100%}
+.s-thanks{display:none;border:1px solid var(--line-dark);border-left:3px solid var(--ac-lt);padding:1.8rem 1.6rem}
+.s-thanks.visible{display:block}
+.s-thanks h3{font-size:1.5rem;color:var(--paper);line-height:1.25}
+.s-thanks h3 em{font-style:normal;color:var(--ac-lt);display:block}
+.s-thanks p{color:rgba(242,240,238,.7);margin-top:.8rem;line-height:1.6}
+
+/* ── máy tính giá: nút nổi + ngăn kéo bên phải ── */
+#calc-fab{position:fixed;right:1.4rem;top:55%;z-index:800;width:56px;height:56px;border-radius:50%;
+  border:0;background:var(--ac);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 28px -10px rgba(35,34,31,.55);transition:background .25s,transform .25s,top .6s}
+#calc-fab:hover{background:var(--ink);transform:scale(1.06)}
+#calc-fab svg{pointer-events:none}
+#calc-fab-tip{position:absolute;right:calc(100% + .7rem);white-space:nowrap;background:var(--ink);color:var(--paper);
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;padding:.35rem .6rem;border-radius:2px;
+  opacity:0;pointer-events:none;transition:opacity .25s}
+#calc-fab:hover #calc-fab-tip{opacity:1}
+#calc-backdrop{position:fixed;inset:0;z-index:840;background:rgba(35,34,31,.4);opacity:0;pointer-events:none;transition:opacity .3s}
+#calc-backdrop.open{opacity:1;pointer-events:all}
+#calc-panel{--cx:#41766D;--cx-dim:rgba(65,118,109,.1);--cx-border:rgba(65,118,109,.28);
+  position:fixed;z-index:850;top:0;right:0;width:460px;max-width:100%;height:100vh;height:100dvh;display:flex;flex-direction:column;
+  background:var(--white);border-left:1px solid var(--line);box-shadow:-30px 0 60px -40px rgba(35,34,31,.6);
+  transform:translateX(102%);transition:transform .45s cubic-bezier(.22,1,.36,1)}
+#calc-panel.open{transform:none}
+#calc-ph{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.2rem 1rem 1.4rem;
+  border-bottom:1px solid var(--line);border-top:3px solid var(--cx)}
+.cph-brand{font-family:var(--wm);font-weight:700;letter-spacing:.16em;font-size:1rem}
+.cph-sub{font-family:var(--mono);font-size:.66rem;color:var(--ink-faint);margin-top:.15rem}
+#calc-close{width:44px;height:44px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);
+  border-radius:2px;cursor:pointer;font-size:1rem;transition:background .2s,border-color .2s}
+#calc-close:hover{background:var(--shu);border-color:var(--shu)}
+#calc-pb{flex:1;overflow-y:auto;padding:1.2rem 1.4rem 1.6rem;overscroll-behavior:contain}
+.cc-block{margin-bottom:1.2rem}
+.cc-title,.cb-lbl{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:.6rem}
+.cc-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.cc-grp label{display:block;font-size:.76rem;font-weight:600;margin-bottom:.3rem}
+.cc-sel{width:100%;font:inherit;font-size:.86rem;padding:.6rem .6rem;border:1px solid var(--line-2);border-radius:2px;
+  background:var(--paper);color:var(--ink);cursor:pointer}
+.cc-sel:focus{outline:2px solid var(--cx);outline-offset:1px}
+.cc-tog{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line-2);border-radius:2px;overflow:hidden}
+.cc-tbtn{font:inherit;font-size:.82rem;font-weight:500;padding:.6rem;border:0;background:var(--paper);color:var(--ink-soft);cursor:pointer}
+.cc-tbtn.on{background:var(--ink);color:var(--paper)}
+.c-hide{display:none!important}
+#c-bill{transition:opacity .18s}
+#c-bill.fading{opacity:0}
+.cb-head{padding:1.1rem 1.1rem 1rem;background:var(--paper);border:1px solid var(--line);border-radius:3px;margin-bottom:1rem}
+.cb-title{font-weight:700;font-size:1rem;letter-spacing:-.01em;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.cb-badge{font-family:var(--mono);font-size:.58rem;letter-spacing:.08em;color:var(--cx);background:var(--cx-dim);
+  border:1px solid var(--cx-border);padding:.15rem .45rem;border-radius:2px;font-weight:500}
+.cb-sub{font-family:var(--mono);font-size:.66rem;color:var(--ink-faint);margin-top:.3rem}
+.cb-meta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:.8rem}
+.cm-l{font-family:var(--mono);font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint)}
+.cm-v{font-size:.86rem;font-weight:600}
+.cm-v.ac{color:var(--cx)}
+.cb-sec{margin-bottom:1.1rem}
+.cb-row,.cb-tot{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;font-size:.88rem;border-bottom:1px dashed var(--line)}
+.cb-row .l{color:var(--ink-soft)}
+.cb-row .a{font-variant-numeric:tabular-nums}
+.cb-row .grn::before{content:"− "}
+.cb-row .grn{color:#2F6B39}
+.cb-tot{border-bottom:0;border-top:1.5px solid var(--ink);font-weight:700;padding-top:.6rem}
+.cb-tot .a{font-variant-numeric:tabular-nums}
+.cb-tot.ac{color:var(--cx)}
+.cb-acbox{background:var(--cx-dim);border:1px solid var(--cx-border);border-radius:3px;padding:.7rem .9rem;margin-top:.7rem}
+.cb-acrow{display:flex;justify-content:space-between;gap:1rem;font-size:.84rem;padding:.2rem 0}
+.cb-acrow:last-child{font-weight:700;color:var(--cx)}
+.cb-ygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.cb-ycard{border:1px solid var(--line);border-radius:3px;padding:.7rem .6rem;background:var(--white)}
+.cb-ycard.hl{border-color:var(--cx-border);background:var(--cx-dim)}
+.cb-yt{font-family:var(--mono);font-size:.6rem;text-transform:uppercase;color:var(--ink-faint)}
+.cb-yp{font-weight:700;font-size:.92rem;margin:.25rem 0}
+.cb-yn{font-size:.7rem;color:var(--ink-soft)}
+.cb-yd{font-family:var(--mono);font-size:.6rem;margin-top:.3rem}
+.cb-yd.ok{color:#2F6B39}
+.cb-yd.up{color:var(--shu-text)}
+.cb-ben-item{padding:.55rem 0;border-bottom:1px solid var(--line)}
+.cb-ben-t{font-size:.86rem;font-weight:500}
+.cb-ben-v{font-family:var(--mono);font-size:.68rem;color:#2F6B39;margin-top:.15rem}
+.cb-ben-s{font-family:var(--mono);font-size:.68rem;color:var(--ink-faint);margin-top:.15rem}
+.cb-chkbox{margin-top:.6rem}
+.cb-chk{font-size:.82rem;color:var(--ink-soft);padding:.2rem 0 .2rem 1.3rem;position:relative}
+.cb-chk::before{content:"✓";position:absolute;left:0;color:var(--cx)}
+.cb-chk.bold{font-weight:600;color:var(--ink)}
+.cb-tl-item{display:grid;grid-template-columns:1.2rem 1fr;gap:.7rem}
+.cb-tl-l{display:flex;flex-direction:column;align-items:center}
+.cb-tl-dot{width:9px;height:9px;border-radius:50%;background:var(--cx);margin-top:.35rem}
+.cb-tl-line{flex:1;width:1.5px;background:var(--cx-border);margin:.2rem 0}
+.cb-tl-item>div:last-child{padding-bottom:1rem}
+.cb-tl-title{font-weight:600;font-size:.88rem}
+.cb-tl-tag{font-family:var(--mono);font-size:.56rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cx);
+  border:1px solid var(--cx-border);padding:.05rem .35rem;border-radius:2px;margin-left:.3rem}
+.cb-tl-desc{font-size:.8rem;color:var(--ink-soft);margin-top:.2rem;line-height:1.5}
+.cb-tl-chk{font-family:var(--mono);font-size:.66rem;color:var(--cx);margin-top:.3rem}
+.cb-cert{border:1px solid var(--cx-border);border-radius:3px;padding:.9rem 1rem;background:var(--cx-dim)}
+.cb-cert-h{display:flex;gap:.7rem;align-items:center;margin-bottom:.6rem}
+.cb-cert-title{font-weight:700;font-size:.9rem}
+.cb-cert-sub{font-family:var(--mono);font-size:.62rem;color:var(--ink-faint)}
+.cb-cert-item{font-size:.82rem;padding:.2rem 0 .2rem 1.2rem;position:relative}
+.cb-cert-item::before{content:"✓";position:absolute;left:0;color:var(--cx)}
+.cb-foot{font-family:var(--mono);font-size:.68rem;color:var(--ink-faint);line-height:1.7;margin-top:.4rem}
+#calc-pf{padding:1rem 1.4rem;border-top:1px solid var(--line);background:var(--white)}
+#calc-confirm{width:100%;font:inherit;font-weight:600;font-size:.88rem;color:#fff;background:var(--cx);border:0;
+  border-radius:2px;padding:.95rem 1rem;cursor:pointer;transition:filter .2s}
+#calc-confirm:hover{filter:brightness(.9)}
+#calc-confirm.c-hide{display:none}
+
+@media(max-width:1080px){
+  .s-floor{grid-template-columns:1fr}
+  .stay-floor-panel{position:static}
+  .s-amen{grid-template-columns:repeat(3,1fr)}
+  .s-loc{grid-template-columns:1fr}
+  .s-steps{grid-template-columns:1fr 1fr}
+  .s-step,.s-step + .s-step{padding:1.3rem 1rem 1.3rem 0;border-right:0;border-bottom:1px solid var(--line)}
+  .s-book{grid-template-columns:1fr;gap:2.4rem}
+}
+@media(max-width:768px){
+  .stay-floor-explorer{grid-template-columns:1fr}
+  .stay-fse-nav{flex-direction:row;border-left:0;border-top:1.5px solid var(--line);overflow-x:auto}
+  .sfn-item{padding:.6rem .8rem 0 0;margin:-1.5px 0 0;border-left:0;border-top:1.5px solid transparent}
+  .sfn-active{border-top-color:var(--ac)}
+  .sfl-active{transform:none}
+  .s-amen{grid-template-columns:1fr 1fr}
+  .s-steps{grid-template-columns:1fr}
+  .stay-price-val{font-size:1.6rem}
+  #calc-fab{top:auto!important;bottom:1.1rem;right:1.1rem}
+  #calc-panel{width:100%}
+  .cc-grid{grid-template-columns:1fr}
+}
+</style>
 <link rel="stylesheet" href="../meruva-loader.css?v=1">
 </head>
-<body class="subpage">
+<body>
 
 <div class="ldr" aria-hidden="true">
   <div class="ldr-in">
@@ -696,176 +299,105 @@ gtag('config', 'G-FTTBTTNR0R');
   </div>
 </div>
 
-<!-- --- CURSOR --- -->
-<div id="cursor"></div>
-<div id="cursor-ring"></div>
-
-<!-- --- GRAIN OVERLAY --- -->
-<svg id="grain-overlay" aria-hidden="true" style="position:fixed;inset:0;pointer-events:none;z-index:1000;opacity:.3;mix-blend-mode:overlay;width:100vw;height:100vh" xmlns="http://www.w3.org/2000/svg">
-  <filter id="grain-noise">
-    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/>
-    <feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.045 0"/>
-  </filter>
-  <rect width="100%" height="100%" filter="url(#grain-noise)"/>
-</svg>
-
-<!-- --- PAGE LOADER --- -->
-<!-- Màn chờ cũ đã thay bằng <div class="ldr"> ở đầu <body> (meruva-loader.css) -->
-
-
-<!-- --- LANG OVERLAY --- -->
+<div id="bar"></div>
 <div id="lang-overlay"></div>
 
-<!-- --- FLOATING BACK --- -->
-<div id="floating-back">
-  <a href="../index.html" data-i18n="sp_back">Quay lại</a>
-</div>
-
-<!-- --- NAV --- -->
-<nav id="nav">
-  <a href="../index.html" class="logo-wrap">
-    <img class="logo-mark" src="../logo-mark.png" alt="MERUVA">
-    <div class="logo-text">MERUVA</div>
-  </a>
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#hero-section">Stay</a></li>
-    <li><a href="#stay-floor-section">Sơ đồ tầng</a></li>
-    <li><a href="#stay-rooms-section">Loại phòng</a></li>
-    <li><a href="#stay-form" class="nav-cta" data-i18n="stay_cta">Đặt giữ chỗ</a></li>
-  </ul>
-  <div class="nav-right">
-    <div class="lang-switcher">
-      <button class="lang-btn" data-lang="vi" onclick="setLang('vi')">VI</button>
-      <span class="lang-sep"></span>
-      <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
-      <span class="lang-sep"></span>
-      <button class="lang-btn" data-lang="ja" onclick="setLang('ja')">JA</button>
-    </div>
-    <div class="nav-burger" id="navBurger">
-      <span></span><span></span><span></span>
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="../index.html">
+      <img src="../logo-mark-96.png" alt="MERUVA" width="32" height="32">
+      <span><b>MERUVA</b><i data-i18n="st_brand_sub">Stay · Studio</i></span>
+    </a>
+    <nav class="hdr-nav" id="nav">
+      <a href="#so-do" data-i18n="st_nav_floor">Sơ đồ tầng</a>
+      <a href="#loai-phong" data-i18n="st_nav_rooms">Loại phòng</a>
+      <a href="#tien-ich" data-i18n="st_nav_amen">Tiện ích</a>
+      <a href="#hoi-dap" data-i18n="st_nav_faq">Hỏi đáp</a>
+      <a href="#dat-lich" class="btn btn-sm btn-ink" data-i18n="st_book">Đặt lịch xem phòng</a>
+    </nav>
+    <div class="hdr-right">
+      <div class="langs">
+        <button class="lang-btn" type="button" data-lang="vi" onclick="setLang('vi')">VI</button>
+        <button class="lang-btn" type="button" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" type="button" data-lang="ja" onclick="setLang('ja')">JA</button>
+      </div>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </div>
-</nav>
+</header>
 
 <main>
 
-<!-- --------------------------------------
-     HERO
--------------------------------------- -->
-<section class="stay-hero" id="hero-section">
-  <div class="stay-hero-bg"></div>
-  <div class="stay-hero-radial"></div>
-  <div class="stay-hero-grid-line"></div>
-
-  <!-- Gold top-right glow -->
-  <div style="position:absolute;top:-300px;right:-200px;width:800px;height:800px;background:radial-gradient(circle,rgba(38,105,92,.07),transparent 60%);pointer-events:none;z-index:0"></div>
-  <!-- Particles -->
-  <div class="particles" id="particles"></div>
-
-  <div class="stay-hero-inner">
-    <!-- LEFT: Title -->
+<!-- ═══ HERO ═══ -->
+<section class="b-hero s-hero">
+  <div class="wrap b-hero-in">
     <div>
-      <div class="stay-eyebrow reveal">
-        <svg width="8" height="8" viewBox="0 0 8 8"><polygon points="4,0 8,8 0,8" fill="currentColor"/></svg>
-        <span data-i18n="stay_eyebrow">Summit Living · 654A Quang Trung, Gò Vấp</span>
+      <a class="back rv" href="../index.html" data-i18n="st_back">Trang chủ</a>
+      <div class="b-mark rv" style="margin-top:1.3rem"><span></span><p class="lbl" data-i18n="stay_eyebrow">Summit Living · 654A Quang Trung, Gò Vấp</p></div>
+      <h1 class="rv"><em data-i18n="stay_title_em">Sống tốt.</em><span data-i18n="stay_title2">Từ đỉnh cao.</span></h1>
+      <p class="s-soon rv" data-i18n="stay_coming">Dự kiến hoàn thiện · Tháng 09 / 2026</p>
+      <p class="lead rv" style="margin-top:1.4rem" data-i18n="stay_desc">Studio khép kín mặt tiền Quang Trung, Gò Vấp. Thiết kế tinh gọn, đầy đủ tiện nghi, an ninh tốt. 3 loại diện tích phù hợp mọi nhu cầu.</p>
+      <div class="b-cta rv">
+        <a href="#dat-lich" class="btn btn-fill" data-i18n="st_book">Đặt lịch xem phòng</a>
+        <button type="button" class="btn" onclick="openCalc()" data-i18n="st_calc">Tính giá thử</button>
       </div>
-      <h1 class="stay-hero-title reveal" style="transition-delay:.1s">
-        <em data-i18n="stay_title_em">Sống tốt.</em>
-        <span data-i18n="stay_title2">Từ đỉnh cao.</span>
-      </h1>
-      <p class="stay-coming-note reveal" style="transition-delay:.18s" data-i18n="stay_coming">
-        Dự kiến hoàn thiện · Tháng 09 / 2026
-      </p>
     </div>
 
-    <!-- RIGHT: Desc + Price + CTA -->
-    <div class="stay-hero-right reveal" style="transition-delay:.15s">
-      <p class="stay-hero-desc" data-i18n="stay_desc">
-        Studio khép kín mặt tiền Quang Trung, Gò Vấp. Thiết kế tinh gọn, đầy đủ tiện nghi, an ninh tốt. 3 loại diện tích phù hợp mọi nhu cầu.
-      </p>
-
-      <div class="stay-price-badge">
-        <div class="stay-price-badge-label" data-i18n="stay_price_badge">🏠 Bảng giá · 3 loại phòng</div>
-        <div class="stay-price-grid">
-          <div class="stay-price-cell">
-            <div class="stay-price-size">17m²</div>
-            <div class="stay-price-val">6tr</div>
-            <div class="stay-price-mo" data-i18n="stay_per_month">/tháng</div>
-          </div>
-          <div class="stay-price-cell featured">
-            <div class="stay-price-size">21m²</div>
-            <div class="stay-price-val">7tr</div>
-            <div class="stay-price-mo" data-i18n="stay_per_month">/tháng</div>
-          </div>
-          <div class="stay-price-cell">
-            <div class="stay-price-size">24m²</div>
-            <div class="stay-price-val">8tr</div>
-            <div class="stay-price-mo" data-i18n="stay_per_month">/tháng</div>
-          </div>
+    <div class="s-price rv">
+      <div class="s-price-k" data-i18n="stay_price_badge">Bảng giá · 3 loại phòng</div>
+      <div class="s-price-grid">
+        <div class="stay-price-cell">
+          <div class="stay-price-size">17m²</div>
+          <div class="stay-price-val">6tr</div>
+          <div class="stay-price-mo" data-i18n="stay_per_month">/tháng</div>
         </div>
-        <div class="stay-early-bird" data-i18n="stay_early_bird">
-          <span>✦</span> Đặt giữ chỗ trước tháng 09/2026 — nhận ưu đãi đặc biệt
+        <div class="stay-price-cell featured">
+          <div class="stay-price-size">21m²</div>
+          <div class="stay-price-val">7tr</div>
+          <div class="stay-price-mo" data-i18n="stay_per_month">/tháng</div>
+        </div>
+        <div class="stay-price-cell">
+          <div class="stay-price-size">24m²</div>
+          <div class="stay-price-val">8tr</div>
+          <div class="stay-price-mo" data-i18n="stay_per_month">/tháng</div>
         </div>
       </div>
-
-      <button class="btn-stay"
-        onclick="document.getElementById('stay-form').scrollIntoView({behavior:'smooth'})"
-        data-i18n="stay_cta">
-        Đặt giữ chỗ ngay →
-      </button>
+      <p class="s-early" data-i18n="stay_early_bird"><span>✦</span> Đặt giữ chỗ trước tháng 09/2026 — nhận ưu đãi đặc biệt</p>
     </div>
   </div>
 </section>
 
-<!-- --------------------------------------
-     QUICK INFO STRIP
--------------------------------------- -->
-<div class="stay-info-strip">
-  <div class="stay-info-cell reveal">
-    <div class="stay-ic-label" data-i18n="stay_loc_label">Vị trí</div>
-    <div class="stay-ic-val" data-i18n="stay_loc_val">654A Quang Trung</div>
-    <div class="stay-ic-sub" data-i18n="stay_loc_sub">Phường 11 · Gò Vấp · TP.HCM</div>
-  </div>
-  <div class="stay-info-cell reveal" style="transition-delay:.07s">
-    <div class="stay-ic-label" data-i18n="stay_type_label">Loại phòng</div>
-    <div class="stay-ic-val" data-i18n="stay_type_val">Studio khép kín</div>
-    <div class="stay-ic-sub" data-i18n="stay_type_sub">1 phòng ngủ · bếp · WC riêng</div>
-  </div>
-  <div class="stay-info-cell reveal" style="transition-delay:.14s">
-    <div class="stay-ic-label" data-i18n="stay_area_label">Diện tích</div>
-    <div class="stay-ic-val" data-i18n="stay_area_val">17 · 21 · 24m²</div>
-    <div class="stay-ic-sub" data-i18n="stay_area_sub">3 loại · 9 căn tổng cộng</div>
-  </div>
-  <div class="stay-info-cell reveal" style="transition-delay:.21s">
-    <div class="stay-ic-label" data-i18n="stay_rent_label">Giá thuê</div>
-    <div class="stay-ic-val" style="color:var(--stay)" data-i18n="stay_rent_val">Từ 6.000.000₫</div>
-    <div class="stay-ic-sub" data-i18n="stay_rent_sub">/tháng · 3 mức giá</div>
+<!-- ═══ THANH THÔNG TIN ═══ -->
+<div class="wrap">
+  <div class="figs">
+    <div class="fig"><div class="k" data-i18n="stay_loc_label">Vị trí</div><div class="v" style="font-size:1.4rem;margin-top:.5rem" data-i18n="stay_loc_val">654A Quang Trung</div><div class="k" data-i18n="stay_loc_sub">Phường 11 · Gò Vấp · TP.HCM</div></div>
+    <div class="fig"><div class="k" data-i18n="stay_type_label">Loại phòng</div><div class="v" style="font-size:1.4rem;margin-top:.5rem" data-i18n="stay_type_val">Studio khép kín</div><div class="k" data-i18n="stay_type_sub">1 phòng ngủ · bếp · WC riêng</div></div>
+    <div class="fig"><div class="k" data-i18n="stay_area_label">Diện tích</div><div class="v" style="font-size:1.4rem;margin-top:.5rem" data-i18n="stay_area_val">17 · 21 · 24m²</div><div class="k" data-i18n="stay_area_sub">3 loại · 9 căn tổng cộng</div></div>
+    <div class="fig"><div class="k" data-i18n="stay_rent_label">Giá thuê</div><div class="v" style="font-size:1.4rem;margin-top:.5rem;color:var(--ac)" data-i18n="stay_rent_val">Từ 6.000.000₫</div><div class="k" data-i18n="stay_rent_sub">/tháng · 3 mức giá</div></div>
   </div>
 </div>
 
-<!-- --------------------------------------
-     FLOOR EXPLORER
--------------------------------------- -->
-<section class="stay-section stay-section-mid" id="stay-floor-section">
-  <div class="container">
-    <div class="stay-section-label reveal" data-i18n="stay_floor_label">Cấu trúc toà nhà</div>
-    <h2 class="stay-section-title reveal" style="transition-delay:.08s">
-      <span data-i18n="stay_floor_t1">9 studio.</span><br>
-      <em data-i18n="stay_floor_t2">3 tầng.</em>
-    </h2>
-    <p class="stay-section-hint reveal" style="transition-delay:.13s" data-i18n="stay_floor_hint">
-      ↓ Nhấn vào sơ đồ để khám phá từng tầng
-    </p>
-
-    <div class="stay-floor-explorer reveal" style="transition-delay:.18s">
-      <div class="stay-fse-stack" id="stayFseStack"></div>
-      <div class="stay-fse-nav" id="stayFseNav"></div>
+<!-- ═══ 01 · SƠ ĐỒ TẦNG ═══ -->
+<section id="so-do" class="blk-white">
+  <div class="wrap">
+    <div class="sec-top rv">
+      <span class="sec-idx">01 / 05</span>
+      <div>
+        <span class="lbl" data-i18n="stay_floor_label">Cấu trúc toà nhà</span>
+        <h2><span data-i18n="stay_floor_t1">9 studio.</span> <span class="hl" data-i18n="stay_floor_t2">3 tầng.</span></h2>
+        <p class="lead" data-i18n="stay_floor_hint">↓ Nhấn vào sơ đồ để khám phá từng tầng</p>
+      </div>
     </div>
-
-    <div class="stay-floor-panel" id="stayFloorPanel">
-      <div class="sfp-inner" id="stayFloorPanelInner">
-        <div class="sfp-tag" id="sfpTag"></div>
-        <div class="sfp-body">
+    <div class="s-floor">
+      <div class="stay-floor-explorer rv">
+        <div class="stay-fse-stack" id="stayFseStack"></div>
+        <div class="stay-fse-nav" id="stayFseNav"></div>
+      </div>
+      <div class="stay-floor-panel rv" id="stayFloorPanel" aria-live="polite">
+        <div class="sfp-inner" id="stayFloorPanelInner">
+          <div class="sfp-tag" id="sfpTag"></div>
           <div class="sfp-title" id="sfpTitle"></div>
           <div class="sfp-sub" id="sfpSub"></div>
           <div class="sfp-rooms" id="sfpRooms"></div>
@@ -875,101 +407,83 @@ gtag('config', 'G-FTTBTTNR0R');
   </div>
 </section>
 
-<!-- --------------------------------------
-     ROOM TYPES
--------------------------------------- -->
-<section class="stay-section stay-section-dark" id="stay-rooms-section">
-  <div class="container">
-    <div class="stay-section-label reveal" data-i18n="stay_types_label">Loại studio</div>
-    <h2 class="stay-section-title reveal" style="transition-delay:.08s">
-      <span data-i18n="stay_types_t1">Chọn không gian</span><br>
-      <em data-i18n="stay_types_t2">phù hợp bạn.</em>
-    </h2>
-
-    <div class="stay-types-grid">
-      <!-- Type A: 17m² -->
-      <div class="stay-type-card reveal" style="transition-delay:.08s">
-        <div class="stay-type-name" data-i18n="roomA_name">Phòng A</div>
-        <div class="stay-type-size">17m²</div>
-        <ul class="stay-type-list">
+<!-- ═══ 02 · LOẠI PHÒNG ═══
+     GIÁ: đây là giá dự phòng hiển thị khi không đọc được Supabase.
+     Có mạng thì applyStayPrices() thay bằng giá thật trong bảng rooms. -->
+<section id="loai-phong">
+  <div class="wrap">
+    <div class="sec-top rv">
+      <span class="sec-idx">02 / 05</span>
+      <div>
+        <span class="lbl" data-i18n="stay_types_label">Loại studio</span>
+        <h2><span data-i18n="stay_types_t1">Chọn không gian</span> <span class="hl" data-i18n="stay_types_t2">phù hợp bạn.</span></h2>
+      </div>
+    </div>
+    <div class="grid-3">
+      <article class="card s-type stay-type-card rv">
+        <div class="card-k" data-i18n="roomA_name">Phòng A</div>
+        <div class="s-type-size">17m²</div><span class="stay-type-size">17m²</span>
+        <ul>
           <li data-i18n="roomA_li1">Phòng ngủ + bếp mini + WC riêng</li>
           <li data-i18n="roomA_li2">Bố cục tinh gọn, tối ưu công năng</li>
           <li data-i18n="roomA_li3">Phù hợp 1 người · sinh viên · đi làm</li>
           <li data-i18n="roomA_li4">Cửa sổ lấy sáng tự nhiên</li>
         </ul>
-        <div class="stay-type-avail" data-i18n="roomA_avail">3 căn · Lầu 1 / 2 / 3</div>
-        <div class="stay-type-footer">
-          <div>
-            <div class="stay-type-price-label" data-i18n="stay_rent_card">Giá thuê</div>
-            <div class="stay-type-price-val">6.000.000₫<span style="font-size:.85rem;font-weight:400;color:var(--silver-soft)" data-i18n="stay_per_month">/tháng</span></div>
-          </div>
-          <button class="stay-type-btn"
-            onclick="document.getElementById('stay-form').scrollIntoView({behavior:'smooth'})"
-            data-i18n="stay_book_now">Đặt ngay</button>
+        <div class="s-type-avail" data-i18n="roomA_avail">3 căn · Lầu 1 / 2 / 3</div>
+        <div class="s-type-foot">
+          <div><div class="s-type-pk" data-i18n="stay_rent_card">Giá thuê</div>
+            <div class="stay-type-price-val">6.000.000₫<span data-i18n="stay_per_month">/tháng</span></div></div>
+          <a href="#dat-lich" class="btn btn-sm" data-room="1" data-i18n="stay_book_now">Đặt ngay</a>
         </div>
-      </div>
-
-      <!-- Type B: 21m² — Popular -->
-      <div class="stay-type-card reveal" style="transition-delay:.15s;border-color:rgba(38,105,92,.45)">
-        <div class="stay-type-badge" data-i18n="stay_popular">Phổ biến</div>
-        <div class="stay-type-name" data-i18n="roomB_name">Phòng B</div>
-        <div class="stay-type-size" style="color:var(--stay)">21m²</div>
-        <ul class="stay-type-list">
+      </article>
+      <article class="card s-type s-pop stay-type-card rv">
+        <span class="s-type-badge" data-i18n="stay_popular">Phổ biến</span>
+        <div class="card-k" data-i18n="roomB_name">Phòng B</div>
+        <div class="s-type-size" style="color:var(--ac)">21m²</div><span class="stay-type-size">21m²</span>
+        <ul>
           <li data-i18n="roomB_li1">Phòng ngủ + bếp + WC riêng</li>
           <li data-i18n="roomB_li2">Diện tích hợp lý, đầy đủ công năng</li>
           <li data-i18n="roomB_li3">Phù hợp 1–2 người</li>
           <li data-i18n="roomB_li4">Bàn làm việc · tủ quần áo đầy đủ</li>
         </ul>
-        <div class="stay-type-avail" data-i18n="roomB_avail">3 căn · Lầu 1 / 2 / 3</div>
-        <div class="stay-type-footer">
-          <div>
-            <div class="stay-type-price-label" data-i18n="stay_rent_card">Giá thuê</div>
-            <div class="stay-type-price-val" style="color:var(--stay)">7.000.000₫<span style="font-size:.85rem;font-weight:400;color:var(--silver-soft)" data-i18n="stay_per_month">/tháng</span></div>
-          </div>
-          <button class="stay-type-btn"
-            style="background:var(--stay);color:var(--black);border-color:var(--stay)"
-            onclick="document.getElementById('stay-form').scrollIntoView({behavior:'smooth'})"
-            data-i18n="stay_book_now">Đặt ngay</button>
+        <div class="s-type-avail" data-i18n="roomB_avail">3 căn · Lầu 1 / 2 / 3</div>
+        <div class="s-type-foot">
+          <div><div class="s-type-pk" data-i18n="stay_rent_card">Giá thuê</div>
+            <div class="stay-type-price-val">7.000.000₫<span data-i18n="stay_per_month">/tháng</span></div></div>
+          <a href="#dat-lich" class="btn btn-sm btn-fill" data-room="2" data-i18n="stay_book_now">Đặt ngay</a>
         </div>
-      </div>
-
-      <!-- Type C: 24m² -->
-      <div class="stay-type-card reveal" style="transition-delay:.22s">
-        <div class="stay-type-name" data-i18n="roomC_name">Phòng C</div>
-        <div class="stay-type-size">24m²</div>
-        <ul class="stay-type-list">
+      </article>
+      <article class="card s-type stay-type-card rv">
+        <div class="card-k" data-i18n="roomC_name">Phòng C</div>
+        <div class="s-type-size">24m²</div><span class="stay-type-size">24m²</span>
+        <ul>
           <li data-i18n="roomC_li1">Phòng ngủ rộng + bếp + WC riêng</li>
           <li data-i18n="roomC_li2">Không gian thoáng đãng nhất</li>
           <li data-i18n="roomC_li3">Phù hợp couple · 1–2 người</li>
           <li data-i18n="roomC_li4">Góc làm việc riêng · tủ lớn hơn</li>
         </ul>
-        <div class="stay-type-avail" data-i18n="roomC_avail">3 căn · Lầu 1 / 2 / 3</div>
-        <div class="stay-type-footer">
-          <div>
-            <div class="stay-type-price-label" data-i18n="stay_rent_card">Giá thuê</div>
-            <div class="stay-type-price-val">8.000.000₫<span style="font-size:.85rem;font-weight:400;color:var(--silver-soft)" data-i18n="stay_per_month">/tháng</span></div>
-          </div>
-          <button class="stay-type-btn"
-            onclick="document.getElementById('stay-form').scrollIntoView({behavior:'smooth'})"
-            data-i18n="stay_book_now">Đặt ngay</button>
+        <div class="s-type-avail" data-i18n="roomC_avail">3 căn · Lầu 1 / 2 / 3</div>
+        <div class="s-type-foot">
+          <div><div class="s-type-pk" data-i18n="stay_rent_card">Giá thuê</div>
+            <div class="stay-type-price-val">8.000.000₫<span data-i18n="stay_per_month">/tháng</span></div></div>
+          <a href="#dat-lich" class="btn btn-sm" data-room="3" data-i18n="stay_book_now">Đặt ngay</a>
         </div>
-      </div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- --------------------------------------
-     AMENITIES
--------------------------------------- -->
-<section class="stay-section stay-section-mid">
-  <div class="container">
-    <div class="stay-section-label reveal" data-i18n="stay_amenities_label">Tiện ích</div>
-    <h2 class="stay-section-title reveal" style="transition-delay:.08s">
-      <span data-i18n="stay_amenities_t1">Đầy đủ.</span><br>
-      <em data-i18n="stay_amenities_t2">Không thiếu gì.</em>
-    </h2>
-    <div class="stay-amenities-grid reveal" style="transition-delay:.15s">
-
+<!-- ═══ 03 · TIỆN ÍCH ═══ -->
+<section id="tien-ich" class="blk-white">
+  <div class="wrap">
+    <div class="sec-top rv">
+      <span class="sec-idx">03 / 05</span>
+      <div>
+        <span class="lbl" data-i18n="stay_amenities_label">Tiện ích</span>
+        <h2><span data-i18n="stay_amenities_t1">Đầy đủ.</span> <span class="hl" data-i18n="stay_amenities_t2">Không thiếu gì.</span></h2>
+      </div>
+    </div>
+    <div class="s-amen rv">
       <!-- Máy lạnh -->
       <div class="stay-amenity">
         <svg class="stay-amenity-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
@@ -1103,399 +617,364 @@ gtag('config', 'G-FTTBTTNR0R');
   </div>
 </section>
 
-<!-- --------------------------------------
-     LOCATION
--------------------------------------- -->
-<section class="stay-section stay-section-dark">
-  <div class="container">
-    <div class="stay-section-label reveal" data-i18n="stay_loc_sec_label">Vị trí</div>
-    <h2 class="stay-section-title reveal" style="transition-delay:.08s">
-      <span data-i18n="stay_loc_t1">Mặt tiền lớn.</span><br>
-      <em data-i18n="stay_loc_t2">Tiện di chuyển.</em>
-    </h2>
-    <div class="stay-location-grid reveal" style="transition-delay:.15s">
-      <div class="stay-location-points">
-        <div class="stay-location-point">
-          <div class="stay-location-dot"></div>
-          <div>
-            <div class="stay-loc-title" data-i18n="loc1_title">Mặt tiền đường Quang Trung</div>
-            <div class="stay-loc-desc" data-i18n="loc1_desc">654A, P.11, Gò Vấp — đường lớn, dễ tìm, tiện di chuyển</div>
-          </div>
-        </div>
-        <div class="stay-location-point">
-          <div class="stay-location-dot"></div>
-          <div>
-            <div class="stay-loc-title" data-i18n="loc2_title">Tiện ăn uống & mua sắm</div>
-            <div class="stay-loc-desc" data-i18n="loc2_desc">Gần chợ Gò Vấp, siêu thị, quán ăn đa dạng xung quanh</div>
-          </div>
-        </div>
-        <div class="stay-location-point">
-          <div class="stay-location-dot"></div>
-          <div>
-            <div class="stay-loc-title" data-i18n="loc3_title">Kết nối trung tâm dễ dàng</div>
-            <div class="stay-loc-desc" data-i18n="loc3_desc">Cách Q.1 khoảng 20–25 phút · kết nối Q.12, Bình Thạnh, Tân Bình</div>
-          </div>
-        </div>
-        <div class="stay-location-point">
-          <div class="stay-location-dot"></div>
-          <div>
-            <div class="stay-loc-title" data-i18n="loc4_title">Gần khu giáo dục & y tế</div>
-            <div class="stay-loc-desc" data-i18n="loc4_desc">Phù hợp sinh viên, người đi làm khu vực Gò Vấp – Bình Thạnh</div>
-          </div>
-        </div>
-        <div class="stay-location-point">
-          <div class="stay-location-dot"></div>
-          <div>
-            <div class="stay-loc-title" data-i18n="loc5_title">An ninh khu dân cu</div>
-            <div class="stay-loc-desc" data-i18n="loc5_desc">Khu dân cư đông đúc, camera toà nhà, khoá cửa riêng từng phòng</div>
-          </div>
-        </div>
+<!-- ═══ 04 · VỊ TRÍ ═══ -->
+<section id="vi-tri" class="blk-ink">
+  <div class="wrap">
+    <div class="sec-top rv">
+      <span class="sec-idx">04 / 05</span>
+      <div>
+        <span class="lbl" data-i18n="stay_loc_sec_label">Vị trí</span>
+        <h2><span data-i18n="stay_loc_t1">Mặt tiền lớn.</span> <span data-i18n="stay_loc_t2">Tiện di chuyển.</span></h2>
       </div>
-      <div class="stay-map-box">
-        <!-- SVG pin icon -->
-        <svg width="52" height="60" viewBox="0 0 52 60" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:.55">
-          <path d="M26 4C16.06 4 8 12.06 8 22C8 35 26 56 26 56C26 56 44 35 44 22C44 12.06 35.94 4 26 4Z"
-            fill="rgba(38,105,92,.12)" stroke="#26695C" stroke-width="1.5" stroke-linejoin="round"/>
-          <circle cx="26" cy="22" r="7" stroke="#26695C" stroke-width="1.5" fill="rgba(38,105,92,.2)"/>
-          <circle cx="26" cy="22" r="2.5" fill="#26695C"/>
-          <!-- pulse ring -->
-          <circle cx="26" cy="22" r="11" stroke="#26695C" stroke-width=".6" opacity=".3"/>
+    </div>
+    <div class="s-loc rv">
+      <div>
+        <div class="s-loc-i"><div><div class="s-loc-t" data-i18n="loc1_title">Mặt tiền đường Quang Trung</div><div class="s-loc-d" data-i18n="loc1_desc">654A, P.11, Gò Vấp — đường lớn, dễ tìm, tiện di chuyển</div></div></div>
+        <div class="s-loc-i"><div><div class="s-loc-t" data-i18n="loc2_title">Tiện ăn uống &amp; mua sắm</div><div class="s-loc-d" data-i18n="loc2_desc">Gần chợ Gò Vấp, siêu thị, quán ăn đa dạng xung quanh</div></div></div>
+        <div class="s-loc-i"><div><div class="s-loc-t" data-i18n="loc3_title">Kết nối trung tâm dễ dàng</div><div class="s-loc-d" data-i18n="loc3_desc">Cách Q.1 khoảng 20–25 phút · kết nối Q.12, Bình Thạnh, Tân Bình</div></div></div>
+        <div class="s-loc-i"><div><div class="s-loc-t" data-i18n="loc4_title">Gần khu giáo dục &amp; y tế</div><div class="s-loc-d" data-i18n="loc4_desc">Phù hợp sinh viên, người đi làm khu vực Gò Vấp – Bình Thạnh</div></div></div>
+        <div class="s-loc-i"><div><div class="s-loc-t" data-i18n="loc5_title">An ninh khu dân cư</div><div class="s-loc-d" data-i18n="loc5_desc">Khu dân cư đông đúc, camera toà nhà, khoá cửa riêng từng phòng</div></div></div>
+      </div>
+      <div class="s-map">
+        <svg width="52" height="60" viewBox="0 0 52 60" fill="none" aria-hidden="true">
+          <path d="M26 4C16.06 4 8 12.06 8 22C8 35 26 56 26 56C26 56 44 35 44 22C44 12.06 35.94 4 26 4Z" fill="rgba(111,168,157,.14)" stroke="#6FA89D" stroke-width="1.5" stroke-linejoin="round"/>
+          <circle cx="26" cy="22" r="7" stroke="#6FA89D" stroke-width="1.5" fill="rgba(111,168,157,.22)"/>
+          <circle cx="26" cy="22" r="2.5" fill="#6FA89D"/>
         </svg>
-        <div style="font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cream)">654A Quang Trung</div>
-        <div style="font-size:.62rem;letter-spacing:.14em;color:var(--silver-soft)">Phường 11 · Gò Vấp · TP.HCM</div>
-        <div style="margin-top:.6rem;font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--stay);border:1px solid rgba(38,105,92,.3);padding:.35rem .9rem" data-i18n="map_note">Google Maps · Sẽ cập nhật</div>
+        <b>654A Quang Trung</b>
+        <span>Phường 11 · Gò Vấp · TP.HCM</span>
+        <i data-i18n="map_note">Google Maps · Sẽ cập nhật</i>
       </div>
     </div>
   </div>
 </section>
 
-<!-- --------------------------------------
-     PROCESS STEPS
--------------------------------------- -->
-<section class="stay-section stay-section-mid">
-  <div class="container">
-    <div class="stay-section-label reveal" data-i18n="stay_process_label">Quy trình</div>
-    <h2 class="stay-section-title reveal" style="transition-delay:.08s">
-      <span data-i18n="stay_process_t1">5 bước</span><br>
-      <em data-i18n="stay_process_t2">nhận phòng.</em>
-    </h2>
-    <div class="stay-steps-wrap reveal" style="transition-delay:.15s">
-      <div class="stay-step">
-        <div class="stay-step-num">01</div>
-        <div class="stay-step-title" data-i18n="step1_t">Điền form</div>
-        <div class="stay-step-note" data-i18n="step1_n">Điền thông tin đặt giữ chỗ bên dưới</div>
+<!-- ═══ 05 · QUY TRÌNH ═══ -->
+<section id="quy-trinh">
+  <div class="wrap">
+    <div class="sec-top rv">
+      <span class="sec-idx">05 / 05</span>
+      <div>
+        <span class="lbl" data-i18n="stay_process_label">Quy trình</span>
+        <h2><span data-i18n="stay_process_t1">5 bước</span> <span class="hl" data-i18n="stay_process_t2">nhận phòng.</span></h2>
       </div>
-      <div class="stay-step">
-        <div class="stay-step-num">02</div>
-        <div class="stay-step-title" data-i18n="step2_t">Tư vấn</div>
-        <div class="stay-step-note" data-i18n="step2_n">MERUVA liên hệ trong vòng 24h làm việc</div>
+    </div>
+    <div class="s-steps rv">
+      <div class="s-step"><div class="s-step-n">01</div><div class="s-step-t" data-i18n="step1_t">Điền form</div><div class="s-step-p" data-i18n="step1_n">Điền thông tin đặt giữ chỗ bên dưới</div></div>
+      <div class="s-step"><div class="s-step-n">02</div><div class="s-step-t" data-i18n="step2_t">Tư vấn</div><div class="s-step-p" data-i18n="step2_n">MERUVA liên hệ trong vòng 24h làm việc</div></div>
+      <div class="s-step"><div class="s-step-n">03</div><div class="s-step-t" data-i18n="step3_t">Đặt cọc</div><div class="s-step-p" data-i18n="step3_n">Cọc 1 tháng tiền thuê để giữ chỗ</div></div>
+      <div class="s-step"><div class="s-step-n">04</div><div class="s-step-t" data-i18n="step4_t">Ký hợp đồng</div><div class="s-step-p" data-i18n="step4_n">Ký khi hoàn thiện · Tháng 09/2026</div></div>
+      <div class="s-step"><div class="s-step-n">05</div><div class="s-step-t" data-i18n="step5_t">Nhận phòng</div><div class="s-step-p" data-i18n="step5_n">Bắt đầu cuộc sống tại MERUVA Stay</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ĐẶT LỊCH XEM PHÒNG ═══
+     Form KHÔNG mang data-appt-form: nó có xử lý riêng ở cuối file (gộp
+     loại phòng, số người, ngày nhận, email vào trường note) rồi ghi vào
+     bảng appointments trên Supabase — cùng bảng admin.html đọc. -->
+<section id="dat-lich" class="blk-ink">
+  <div class="wrap">
+    <div class="sec-top rv">
+      <span class="sec-idx" data-i18n="stay_form_label">Đặt giữ chỗ</span>
+      <div>
+        <span class="lbl" data-i18n="stay_form_label">Đặt giữ chỗ</span>
+        <h2><span data-i18n="stay_form_t1">Điền thông tin.</span> <span data-i18n="stay_form_t2">MERUVA liên hệ trong 24h.</span></h2>
       </div>
-      <div class="stay-step">
-        <div class="stay-step-num">03</div>
-        <div class="stay-step-title" data-i18n="step3_t">Đặt cọc</div>
-        <div class="stay-step-note" data-i18n="step3_n">Cọc 1 tháng tiền thuê để giữ chỗ</div>
+    </div>
+    <div class="s-book">
+      <div class="rv">
+        <div class="ci"><div class="ci-k" data-i18n="stay_loc_label">Vị trí</div><div class="ci-v">654A Quang Trung · Gò Vấp</div></div>
+        <div class="ci"><div class="ci-k">Email</div><div class="ci-v">meruva.main@gmail.com</div></div>
+        <div class="ci"><div class="ci-k" data-i18n="stay_coming_k">Hoàn thiện</div><div class="ci-v" data-i18n="stay_coming">Dự kiến hoàn thiện · Tháng 09 / 2026</div></div>
+        <div class="after">
+          <div class="after-i"><span class="n">01</span><span data-i18n="step2_n">MERUVA liên hệ trong vòng 24h làm việc</span></div>
+          <div class="after-i"><span class="n">02</span><span data-i18n="step3_n">Cọc 1 tháng tiền thuê để giữ chỗ</span></div>
+          <div class="after-i"><span class="n">03</span><span data-i18n="step4_n">Ký khi hoàn thiện · Tháng 09/2026</span></div>
+        </div>
       </div>
-      <div class="stay-step">
-        <div class="stay-step-num">04</div>
-        <div class="stay-step-title" data-i18n="step4_t">Ký hợp đồng</div>
-        <div class="stay-step-note" data-i18n="step4_n">Ký khi hoàn thiện · Tháng 09/2026</div>
-      </div>
-      <div class="stay-step">
-        <div class="stay-step-num">05</div>
-        <div class="stay-step-title" data-i18n="step5_t">Nhận phòng</div>
-        <div class="stay-step-note" data-i18n="step5_n">Bắt đầu cuộc sống tại MERUVA Stay</div>
+
+      <div class="rv">
+        <div class="s-thanks" id="formThanks" role="status">
+          <h3 data-i18n="st_thanks_t">Đăng ký <em>đã gửi thành công.</em></h3>
+          <p data-i18n="st_thanks_p">MERUVA đã nhận được thông tin của bạn và sẽ liên hệ trong vòng 24h làm việc. Cảm ơn bạn đã quan tâm đến MERUVA Stay.</p>
+        </div>
+
+        <form id="stayBookingForm" novalidate>
+          <div class="f-two">
+            <div class="f-row"><label for="s-name" data-i18n="sf_name">Họ và tên</label>
+              <input type="text" id="s-name" name="name" autocomplete="name" required data-i18n-placeholder="sf_name_ph" placeholder="Nguyễn Văn A"></div>
+            <div class="f-row"><label for="s-phone" data-i18n="sf_phone">Số điện thoại / Zalo</label>
+              <input type="tel" id="s-phone" name="phone" autocomplete="tel" required data-i18n-placeholder="sf_phone_ph" placeholder="0912 345 678"></div>
+          </div>
+          <div class="f-two">
+            <div class="f-row"><label for="s-email" data-i18n="sf_email">Email</label>
+              <input type="email" id="s-email" name="email" autocomplete="email" data-i18n-placeholder="st_email_ph" placeholder="ten@email.com"></div>
+            <div class="f-row"><label for="s-room" data-i18n="sf_room">Loại studio quan tâm</label>
+              <select id="s-room" name="room_type">
+                <option value="" data-i18n="sf_room_default">— Chọn loại phòng —</option>
+                <option data-i18n="sf_room_opt1">Phòng A · 17m² · 6.000.000₫/tháng</option>
+                <option data-i18n="sf_room_opt2">Phòng B · 21m² · 7.000.000₫/tháng</option>
+                <option data-i18n="sf_room_opt3">Phòng C · 24m² · 8.000.000₫/tháng</option>
+                <option data-i18n="sf_room_opt4">Chưa quyết định · cần tư vấn thêm</option>
+              </select></div>
+          </div>
+          <div class="f-two">
+            <div class="f-row"><label for="s-people" data-i18n="sf_people">Số người ở</label>
+              <select id="s-people" name="occupants">
+                <option value="" data-i18n="sf_people_default">— Chọn —</option>
+                <option data-i18n="sf_people_1">1 người</option>
+                <option data-i18n="sf_people_2">2 người</option>
+              </select></div>
+            <div class="f-row"><label for="s-movein" data-i18n="sf_movein">Thời gian muốn nhận phòng</label>
+              <select id="s-movein" name="move_in">
+                <option value="" data-i18n="sf_movein_default">— Chọn —</option>
+                <option data-i18n="sf_movein_1">Tháng 09/2026 (sớm nhất)</option>
+                <option data-i18n="sf_movein_2">Tháng 10/2026</option>
+                <option data-i18n="sf_movein_3">Tháng 11/2026 trở đi</option>
+              </select></div>
+          </div>
+          <div class="f-row"><label for="s-note" data-i18n="sf_note">Ghi chú thêm</label>
+            <textarea id="s-note" name="note" rows="3" data-i18n-placeholder="sf_note_ph" placeholder="Yêu cầu đặc biệt, câu hỏi thêm..."></textarea></div>
+          <button type="submit" class="btn btn-fill" id="formSubmitBtn" data-i18n="sf_send">Gửi đăng ký →</button>
+        </form>
       </div>
     </div>
   </div>
 </section>
 
-<!-- --------------------------------------
-     BOOKING FORM
--------------------------------------- -->
-<section class="stay-section stay-section-dark" id="stay-form">
-  <div class="container">
-    <div class="stay-section-label reveal" data-i18n="stay_form_label">Đặt giữ chỗ</div>
-    <h2 class="stay-section-title reveal" style="transition-delay:.08s;margin-bottom:3rem">
-      <span data-i18n="stay_form_t1">Điền thông tin.</span><br>
-      <em data-i18n="stay_form_t2">MERUVA liên hệ trong 24h.</em>
-    </h2>
-
-    <!-- -- Thank-you state (ẩn cho đến khi gửi thành công) -- -->
-    <div class="stay-form-thanks reveal" id="formThanks" style="transition-delay:.1s">
-      <div class="stay-form-thanks-icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 6 9 17 4 12"/>
-        </svg>
+<!-- ═══ HỎI ĐÁP ═══ -->
+<section id="hoi-dap">
+  <div class="wrap">
+    <div class="sec-top rv">
+      <span class="sec-idx" data-i18n="st_nav_faq">Hỏi đáp</span>
+      <div>
+        <span class="lbl" data-i18n="stay_faq_label">Câu hỏi thường gặp</span>
+        <h2><span data-i18n="stay_faq_t1">Hỏi &amp;</span> <span class="hl" data-i18n="stay_faq_t2">Đáp.</span></h2>
       </div>
-      <div class="stay-form-thanks-title">Đăng ký<br><em>đã gửi thành công.</em></div>
-      <div class="stay-form-thanks-sub">
-        MERUVA đã nhận được thông tin của bạn và sẽ liên hệ trong vòng 24h làm việc.
-        Cảm ơn bạn đã quan tâm đến MERUVA Stay ☕
-      </div>
-      <div class="stay-form-thanks-note">MERUVA Stay · 654A Quang Trung, Gò Vấp</div>
     </div>
-
-    <!-- -- Form thật -- -->
-    <!-- Form nay do JS xu ly hoan toan: ghi thang vao bang 'appointments'
-         tren Supabase (xem cuoi file). Truoc day o day co
-         action="https://api.web3forms.com/submit" method="POST" — nhung
-         form KHONG co input access_key nen Web3Forms se tu choi. Neu JS
-         hong, trinh duyet se POST that sang do va khach mat du lieu ma
-         van tuong da gui. Da bo di cho khoi hieu nham.
-         Muon co duong du phong bang email thi phai them access_key. -->
-    <form id="stayBookingForm"
-      style="max-width:700px"
-      class="reveal"
-      novalidate>
-
-      <div class="stay-form-grid">
-        <div class="cf-row">
-          <label data-i18n="sf_name">Họ và tên</label>
-          <input type="text" name="name" required
-            data-i18n-placeholder="sf_name_ph" placeholder="Nguyễn Văn A">
-        </div>
-        <div class="cf-row">
-          <label data-i18n="sf_phone">Số điện thoại / Zalo</label>
-          <input type="tel" name="phone" required
-            data-i18n-placeholder="sf_phone_ph" placeholder="0912 345 678">
-        </div>
-        <div class="cf-row">
-          <label data-i18n="sf_email">Email</label>
-          <input type="email" name="email"
-            placeholder="ten@email.com">
-        </div>
-        <div class="cf-row">
-          <label data-i18n="sf_room">Loại studio quan tâm</label>
-          <select name="room_type" class="stay-select">
-            <option value="" data-i18n="sf_room_default">— Chọn loại phòng —</option>
-            <option data-i18n="sf_room_opt1">Phòng A · 17m² · 6.000.000₫/tháng</option>
-            <option data-i18n="sf_room_opt2">Phòng B · 21m² · 7.000.000₫/tháng</option>
-            <option data-i18n="sf_room_opt3">Phòng C · 24m² · 8.000.000₫/tháng</option>
-            <option data-i18n="sf_room_opt4">Chưa quyết định · cần tư vấn thêm</option>
-          </select>
-        </div>
-        <div class="cf-row">
-          <label data-i18n="sf_people">Số người ở</label>
-          <select name="occupants" class="stay-select">
-            <option value="" data-i18n="sf_people_default">— Chọn —</option>
-            <option data-i18n="sf_people_1">1 người</option>
-            <option data-i18n="sf_people_2">2 người</option>
-          </select>
-        </div>
-        <div class="cf-row">
-          <label data-i18n="sf_movein">Thời gian muốn nhận phòng</label>
-          <select name="move_in" class="stay-select">
-            <option value="" data-i18n="sf_movein_default">— Chọn —</option>
-            <option data-i18n="sf_movein_1">Tháng 09/2026 (sớm nhất)</option>
-            <option data-i18n="sf_movein_2">Tháng 10/2026</option>
-            <option data-i18n="sf_movein_3">Tháng 11/2026 trở đi</option>
-          </select>
-        </div>
-      </div>
-      <div class="cf-row">
-        <label data-i18n="sf_note">Ghi chú thêm</label>
-        <textarea name="note" rows="3"
-          data-i18n-placeholder="sf_note_ph"
-          placeholder="Yêu cầu đặc biệt, câu hỏi thêm..."></textarea>
-      </div>
-      <button type="submit" class="btn-submit-stay" id="formSubmitBtn" data-i18n="sf_send">
-        Gửi đăng ký →
-      </button>
-
-    </form>
-  </div>
-</section>
-
-<!-- --------------------------------------
-     FAQ
--------------------------------------- -->
-<section class="stay-section stay-section-mid">
-  <div class="container">
-    <div class="stay-section-label reveal" data-i18n="stay_faq_label">Câu hỏi thường gặp</div>
-    <h2 class="stay-section-title reveal" style="transition-delay:.08s;margin-bottom:2rem">
-      <span data-i18n="stay_faq_t1">Hỏi &amp;</span> <em data-i18n="stay_faq_t2">Đáp.</em>
-    </h2>
-    <div class="stay-faq-list reveal" style="transition-delay:.15s">
-      <div class="stay-faq-item">
-        <div class="stay-faq-q" onclick="toggleFaq(this)">
-          <span data-i18n="faq1_q">Cọc bao nhiêu để giữ chỗ?</span>
-          <div class="stay-faq-toggle">+</div>
-        </div>
-        <div class="stay-faq-a" data-i18n="faq1_a">
-          Cọc 1 tháng tiền thuê để giữ chỗ (6.000.000₫ · 7.000.000₫ · hoặc 8.000.000₫ tùy loại phòng). Khoản cọc được tính vào tháng đầu tiên khi nhận phòng. Hoàn cọc 100% nếu hủy trước ngày nhận phòng 30 ngày.
-        </div>
-      </div>
-      <div class="stay-faq-item">
-        <div class="stay-faq-q" onclick="toggleFaq(this)">
-          <span data-i18n="faq2_q">Nếu công trình trễ tiến độ thì sao?</span>
-          <div class="stay-faq-toggle">+</div>
-        </div>
-        <div class="stay-faq-a" data-i18n="faq2_a">
-          MERUVA sẽ thông báo sớm nếu có thay đổi tiến độ. Khách đặt giữ chỗ có quyền hoàn cọc toàn bộ 100% hoặc tiếp tục chờ — không phát sinh bất kỳ chi phí nào.
-        </div>
-      </div>
-      <div class="stay-faq-item">
-        <div class="stay-faq-q" onclick="toggleFaq(this)">
-          <span data-i18n="faq3_q">Có nuôi thú cưng được không?</span>
-          <div class="stay-faq-toggle">+</div>
-        </div>
-        <div class="stay-faq-a" data-i18n="faq3_a">
-          Hiện tại MERUVA Stay chưa hỗ trợ nuôi thú cưng trong giai đoạn đầu. Chính sách có thể được cập nhật sau khi toà nhà đi vào hoạt động và lấy ý kiến cư dân.
-        </div>
-      </div>
-      <div class="stay-faq-item">
-        <div class="stay-faq-q" onclick="toggleFaq(this)">
-          <span data-i18n="faq4_q">Có ký hợp đồng dài hạn được không?</span>
-          <div class="stay-faq-toggle">+</div>
-        </div>
-        <div class="stay-faq-a" data-i18n="faq4_a">
-          Hợp đồng tối thiểu 3 tháng. Hợp đồng 6 tháng giảm thêm 3%, hợp đồng 1 năm giảm thêm 5% so với giá ưu đãi. Liên hệ MERUVA để được tư vấn phương án phù hợp nhất.
-        </div>
-      </div>
-      <div class="stay-faq-item">
-        <div class="stay-faq-q" onclick="toggleFaq(this)">
-          <span data-i18n="faq5_q">Thanh toán theo tháng, quý hay năm?</span>
-          <div class="stay-faq-toggle">+</div>
-        </div>
-        <div class="stay-faq-a" data-i18n="faq5_a">
-          Hỗ trợ cả 3 hình thức. Thanh toán theo tháng (bình thường), theo quý giảm thêm 3%, theo năm giảm thêm 5% — áp dụng trên mức giá ưu đãi đặt trước.
-        </div>
-      </div>
+    <div class="qa rv">
+      <details><summary data-i18n="faq1_q">Cọc bao nhiêu để giữ chỗ?</summary><div class="qa-a" data-i18n="faq1_a">Cọc 1 tháng tiền thuê để giữ chỗ (6.000.000₫ · 7.000.000₫ · hoặc 8.000.000₫ tùy loại phòng). Khoản cọc được tính vào tháng đầu tiên khi nhận phòng. Hoàn cọc 100% nếu hủy trước ngày nhận phòng 30 ngày.</div></details>
+      <details><summary data-i18n="faq2_q">Nếu công trình trễ tiến độ thì sao?</summary><div class="qa-a" data-i18n="faq2_a">MERUVA sẽ thông báo sớm nếu có thay đổi tiến độ. Khách đặt giữ chỗ có quyền hoàn cọc toàn bộ 100% hoặc tiếp tục chờ — không phát sinh bất kỳ chi phí nào.</div></details>
+      <details><summary data-i18n="faq3_q">Có nuôi thú cưng được không?</summary><div class="qa-a" data-i18n="faq3_a">Hiện tại MERUVA Stay chưa hỗ trợ nuôi thú cưng trong giai đoạn đầu. Chính sách có thể được cập nhật sau khi toà nhà đi vào hoạt động và lấy ý kiến cư dân.</div></details>
+      <details><summary data-i18n="faq4_q">Có ký hợp đồng dài hạn được không?</summary><div class="qa-a" data-i18n="faq4_a">Hợp đồng tối thiểu 3 tháng. Hợp đồng 6 tháng giảm thêm 3%, hợp đồng 1 năm giảm thêm 5% so với giá ưu đãi. Liên hệ MERUVA để được tư vấn phương án phù hợp nhất.</div></details>
+      <details><summary data-i18n="faq5_q">Thanh toán theo tháng, quý hay năm?</summary><div class="qa-a" data-i18n="faq5_a">Hỗ trợ cả 3 hình thức. Thanh toán theo tháng (bình thường), theo quý giảm thêm 3%, theo năm giảm thêm 5% — áp dụng trên mức giá ưu đãi đặt trước.</div></details>
     </div>
   </div>
 </section>
 
 </main>
 
-<!-- --------------------------------------
-     FOOTER
--------------------------------------- -->
-<div class="stay-footer">
-  <span>MERUVA Stay · 654A Quang Trung, Gò Vấp</span>
-  <a href="../index.html" data-i18n="sp_back">← Quay lại hệ sinh thái</a>
-  <span>meruva.vn</span>
+<footer>
+  <div class="wrap f-in">
+    <div>
+      <div class="f-name">MERUVA</div>
+      <div class="f-tag" data-i18n="st_ft_tag">Stay · 654A Quang Trung, Gò Vấp</div>
+    </div>
+    <ul class="f-links">
+      <li><a href="#loai-phong" data-i18n="st_nav_rooms">Loại phòng</a></li>
+      <li><a href="#dat-lich" data-i18n="st_book">Đặt lịch xem phòng</a></li>
+      <li><a href="../MeruvaNews/Main_news.html" data-i18n="st_ft_news">Tin mới</a></li>
+      <li><a href="../index.html" data-i18n="st_ft_home">Trang chủ</a></li>
+    </ul>
+    <div class="f-right">
+      <div class="f-copy">© 2026 MERUVA · meruva.vn</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ MÁY TÍNH GIÁ (nút nổi + ngăn kéo) ═══ -->
+<!-- FAB -->
+<button id="calc-fab" type="button" onclick="toggleCalc()" aria-label="Tính giá phòng">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="2" width="16" height="20" rx="2"/>
+    <line x1="8" y1="6" x2="16" y2="6"/>
+    <line x1="8" y1="10" x2="10" y2="10"/>
+    <line x1="14" y1="10" x2="16" y2="10"/>
+    <line x1="8" y1="14" x2="10" y2="14"/>
+    <line x1="14" y1="14" x2="16" y2="14"/>
+    <line x1="8" y1="18" x2="10" y2="18"/>
+    <line x1="14" y1="18" x2="16" y2="18"/>
+  </svg>
+  <div id="calc-fab-tip">Tính giá</div>
+</button>
+
+<!-- Backdrop -->
+<div id="calc-backdrop" onclick="closeCalc()"></div>
+
+<!-- Panel -->
+<div id="calc-panel">
+  <!-- Header -->
+  <div id="calc-ph">
+    <div>
+      <div class="cph-brand">MERUVA Stay</div>
+      <div class="cph-sub">Bảng tính giá · Tham khảo</div>
+    </div>
+    <button id="calc-close" type="button" onclick="closeCalc()" aria-label="Đóng">✕</button>
+  </div>
+
+  <!-- Body -->
+  <div id="calc-pb">
+
+    <!-- Controls -->
+    <div class="cc-block">
+      <div class="cc-title">Thông tin cần tính</div>
+      <div class="cc-grid">
+
+        <div class="cc-grp">
+          <label>Loại & diện tích</label>
+          <select id="c-sRoom" class="cc-sel" onchange="calcOnRoomChange()">
+            <optgroup label="Phòng Stay">
+              <option value="17">Phòng 17m² — 6tr/tháng</option>
+              <option value="21">Phòng 21m² — 7tr/tháng</option>
+              <option value="24">Phòng 24m² — 8tr/tháng</option>
+            </optgroup>
+            <optgroup label="Mặt bằng">
+              <option value="mb">Mặt bằng 26m² + sân — 20tr/tháng</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="cc-grp" id="c-cgCust">
+          <label>Nhóm khách</label>
+          <select id="c-sCust" class="cc-sel" onchange="calcOnCustChange()">
+            <option value="worker">Người đi làm</option>
+            <option value="student">Sinh viên — Scholar</option>
+          </select>
+        </div>
+
+        <div class="cc-grp" id="c-cgTier">
+          <label>Thẻ thành viên</label>
+          <select id="c-sTier" class="cc-sel" onchange="calcRender()">
+            <option value="none">Không có thẻ</option>
+            <option value="summit">Summit — 500k/năm</option>
+            <option value="gold">Gold — 1.5tr/năm</option>
+            <option value="peak">Peak — 2tr/năm</option>
+          </select>
+        </div>
+
+        <div class="cc-grp" id="c-cgTerm">
+          <label>Thời hạn HĐ</label>
+          <select id="c-sTerm" class="cc-sel" onchange="calcRender()">
+            <option value="m">Từng tháng</option>
+            <option value="3">3 tháng</option>
+            <option value="6">6 tháng (-3%)</option>
+            <option value="12" selected>12 tháng (-5%)</option>
+          </select>
+        </div>
+
+        <div class="cc-grp" id="c-cgTiming" style="grid-column:1/-1">
+          <label>Thời điểm đăng ký</label>
+          <div class="cc-tog">
+            <button type="button" class="cc-tbtn on" id="c-bBefore" onclick="calcSetT('before')">Trước 1/9 12h</button>
+            <button type="button" class="cc-tbtn" id="c-bAfter" onclick="calcSetT('after')">Sau 1/9 12h</button>
+          </div>
+        </div>
+
+        <div class="cc-grp c-hide" id="c-cgScholarLevel" style="grid-column:1/-1">
+          <label>Mức Scholar</label>
+          <select id="c-sScholarLevel" class="cc-sel" onchange="calcRender()">
+            <option value="base">Scholar — 1 tiêu chí (-500k/tháng)</option>
+            <option value="plus">Scholar+ — Học + XH (-700k/tháng)</option>
+            <option value="elite">Scholar Elite — Cả 3 + Community (-1tr/tháng)</option>
+          </select>
+        </div>
+
+        <div class="cc-grp c-hide" id="c-cgMBTerm">
+          <label>Thời hạn HĐ</label>
+          <select id="c-mbTerm" class="cc-sel" onchange="calcRender()">
+            <option value="6">6 tháng (-5%)</option>
+            <option value="12" selected>12 tháng (-10%)</option>
+          </select>
+        </div>
+        <div class="cc-grp c-hide" id="c-cgMBType">
+          <label>Loại tenant</label>
+          <select id="c-mbType" class="cc-sel" onchange="calcRender()">
+            <option value="normal">Thông thường</option>
+            <option value="partner">Partner MERUVA (-3%)</option>
+          </select>
+        </div>
+        <div class="cc-grp c-hide" id="c-cgMBDeposit">
+          <label>Số tháng cọc</label>
+          <select id="c-mbDeposit" class="cc-sel" onchange="calcRender()">
+            <option value="2">2 tháng — không giảm</option>
+            <option value="3">3 tháng — giảm thêm 2%</option>
+            <option value="4">4 tháng — giảm thêm 4%</option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bill output -->
+    <div id="c-bill"></div>
+
+  </div><!-- /calc-pb -->
+
+  <!-- Footer -->
+  <div id="calc-pf">
+    <button type="button" id="calc-confirm" onclick="confirmCalcSelection()">
+      Chốt phòng này — điền vào form →
+    </button>
+  </div>
 </div>
 
-<!-- -------------------- SCRIPTS -------------------- -->
-<!-- Fallback: nếu shared scripts không load được (file:// mode), xoá loader sau 2.5s -->
+<script src="stay-lang.js?v=1"></script>
+<script src="../meruva.js?v=3"></script>
 <script>
-(function(){
-  var FALLBACK_MS = 2500;
-  function removeFallbackLoader() {
-    var l = document.getElementById('page-loader');
-    if (l && !l.classList.contains('out')) {
-      l.classList.add('out');
-      setTimeout(function(){ if(l.parentNode) l.remove(); }, 750);
-    }
-    // Ensure scroll is always enabled
-    document.documentElement.style.overflow = '';
-    document.body.style.overflow = '';
+/* ═══ MERUVA Stay — phần riêng của trang ═══
+   Khung trang, ngôn ngữ, hiện dần: ../meruva.js
+   Ở đây: sơ đồ tầng · trạng thái + giá phòng từ Supabase · form đặt lịch */
+(function () {
+  'use strict';
+  function T() { var D = window.MERUVA_T || {}; return D[window.MERUVA.lang] || D.vi || {}; }
+
+  /* ── trạng thái + giá phòng thật (bảng rooms, đồng bộ với admin.html) ── */
+  var stayRoomStatus = {};   /* { '301': {free:true, price:'7.000.000₫', area:21} } */
+
+  function stayPriceShort(price) {
+    var n = parseInt(String(price).replace(/\D/g, ''), 10);
+    if (!n) return null;
+    var tr = n / 1e6;
+    return (tr % 1 === 0 ? tr : tr.toFixed(1)) + 'tr';
   }
-  setTimeout(removeFallbackLoader, FALLBACK_MS);
-  // Also fire when shared.js finishes (via DOMContentLoaded backup)
-  document.addEventListener('DOMContentLoaded', function() {
-    setTimeout(removeFallbackLoader, 2000);
-  });
-})();
-</script>
-<!-- supabase-js chuyển từ <head> xuống đây: không chặn render phần trên trang;
-     pin version cụ thể để lib ra bản mới không làm vỡ trang -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.2"></script>
-<script src="../meruva_lang.js?v=6"></script>
-<script src="../meruva-shared.js?v=3"></script>
-<script>
-/* -- PARTICLES (teal color for Stay) -- */
-(function initStayParticles() {
-  const c = document.getElementById('particles');
-  if (!c) return;
-  for (let i = 0; i < 24; i++) {
-    const p = document.createElement('div');
-    p.className = 'particle';
-    const x = Math.random() * 100;
-    const dur = 7 + Math.random() * 10;
-    const delay = Math.random() * 12;
-    const drift = (Math.random() - .5) * 100;
-    p.style.cssText = `left:${x}%;--dur:${dur}s;--delay:-${delay}s;--drift:${drift}px`;
-    c.appendChild(p);
-  }
-})();
-
-/* -- FAQ ACCORDION -- */
-function toggleFaq(el) {
-  const item = el.closest('.stay-faq-item');
-  const isOpen = item.classList.contains('open');
-  document.querySelectorAll('.stay-faq-item.open').forEach(i => i.classList.remove('open'));
-  if (!isOpen) item.classList.add('open');
-}
-
-/* -- FLOOR EXPLORER -- */
-var floorExplorerInited = false;
-
-/* -- trạng thái + giá phòng thật, đọc từ Supabase (đồng bộ với admin.html) -- */
-var stayRoomStatus = {}; // { '301': {free:true, price:'7.000.000₫', area:21}, ... }
-var STAY_STATUS_TEXT = {
-  vi: {free:'Còn trống', occ:'Đã cho thuê', mo:' / tháng'},
-  en: {free:'Available', occ:'Occupied', mo:' / month'},
-  ja: {free:'空室', occ:'入居中', mo:' / 月'}
-};
-/* Client Supabase dùng chung cho cả trang (trạng thái phòng + form đặt lịch) */
-window.__meruvaSb = window.__meruvaSb || window.supabase.createClient(
-  'https://ztqyojsyafhpkmhrawtd.supabase.co',
-  'sb_publishable_fDQp-ygVduxkor0ocVqQLQ_flK6v-qv'
-);
-function stayPriceShort(price) {
-  // '6.000.000₫' → '6tr' · '7.500.000₫' → '7.5tr'
-  var n = parseInt(String(price).replace(/\D/g, ''), 10);
-  if (!n) return null;
-  var tr = n / 1e6;
-  return (tr % 1 === 0 ? tr : tr.toFixed(1)) + 'tr';
-}
-function applyStayPrices() {
-  // Gom giá theo diện tích (17/21/24m²) từ các phòng trong DB
-  var byArea = {};
-  Object.keys(stayRoomStatus).forEach(function(id) {
-    var rec = stayRoomStatus[id];
-    if (rec.area && rec.price) byArea[rec.area] = rec.price;
-  });
-  // 1) Bảng giá hero (6tr/7tr/8tr)
-  document.querySelectorAll('.stay-price-cell').forEach(function(cell) {
-    var sizeEl = cell.querySelector('.stay-price-size');
-    var valEl = cell.querySelector('.stay-price-val');
-    if (!sizeEl || !valEl) return;
-    var short = byArea[parseInt(sizeEl.textContent, 10)];
-    if (short) valEl.textContent = stayPriceShort(short) || valEl.textContent;
-  });
-  // 2) Thẻ loại phòng (6.000.000₫/tháng) — giữ nguyên span "/tháng" đa ngôn ngữ
-  document.querySelectorAll('.stay-type-card').forEach(function(card) {
-    var sizeEl = card.querySelector('.stay-type-size');
-    var valEl = card.querySelector('.stay-type-price-val');
-    if (!sizeEl || !valEl) return;
-    var price = byArea[parseInt(sizeEl.textContent, 10)];
-    if (!price) return;
-    var span = valEl.querySelector('span');
-    valEl.textContent = price;
-    if (span) valEl.appendChild(span);
-  });
-}
-function loadStayRoomStatus() {
-  window.__meruvaSb.from('rooms').select('*').then(function(res) {
-    if (res.error) { console.error('load room status', res.error); return; }
-    stayRoomStatus = {};
-    (res.data || []).forEach(function(r) {
-      stayRoomStatus[r.id] = {free: r.is_free, price: r.price, area: r.area};
+  function applyStayPrices() {
+    var byArea = {};
+    Object.keys(stayRoomStatus).forEach(function (id) {
+      var r = stayRoomStatus[id];
+      if (r.area && r.price) byArea[r.area] = r.price;
     });
+    document.querySelectorAll('.stay-price-cell').forEach(function (cell) {
+      var s = cell.querySelector('.stay-price-size'), v = cell.querySelector('.stay-price-val');
+      var p = s && byArea[parseInt(s.textContent, 10)];
+      if (p) v.textContent = stayPriceShort(p) || v.textContent;
+    });
+    document.querySelectorAll('.stay-type-card').forEach(function (card) {
+      var s = card.querySelector('.stay-type-size'), v = card.querySelector('.stay-type-price-val');
+      var p = s && byArea[parseInt(s.textContent, 10)];
+      if (!p || !v) return;
+      var span = v.querySelector('span');
+      v.textContent = p;
+      if (span) v.appendChild(span);
+    });
+  }
+  /* Lỗi mạng → giữ nguyên giá dự phòng trong HTML, không để trống. */
+  window.MERUVA.supa().then(function (sb) {
+    return sb.from('rooms').select('*');
+  }).then(function (res) {
+    if (!res || res.error) { if (res) console.error('load room status', res.error); return; }
+    stayRoomStatus = {};
+    (res.data || []).forEach(function (r) { stayRoomStatus[r.id] = { free: r.is_free, price: r.price, area: r.area }; });
     applyStayPrices();
-    var active = document.querySelector('#stayFseNav .sfn-active');
-    if (active) selectFloor(parseInt(active.dataset.navFloor));
-  });
-}
-loadStayRoomStatus();
+    if (curFloor) selectFloor(curFloor);
+  }).catch(function () {});
 
+  /* ── sơ đồ tầng ── */
 function makeFloorPlanSVG(floor) {
-  const c = 'rgba(38,105,92,';
+  const c = 'rgba(65,118,109,';
   /* Nen da doi tu toi sang giay: chu phu trong so do phai la muc,
      khong con la xam sang — neu khong se chim mat tren nen sang. */
-  const w = 'rgba(42,40,35,';
+  const w = 'rgba(35,34,31,';
 
   if (floor === 1) {
     return `<svg viewBox="0 0 480 105" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block">
@@ -1567,583 +1046,131 @@ function makeFloorPlanSVG(floor) {
   </svg>`;
 }
 
-function initFloorExplorer() {
-  if (floorExplorerInited) return;
-  floorExplorerInited = true;
-  const stack = document.getElementById('stayFseStack');
-  const nav   = document.getElementById('stayFseNav');
-  const L = window.MERUVA_LANG[window.currentLang || 'vi'] || window.MERUVA_LANG.vi;
-  const floorData = L.floorData;
-  if (!stack || !nav || !floorData) return;
+  var inited = false, curFloor = 0;
+  function initFloorExplorer() {
+    if (inited) return;
+    var stack = document.getElementById('stayFseStack'), nav = document.getElementById('stayFseNav');
+    var fd = T().floorData;
+    if (!stack || !nav || !fd) return;
+    inited = true;
+    [4, 3, 2, 1].forEach(function (num) {
+      var fl = document.createElement('div');
+      fl.className = 'sfl'; fl.dataset.floor = num;
+      fl.setAttribute('role', 'button'); fl.tabIndex = 0;
+      fl.innerHTML = '<div class="sfl-inner">' + makeFloorPlanSVG(num) + '</div>';
+      fl.addEventListener('click', function () { selectFloor(num); });
+      fl.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectFloor(num); } });
+      stack.appendChild(fl);
 
-  [4,3,2,1].forEach(num => {
-    const fl = document.createElement('div');
-    fl.className = 'sfl';
-    fl.dataset.floor = num;
-    fl.innerHTML = `<div class="sfl-inner">${makeFloorPlanSVG(num)}</div>`;
-    fl.addEventListener('click', () => selectFloor(num));
-    stack.appendChild(fl);
-  });
-
-  [4,3,2,1].forEach(num => {
-    const d = floorData[num];
-    const ni = document.createElement('div');
-    ni.className = 'sfn-item';
-    ni.dataset.navFloor = num;
-    ni.innerHTML = `<div class="sfn-line"></div><div class="sfn-label">${d.label}</div>`;
-    ni.addEventListener('click', () => selectFloor(num));
-    nav.appendChild(ni);
-  });
-
-  setTimeout(() => selectFloor(4), 80);
-}
-
-function selectFloor(num) {
-  document.querySelectorAll('#stayFseStack .sfl').forEach(fl => {
-    const fn = parseInt(fl.dataset.floor);
-    fl.classList.remove('sfl-active','sfl-dim');
-    if (fn === num) fl.classList.add('sfl-active');
-    else fl.classList.add('sfl-dim');
-  });
-  document.querySelectorAll('#stayFseNav .sfn-item').forEach(ni => {
-    ni.classList.toggle('sfn-active', parseInt(ni.dataset.navFloor) === num);
-  });
-
-  const L = window.MERUVA_LANG[window.currentLang || 'vi'] || window.MERUVA_LANG.vi;
-  const d = L.floorData[num];
-  if (!d) return;
-
-  document.getElementById('sfpTag').textContent   = d.tag;
-  document.getElementById('sfpTitle').textContent = d.label;
-  document.getElementById('sfpSub').textContent   = d.desc;
-  const statusText = STAY_STATUS_TEXT[window.currentLang] || STAY_STATUS_TEXT.vi;
-  document.getElementById('sfpRooms').innerHTML   = d.rooms.map(r => {
-    const idMatch = r.n.match(/\d{3}/);
-    const rid = idMatch ? idMatch[0] : null;
-    let statusHtml = '';
-    let priceText = r.d; // mặc định lấy giá tĩnh trong meruva_lang.js
-    if (rid && Object.prototype.hasOwnProperty.call(stayRoomStatus, rid)) {
-      const rec = stayRoomStatus[rid];
-      statusHtml = `<span class="sfp-room-status ${rec.free ? 'free' : 'occupied'}">${rec.free ? statusText.free : statusText.occ}</span>`;
-      if (rec.price) priceText = rec.price + statusText.mo; // giá thật từ database
-    }
-    return `<div class="sfp-room"><div><div class="sfp-room-n">${r.n}</div><div class="sfp-room-d">${priceText}</div></div><div class="sfp-room-right">${statusHtml}</div></div>`;
-  }).join('');
-
-  const inner = document.getElementById('stayFloorPanelInner');
-  inner.classList.remove('sfp-vis');
-  void inner.offsetWidth;
-  requestAnimationFrame(() => inner.classList.add('sfp-vis'));
-}
-
-/* -- INIT FLOOR EXPLORER via IntersectionObserver -- */
-(function() {
-  const section = document.getElementById('stay-floor-section');
-  if (!section) return;
-  const io = new IntersectionObserver(entries => {
-    if (entries[0].isIntersecting) {
-      initFloorExplorer();
-      io.disconnect();
-    }
-  }, { threshold: 0.15 });
-  io.observe(section);
-})();
-
-/* -- LANG UPDATE for Stay-specific content -- */
-const _origSetLang = window.setLang;
-window.setLang = function(lang) {
-  _origSetLang(lang);
-  document.documentElement.lang = lang;
-  // Refresh floor explorer nav labels on language change
-  const L = window.MERUVA_LANG[lang] || window.MERUVA_LANG.vi;
-  if (floorExplorerInited && L.floorData) {
-    document.querySelectorAll('#stayFseNav .sfn-item').forEach(ni => {
-      const num = parseInt(ni.dataset.navFloor);
-      const d = L.floorData[num];
-      if (d) ni.querySelector('.sfn-label').textContent = d.label;
+      var ni = document.createElement('button');
+      ni.type = 'button'; ni.className = 'sfn-item'; ni.dataset.navFloor = num;
+      ni.style.cssText = 'background:none;border-top:0;border-right:0;border-bottom:0;font:inherit;text-align:left';
+      ni.innerHTML = '<span class="sfn-label">' + fd[num].label + '</span>';
+      ni.addEventListener('click', function () { selectFloor(num); });
+      nav.appendChild(ni);
     });
-    // Re-select active floor
-    const active = document.querySelector('#stayFseNav .sfn-active');
-    if (active) selectFloor(parseInt(active.dataset.navFloor));
+    selectFloor(4);
   }
-};
 
-document.addEventListener('DOMContentLoaded', function() {
-  document.documentElement.lang = window.currentLang || 'vi';
-});
+  function selectFloor(num) {
+    curFloor = num;
+    document.querySelectorAll('#stayFseStack .sfl').forEach(function (fl) {
+      var on = +fl.dataset.floor === num;
+      fl.classList.toggle('sfl-active', on); fl.classList.toggle('sfl-dim', !on);
+      fl.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('#stayFseNav .sfn-item').forEach(function (ni) {
+      ni.classList.toggle('sfn-active', +ni.dataset.navFloor === num);
+    });
+    var L = T(), d = L.floorData && L.floorData[num];
+    if (!d) return;
+    document.getElementById('sfpTag').textContent = d.tag;
+    document.getElementById('sfpTitle').textContent = d.label;
+    document.getElementById('sfpSub').textContent = d.desc;
+    document.getElementById('sfpRooms').innerHTML = d.rooms.map(function (r) {
+      var m = r.n.match(/\d{3}/), rid = m ? m[0] : null, st = '', price = r.d;
+      if (rid && Object.prototype.hasOwnProperty.call(stayRoomStatus, rid)) {
+        var rec = stayRoomStatus[rid];
+        st = '<span class="sfp-room-status ' + (rec.free ? 'free' : 'occupied') + '">' + (rec.free ? L.st_free : L.st_occ) + '</span>';
+        if (rec.price) price = rec.price + L.st_mo;
+      }
+      return '<div class="sfp-room"><div><div class="sfp-room-n">' + r.n + '</div><div class="sfp-room-d">' + price + '</div></div>' + st + '</div>';
+    }).join('');
+    var inner = document.getElementById('stayFloorPanelInner');
+    inner.classList.remove('sfp-vis'); void inner.offsetWidth;
+    requestAnimationFrame(function () { inner.classList.add('sfp-vis'); });
+  }
 
-/* -- FORM SUBMIT — ghi thẳng vào Supabase (database dùng chung với admin) -- */
-(function() {
+  var sec = document.getElementById('so-do');
+  if (sec && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { initFloorExplorer(); io.disconnect(); }
+    }, { rootMargin: '200px' });
+    io.observe(sec);
+  } else initFloorExplorer();
+
+  document.addEventListener('meruva:lang', function () {
+    var fd = T().floorData; if (!inited || !fd) return;
+    document.querySelectorAll('#stayFseNav .sfn-item').forEach(function (ni) {
+      ni.querySelector('.sfn-label').textContent = fd[+ni.dataset.navFloor].label;
+    });
+    if (curFloor) selectFloor(curFloor);
+  });
+
+  /* ── nút "Đặt ngay" trên thẻ phòng: chọn sẵn loại phòng trong form ── */
+  document.querySelectorAll('[data-room]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var s = document.querySelector('#stayBookingForm [name="room_type"]');
+      if (s) s.selectedIndex = +a.dataset.room;
+    });
+  });
+
+  /* ── form đặt lịch xem phòng → Supabase, bảng appointments ──
+     GIỮ ĐÚNG cách gộp: loại phòng · số người · nhận phòng · email · ghi chú
+     vào trường note — người đọc đơn trong admin dựa vào chuỗi này. */
   var form = document.getElementById('stayBookingForm');
-  var btn  = document.getElementById('formSubmitBtn');
+  var btn = document.getElementById('formSubmitBtn');
   var thanks = document.getElementById('formThanks');
   if (!form) return;
-  var sb = window.__meruvaSb;
+  form.addEventListener('focusin', function () { window.MERUVA.supa(); }, { once: true });
 
-  form.addEventListener('submit', function(e) {
+  form.addEventListener('submit', function (e) {
     e.preventDefault();
+    var f = function (n) { return form.querySelector('[name="' + n + '"]'); };
+    var name = f('name'), phone = f('phone');
+    if (!name.value.trim()) { name.focus(); return; }
+    if (!phone.value.trim()) { phone.focus(); return; }
+    var L = T(), orig = btn.innerHTML;
+    btn.disabled = true; btn.textContent = L.form_sending || 'Đang gửi...';
 
-    var name = form.querySelector('[name="name"]');
-    var phone = form.querySelector('[name="phone"]');
-    if (!name.value.trim() || !phone.value.trim()) {
-      name.focus();
-      return;
-    }
-    var email    = form.querySelector('[name="email"]');
-    var roomType = form.querySelector('[name="room_type"]');
-    var occupants= form.querySelector('[name="occupants"]');
-    var moveIn   = form.querySelector('[name="move_in"]');
-    var note     = form.querySelector('[name="note"]');
+    var parts = [];
+    if (f('room_type').value) parts.push('Loại phòng: ' + f('room_type').value);
+    if (f('occupants').value) parts.push('Số người: ' + f('occupants').value);
+    if (f('move_in').value) parts.push('Nhận phòng: ' + f('move_in').value);
+    if (f('email').value.trim()) parts.push('Email: ' + f('email').value.trim());
+    if (f('note').value.trim()) parts.push(f('note').value.trim());
 
-    btn.disabled = true;
-    var origText = btn.innerHTML;
-    btn.innerHTML = '<span style="opacity:.6;letter-spacing:.25em;font-size:.65rem">ĐANG GỬI...</span>';
+    function fail(msg) { alert(msg); btn.disabled = false; btn.innerHTML = orig; }
 
-    var noteParts = [];
-    if (roomType.value) noteParts.push('Loại phòng: ' + roomType.value);
-    if (occupants.value) noteParts.push('Số người: ' + occupants.value);
-    if (moveIn.value) noteParts.push('Nhận phòng: ' + moveIn.value);
-    if (email.value.trim()) noteParts.push('Email: ' + email.value.trim());
-    if (note.value.trim()) noteParts.push(note.value.trim());
-
-    sb.from('appointments').insert({
-      name: name.value.trim(),
-      phone: phone.value.trim(),
-      service: 'Xem phòng Stay',
-      appt_date: new Date().toISOString().slice(0,10),
-      note: noteParts.join(' · '),
-      status: 'pending'
-    }).then(function(res) {
-      if (!res.error) {
-        gtag('event', 'generate_lead', { form_location: 'stay_booking' });
-        form.style.transition = 'opacity .4s';
-        form.style.opacity = '0';
-        setTimeout(function() {
-          form.style.display = 'none';
-          thanks.classList.add('visible', 'in');
-        }, 400);
-      } else {
-        alert('Có lỗi xảy ra. Vui lòng thử lại hoặc liên hệ trực tiếp qua Zalo.');
-        btn.disabled = false;
-        btn.innerHTML = origText;
-      }
-    }).catch(function() {
-      alert('Không gửi được. Kiểm tra kết nối và thử lại.');
-      btn.disabled = false;
-      btn.innerHTML = origText;
-    });
+    window.MERUVA.supa().then(function (sb) {
+      return sb.from('appointments').insert({
+        name: name.value.trim(),
+        phone: phone.value.trim(),
+        service: 'Xem phòng Stay',
+        appt_date: new Date().toISOString().slice(0, 10),
+        note: parts.join(' · '),
+        status: 'pending'
+      });
+    }).then(function (res) {
+      if (res && !res.error) {
+        if (typeof gtag === 'function') gtag('event', 'generate_lead', { form_location: 'stay_booking' });
+        form.style.display = 'none';
+        thanks.classList.add('visible');
+      } else fail(L.form_err);
+    }).catch(function () { fail(L.form_neterr); });
   });
 })();
 </script>
-
-<!-- --------------------------------------------
-     FLOATING PRICE CALCULATOR
--------------------------------------------- -->
-<style>
-/* --- FAB --- */
-#calc-fab {
-  position:fixed;right:1.3rem;top:55%;
-  transform:translateY(-50%);
-  z-index:700;
-  width:52px;height:52px;border-radius:50%;
-  background:var(--stay);border:none;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 4px 24px rgba(38,105,92,.4);
-  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s,top 2s cubic-bezier(.22,1,.36,1);
-}
-#calc-fab:hover {
-  transform:translateY(-50%) scale(1.1);
-  box-shadow:0 6px 32px rgba(38,105,92,.6);
-}
-#calc-fab svg { color:#F2F0EE;pointer-events:none; }
-#calc-fab-tip {
-  position:absolute;bottom:-32px;left:50%;transform:translateX(-50%);
-  white-space:nowrap;
-  background:rgba(242,240,238,.92);border:1px solid rgba(38,105,92,.35);
-  color:var(--stay);font-size:.52rem;letter-spacing:.18em;
-  text-transform:uppercase;padding:.3rem .8rem;font-family:'Inter',sans-serif;
-  pointer-events:none;opacity:0;
-  transition:opacity .22s;
-}
-#calc-fab:hover #calc-fab-tip { opacity:1; }
-
-/* --- BACKDROP --- */
-#calc-backdrop {
-  position:fixed;inset:0;z-index:840;
-  background:rgba(0,0,0,.6);backdrop-filter:blur(3px);
-  opacity:0;pointer-events:none;transition:opacity .35s;
-}
-#calc-backdrop.open { opacity:1;pointer-events:all; }
-
-/* --- PANEL --- */
-#calc-panel {
-  position:fixed;z-index:850;
-  top:0;right:0;width:440px;height:100vh;
-  display:flex;flex-direction:column;
-  overflow:hidden; /* giữ flex children trong panel */
-  background:#F2F0EE;
-  border-left:1px solid rgba(182,78,58,.14);
-  transform:translateX(100%);
-  transition:transform .42s cubic-bezier(.22,1,.36,1);
-  will-change:transform;
-}
-#calc-panel.open { transform:translateX(0); }
-
-/* --- PANEL HEADER --- */
-#calc-ph {
-  flex-shrink:0;padding:1.1rem 1.4rem;
-  background:#F2F0EE;
-  border-bottom:1px solid rgba(182,78,58,.1);
-  display:flex;justify-content:space-between;align-items:center;
-}
-.cph-brand {
-  font-family:'Cormorant Garamond',serif;
-  font-size:1.05rem;font-weight:600;letter-spacing:.07em;color:var(--cream);
-}
-.cph-sub {
-  font-size:.54rem;letter-spacing:.3em;text-transform:uppercase;
-  color:var(--stay);margin-top:.15rem;
-}
-#calc-close {
-  width:30px;height:30px;border:1px solid rgba(182,78,58,.2);
-  background:transparent;color:var(--silver-soft);
-  cursor:pointer;display:flex;align-items:center;justify-content:center;
-  font-size:.9rem;transition:all .25s;flex-shrink:0;
-}
-#calc-close:hover { border-color:var(--gold);color:var(--gold); }
-
-/* --- PANEL BODY --- */
-#calc-pb {
-  flex:1;min-height:0; /* fix flexbox scroll — không có dòng này sẽ không cuộn được */
-  overflow-y:auto;overflow-x:hidden;
-  padding:1rem;display:flex;flex-direction:column;gap:8px;
-}
-#calc-pb::-webkit-scrollbar { width:3px; }
-#calc-pb::-webkit-scrollbar-thumb { background:rgba(182,78,58,.2);border-radius:2px; }
-
-/* --- PANEL FOOTER --- */
-#calc-pf {
-  flex-shrink:0;padding:.9rem 1rem;
-  background:#F2F0EE;border-top:1px solid rgba(182,78,58,.12);
-}
-#calc-confirm {
-  width:100%;padding:.95rem;background:var(--stay);border:none;
-  color:#F2F0EE;font-family:'Inter',sans-serif;
-  font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;
-  font-weight:700;cursor:pointer;transition:background .3s;
-  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 100%,0 100%);
-}
-#calc-confirm:hover { background:var(--stay-light); }
-#calc-confirm.c-hide { display:none; }
-
-/* --- CONTROLS --- */
-.cc-block {
-  background:#FBFAF9;border:1px solid rgba(182,78,58,.1);
-  border-radius:7px;padding:12px;
-}
-.cc-title {
-  font-size:.56rem;font-weight:700;letter-spacing:.15em;
-  text-transform:uppercase;color:var(--gold);margin-bottom:10px;
-  display:flex;align-items:center;gap:.45rem;
-}
-.cc-title::before { content:"?";font-size:.48rem; }
-.cc-grid { display:grid;grid-template-columns:1fr 1fr;gap:8px; }
-.cc-grp { display:flex;flex-direction:column;gap:4px; }
-.cc-grp label {
-  font-size:.58rem;letter-spacing:.07em;text-transform:uppercase;
-  color:var(--silver-soft);
-}
-.cc-sel {
-  padding:7px 9px;border:1px solid rgba(182,78,58,.14);
-  border-radius:5px;font-size:.75rem;font-family:'Inter',sans-serif;
-  background:#E9E7E2;color:var(--cream);cursor:pointer;
-  transition:border-color .2s;outline:none;width:100%;
-}
-.cc-sel:focus { border-color:var(--gold); }
-.cc-sel option { background:#E9E7E2; }
-.cc-tog {
-  display:flex;border:1px solid rgba(182,78,58,.14);
-  border-radius:5px;overflow:hidden;
-}
-.cc-tbtn {
-  flex:1;padding:7px 4px;border:none;background:#E9E7E2;
-  font-size:.62rem;font-family:'Inter',sans-serif;cursor:pointer;
-  color:var(--silver-soft);transition:all .2s;letter-spacing:.04em;
-}
-.cc-tbtn.on { background:var(--gold);color:#F2F0EE;font-weight:700; }
-.c-hide { display:none!important; }
-
-/* --- BILL OUTPUT --- */
-#c-bill {
-  border-radius:7px;overflow:hidden;
-  border:1px solid rgba(182,78,58,.1);
-  transition:opacity .2s;
-  flex-shrink:0;
-}
-#c-bill.fading { opacity:0; }
-.cb-head {
-  background:#F2F0EE;
-  border-bottom:2px solid var(--cx,#B64E3A);
-  padding:12px 14px;
-}
-.cb-title {
-  font-family:'Cormorant Garamond',serif;
-  font-size:.95rem;font-weight:700;letter-spacing:.06em;color:var(--cream);
-}
-.cb-sub { font-size:.58rem;color:var(--silver-soft);font-style:italic;margin-top:2px; }
-.cb-meta { display:flex;gap:10px;flex-wrap:wrap;margin-top:8px; }
-.cm-l { font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;color:var(--silver-soft); }
-.cm-v { font-size:.72rem;color:var(--cream); }
-.cm-v.ac { color:var(--cx,#B64E3A); }
-.cb-sec {
-  padding:10px 14px;border-bottom:1px solid rgba(182,78,58,.07);
-  background:#FBFAF9;
-}
-.cb-sec:last-child { border-bottom:none; }
-.cb-lbl {
-  font-size:.52rem;font-weight:700;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--silver-soft);margin-bottom:7px;
-}
-.cb-row { display:flex;justify-content:space-between;align-items:center;padding:3px 0;font-size:.75rem; }
-.cb-row .l { color:var(--cream);opacity:.7; }
-.cb-row .a { font-weight:500;color:var(--cream); }
-.cb-row .a.grn { color:#24702F; }
-.cb-row .a.ac { color:var(--cx,#B64E3A); }
-.cb-row.disc .l::before { content:'— ';color:#24702F; }
-.cb-tot {
-  display:flex;justify-content:space-between;align-items:center;
-  padding:7px 0 0;margin-top:4px;border-top:1px solid rgba(182,78,58,.09);
-}
-.cb-tot .l { font-size:.8rem;font-weight:700;color:var(--cream); }
-.cb-tot .a { font-size:1.05rem;font-weight:700;color:var(--cream); }
-.cb-tot.ac .a { color:var(--cx,#B64E3A); }
-.cb-acbox {
-  background:rgba(182,78,58,.06);border:1px solid rgba(182,78,58,.18);
-  border-radius:5px;padding:9px 11px;margin-top:7px;
-}
-.cb-acrow { display:flex;justify-content:space-between;font-size:.68rem;color:var(--silver-soft);margin-bottom:4px; }
-.cb-acrow:last-child { font-size:.75rem;font-weight:700;color:var(--cx,#B64E3A);margin-bottom:0; }
-.cb-ygrid { display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:7px; }
-.cb-ycard { background:#E9E7E2;border:1px solid rgba(182,78,58,.09);border-radius:5px;padding:8px; }
-.cb-ycard.hl { background:rgba(182,78,58,.06);border-color:rgba(182,78,58,.22); }
-.cb-yt { font-size:.52rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--silver-soft);margin-bottom:4px; }
-.cb-ycard.hl .cb-yt { color:var(--cx,#B64E3A); }
-.cb-yp { font-size:.8rem;font-weight:700;color:var(--cream);margin-bottom:2px; }
-.cb-yn { font-size:.6rem;color:var(--silver-soft);line-height:1.4; }
-.cb-yd { font-size:.6rem;font-weight:600;margin-top:3px; }
-.cb-yd.ok { color:#24702F; }
-.cb-yd.up { color:#B8651F; }
-.cb-ben-item { padding:5px 0;border-bottom:1px solid rgba(182,78,58,.07); }
-.cb-ben-item:last-child { border-bottom:none; }
-.cb-ben-m { display:flex;align-items:flex-start;gap:5px; }
-.cb-ben-m::before { content:'?';color:var(--cx,#B64E3A);font-size:.65rem;flex-shrink:0; }
-.cb-ben-t { font-size:.72rem;font-weight:600;color:var(--cream); }
-.cb-ben-v { margin-left:14px;font-size:.67rem;font-weight:700;color:#24702F;margin-top:2px; }
-.cb-ben-s { margin-left:14px;font-size:.6rem;color:var(--silver-soft); }
-.cb-chkbox {
-  background:rgba(36,112,47,.04);border:1px solid rgba(36,112,47,.14);
-  border-radius:5px;padding:7px 9px;margin-top:7px;display:flex;flex-direction:column;gap:4px;
-}
-.cb-chk { display:flex;align-items:center;gap:5px;font-size:.68rem;color:var(--cream);opacity:.7; }
-.cb-chk::before { content:'?';color:#24702F;font-weight:700;flex-shrink:0; }
-.cb-chk.bold { font-weight:700;opacity:1; }
-.cb-badge {
-  display:inline-block;font-size:.52rem;font-weight:700;padding:1px 5px;
-  border-radius:3px;letter-spacing:.05em;margin-left:4px;vertical-align:middle;
-  background:rgba(182,78,58,.1);color:var(--gold);border:1px solid rgba(182,78,58,.22);
-}
-.cb-foot {
-  padding:9px 13px;background:#E9E7E2;
-  font-size:.58rem;color:var(--silver-soft);line-height:1.8;
-  border-top:1px solid rgba(182,78,58,.07);
-}
-
-/* --- SCHOLAR TL --- */
-.cb-tl { display:flex;flex-direction:column; }
-.cb-tl-item { display:flex;gap:9px;padding:7px 0;border-bottom:1px solid rgba(182,78,58,.07); }
-.cb-tl-item:last-child { border-bottom:none; }
-.cb-tl-l { display:flex;flex-direction:column;align-items:center;gap:3px;flex-shrink:0; }
-.cb-tl-dot { width:7px;height:7px;border-radius:50%;background:var(--cx,#B64E3A); }
-.cb-tl-line { width:1px;flex:1;background:rgba(182,78,58,.1);min-height:12px; }
-.cb-tl-item:last-child .cb-tl-line { display:none; }
-.cb-tl-title { font-size:.72rem;font-weight:700;color:var(--cream);margin-bottom:3px;display:flex;align-items:center;gap:5px;flex-wrap:wrap; }
-.cb-tl-tag { font-size:.52rem;font-weight:700;padding:1px 4px;border-radius:2px;background:rgba(59,130,246,.12);color:#2C5FB8;border:1px solid rgba(59,130,246,.22); }
-.cb-tl-desc { font-size:.63rem;color:var(--silver-soft);line-height:1.5; }
-.cb-tl-chk { font-size:.6rem;color:var(--cream);display:flex;gap:4px;margin-top:3px;opacity:.7; }
-.cb-tl-chk::before { content:'?';color:var(--cx,#B64E3A);flex-shrink:0; }
-
-/* --- CERT --- */
-.cb-cert { background:rgba(182,78,58,.06);border:1px solid rgba(182,78,58,.18);border-radius:7px;padding:11px 13px;margin-top:7px; }
-.cb-cert-h { display:flex;align-items:center;gap:7px;margin-bottom:9px; }
-.cb-cert-title { font-size:.78rem;font-weight:700;color:var(--gold); }
-.cb-cert-sub { font-size:.58rem;color:var(--silver-soft); }
-.cb-cert-item { font-size:.62rem;color:var(--cream);display:flex;gap:5px;align-items:flex-start;margin-top:4px;opacity:.8; }
-.cb-cert-item::before { content:'?';color:var(--gold);font-size:.55rem;flex-shrink:0;margin-top:1px; }
-
-/* --- RESPONSIVE --- */
-@media(max-width:768px) {
-  #calc-panel {
-    width:100%;top:auto;bottom:0;right:0;
-    height:92dvh;border-left:none;
-    border-top:1px solid rgba(182,78,58,.18);
-    border-radius:14px 14px 0 0;
-    transform:translateY(100%);
-  }
-  #calc-panel.open { transform:translateY(0); }
-  #calc-fab {
-    top:auto;bottom:1.8rem;
-    transform:none;
-    transition:transform .35s,box-shadow .35s;
-  }
-  #calc-fab:hover { transform:scale(1.1); }
-  #calc-fab-tip {
-    bottom:-28px;left:50%;transform:translateX(-50%);
-    opacity:0.8;font-size:.5rem;padding:.25rem .65rem;
-  }
-  #calc-fab:hover #calc-fab-tip { opacity:1; }
-  .cb-ygrid { grid-template-columns:1fr; }
-  .cc-grid { grid-template-columns:1fr; }
-}
-@media(min-width:769px) and (max-width:1200px) {
-  #calc-panel { width:400px; }
-}
-</style>
-
-<!-- FAB -->
-<button id="calc-fab" onclick="toggleCalc()" aria-label="Tính giá phòng">
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="4" y="2" width="16" height="20" rx="2"/>
-    <line x1="8" y1="6" x2="16" y2="6"/>
-    <line x1="8" y1="10" x2="10" y2="10"/>
-    <line x1="14" y1="10" x2="16" y2="10"/>
-    <line x1="8" y1="14" x2="10" y2="14"/>
-    <line x1="14" y1="14" x2="16" y2="14"/>
-    <line x1="8" y1="18" x2="10" y2="18"/>
-    <line x1="14" y1="18" x2="16" y2="18"/>
-  </svg>
-  <div id="calc-fab-tip">Tính giá</div>
-</button>
-
-<!-- Backdrop -->
-<div id="calc-backdrop" onclick="closeCalc()"></div>
-
-<!-- Panel -->
-<div id="calc-panel">
-  <!-- Header -->
-  <div id="calc-ph">
-    <div>
-      <div class="cph-brand">? MERUVA Stay</div>
-      <div class="cph-sub">Bảng tính giá · Tham khảo</div>
-    </div>
-    <button id="calc-close" onclick="closeCalc()">?</button>
-  </div>
-
-  <!-- Body -->
-  <div id="calc-pb">
-
-    <!-- Controls -->
-    <div class="cc-block">
-      <div class="cc-title">Thông tin cần tính</div>
-      <div class="cc-grid">
-
-        <div class="cc-grp">
-          <label>Loại & diện tích</label>
-          <select id="c-sRoom" class="cc-sel" onchange="calcOnRoomChange()">
-            <optgroup label="Phòng Stay">
-              <option value="17">Phòng 17m² — 6tr/tháng</option>
-              <option value="21">Phòng 21m² — 7tr/tháng</option>
-              <option value="24">Phòng 24m² — 8tr/tháng</option>
-            </optgroup>
-            <optgroup label="Mặt bằng">
-              <option value="mb">Mặt bằng 26m² + sân — 20tr/tháng</option>
-            </optgroup>
-          </select>
-        </div>
-
-        <div class="cc-grp" id="c-cgCust">
-          <label>Nhóm khách</label>
-          <select id="c-sCust" class="cc-sel" onchange="calcOnCustChange()">
-            <option value="worker">Người đi làm</option>
-            <option value="student">Sinh viên — Scholar</option>
-          </select>
-        </div>
-
-        <div class="cc-grp" id="c-cgTier">
-          <label>Thẻ thành viên</label>
-          <select id="c-sTier" class="cc-sel" onchange="calcRender()">
-            <option value="none">Không có thẻ</option>
-            <option value="summit">Summit — 500k/nam</option>
-            <option value="gold">Gold — 1.5tr/nam</option>
-            <option value="peak">Peak — 2tr/nam</option>
-          </select>
-        </div>
-
-        <div class="cc-grp" id="c-cgTerm">
-          <label>Thời hạn HĐ</label>
-          <select id="c-sTerm" class="cc-sel" onchange="calcRender()">
-            <option value="m">Từng tháng</option>
-            <option value="3">3 tháng</option>
-            <option value="6">6 tháng (-3%)</option>
-            <option value="12" selected>12 tháng (-5%)</option>
-          </select>
-        </div>
-
-        <div class="cc-grp" id="c-cgTiming" style="grid-column:1/-1">
-          <label>Thời điểm đăng ký</label>
-          <div class="cc-tog">
-            <button class="cc-tbtn on" id="c-bBefore" onclick="calcSetT('before')">Trước 1/9 12h</button>
-            <button class="cc-tbtn" id="c-bAfter" onclick="calcSetT('after')">Sau 1/9 12h</button>
-          </div>
-        </div>
-
-        <div class="cc-grp c-hide" id="c-cgScholarLevel" style="grid-column:1/-1">
-          <label>Mức Scholar</label>
-          <select id="c-sScholarLevel" class="cc-sel" onchange="calcRender()">
-            <option value="base">Scholar — 1 tiêu chí (-500k/tháng)</option>
-            <option value="plus">Scholar+ — Học + XH (-700k/tháng)</option>
-            <option value="elite">Scholar Elite — Cả 3 + Community (-1tr/tháng)</option>
-          </select>
-        </div>
-
-        <div class="cc-grp c-hide" id="c-cgMBTerm">
-          <label>Thời hạn HĐ</label>
-          <select id="c-mbTerm" class="cc-sel" onchange="calcRender()">
-            <option value="6">6 tháng (-5%)</option>
-            <option value="12" selected>12 tháng (-10%)</option>
-          </select>
-        </div>
-        <div class="cc-grp c-hide" id="c-cgMBType">
-          <label>Loại tenant</label>
-          <select id="c-mbType" class="cc-sel" onchange="calcRender()">
-            <option value="normal">Thông thường</option>
-            <option value="partner">Partner MERUVA (-3%)</option>
-          </select>
-        </div>
-        <div class="cc-grp c-hide" id="c-cgMBDeposit">
-          <label>Số tháng cọc</label>
-          <select id="c-mbDeposit" class="cc-sel" onchange="calcRender()">
-            <option value="2">2 tháng — không giảm</option>
-            <option value="3">3 tháng — giảm thêm 2%</option>
-            <option value="4">4 tháng — giảm thêm 4%</option>
-          </select>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- Bill output -->
-    <div id="c-bill"></div>
-
-  </div><!-- /calc-pb -->
-
-  <!-- Footer -->
-  <div id="calc-pf">
-    <button id="calc-confirm" onclick="confirmCalcSelection()">
-      Chốt phòng này — điền vào form →
-    </button>
-  </div>
-</div>
-
 <script>
 /* -- PRICE CALCULATOR PANEL -- */
 (function(){
@@ -2163,10 +1190,10 @@ document.addEventListener('DOMContentLoaded', function() {
       p.style.setProperty('--cx-border','rgba(59,130,246,.25)');
       document.getElementById('calc-confirm').style.background='#2C5FB8';
     } else {
-      p.style.setProperty('--cx','#B64E3A');
-      p.style.setProperty('--cx-dim','rgba(182,78,58,.1)');
-      p.style.setProperty('--cx-border','rgba(182,78,58,.25)');
-      document.getElementById('calc-confirm').style.background='var(--stay)';
+      p.style.setProperty('--cx','#41766D');
+      p.style.setProperty('--cx-dim','rgba(65,118,109,.1)');
+      p.style.setProperty('--cx-border','rgba(65,118,109,.28)');
+      document.getElementById('calc-confirm').style.background='';
     }
   }
 
@@ -2337,7 +1364,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var sl=LVLS[lv];
     var m=(base-sl.d)*.95,m2=base*.95,y1=m*12,baseline=base*12,saved=baseline-y1+1.5;
     document.getElementById('c-bill').innerHTML=
-      '<div class="cb-head"><div class="cb-title">? MERUVA STAY <span class="cb-badge" style="background:rgba(59,130,246,.12);color:#2C5FB8;border-color:rgba(59,130,246,.25)">SCHOLAR</span></div>'+
+      '<div class="cb-head"><div class="cb-title">✦ MERUVA STAY <span class="cb-badge" style="background:rgba(59,130,246,.12);color:#2C5FB8;border-color:rgba(59,130,246,.25)">SCHOLAR</span></div>'+
       '<div class="cb-sub">Dành cho sinh viên có thành tích xuất sắc</div>'+
       '<div class="cb-meta"><div><div class="cm-l">Phòng</div><div class="cm-v">'+room.label+'</div></div><div><div class="cm-l">Thẻ</div><div class="cm-v ac">Gold — FREE</div></div><div><div class="cm-l">Mức</div><div class="cm-v ac">'+sl.n+'</div></div></div></div>'+
 
@@ -2431,7 +1458,7 @@ document.addEventListener('DOMContentLoaded', function() {
       if(f){
         f.scrollIntoView({behavior:'smooth',block:'start'});
         f.style.transition='box-shadow .4s';
-        f.style.boxShadow='0 0 0 2px rgba(38,105,92,.4)';
+        f.style.boxShadow='inset 0 0 0 3px #6FA89D';
         setTimeout(function(){f.style.boxShadow='';},1800);
       }
     },350);
