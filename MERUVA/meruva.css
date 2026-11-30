@@ -598,6 +598,12 @@ input[type=range].slider:focus-visible{outline:2px solid var(--shu);outline-offs
   .stance-in{grid-template-columns:1fr;gap:.9rem}
 }
 
+@media(max-width:400px){
+  /* logo + 3 nút ngôn ngữ + burger vừa khít 375px — thu khoảng cách
+     để không tràn ngang (trước đây lệch 4px trên trang chủ) */
+  .hdr-in,.hdr-right{gap:.55rem}
+  .brand{gap:.55rem}
+}
 @media(max-width:768px){
   /* dùng chung */
   body{font-size:15px}
