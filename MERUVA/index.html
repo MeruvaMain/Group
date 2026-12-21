@@ -35,8 +35,8 @@ gtag('config', 'G-FTTBTTNR0R');
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="dns-prefetch" href="https://ztqyojsyafhpkmhrawtd.supabase.co">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=2">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"MERUVA Consulting","url":"https://meruva.vn/","image":"https://meruva.vn/logo-full.png","email":"meruva.main@gmail.com",
@@ -102,36 +102,62 @@ gtag('config', 'G-FTTBTTNR0R');
         <p class="hero-note rv" data-i18n="hero_note">Sau buổi rà soát bạn có bản đồ điểm ứng dụng và con số nền — kể cả khi không làm tiếp với MERUVA.</p>
       </div>
 
-      <!-- Thẻ minh hoạ: mô phỏng báo cáo ROI mà khách nhận ở bước 04 -->
-      <div class="rv" aria-hidden="true">
-        <div class="card" style="padding:0;overflow:hidden;box-shadow:var(--sh-2)">
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)">
+      <!-- Tranh: ba đỉnh núi theo logo MERUVA; thẻ nổi mô phỏng báo cáo ROI khách nhận ở bước 4 -->
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 600 620" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="hSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1E2C2"/><stop offset=".7" stop-color="#FAF6EE"/></linearGradient>
+            <linearGradient id="hGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8C266"/><stop offset="1" stop-color="#D4A437"/></linearGradient>
+            <linearGradient id="hBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A93D4"/><stop offset="1" stop-color="#3B7BC4"/></linearGradient>
+          </defs>
+          <rect width="600" height="620" fill="url(#hSky)"/>
+          <circle cx="455" cy="120" r="62" fill="#F4D98F"/>
+          <circle cx="455" cy="120" r="96" fill="#F4D98F" opacity=".25"/>
+          <path d="M0 330 L70 280 L130 305 L205 240 L280 300 L360 255 L440 300 L520 262 L600 300 V620 H0Z" fill="#E2DCD2"/>
+          <path d="M40 210 q18-22 44-10 q14-20 40-6 q26-4 30 16 z" fill="#fff" opacity=".85"/>
+          <path d="M470 250 q16-18 38-8 q14-16 34-4 q22-2 24 14 z" fill="#fff" opacity=".8"/>
+          <!-- đỉnh bạc -->
+          <path d="M130 270 L300 500 H-40 Z" fill="#C7C9D1"/>
+          <path d="M130 270 L-40 500 H95 Z" fill="#A8ABB6"/>
+          <!-- đỉnh xanh -->
+          <path d="M420 215 L640 500 H220 Z" fill="url(#hBlue)"/>
+          <path d="M420 215 L220 500 H385 Z" fill="#2A5E9C"/>
+          <path d="M420 215 L470 280 L440 290 L420 270 L400 292 L385 262 Z" fill="#EAF1FA"/>
+          <!-- đỉnh vàng -->
+          <path d="M275 130 L470 500 H80 Z" fill="url(#hGold)"/>
+          <path d="M275 130 L80 500 H255 Z" fill="#B3862A"/>
+          <path d="M275 130 L318 212 L290 222 L272 200 L250 226 L238 200 Z" fill="#FFF6DC"/>
+          <path d="M275 130 L470 500" stroke="#F7E3A8" stroke-width="3"/>
+          <!-- đồi gần -->
+          <path d="M0 470 C140 440 300 500 600 455 V620 H0Z" fill="#EDE2CC"/>
+          <path d="M0 540 C190 505 380 565 600 525 V620 H0Z" fill="#E3D3B6"/>
+        </svg>
+        <div class="float">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)">
             <div>
-              <div style="font-weight:700;color:var(--ink)" data-i18n="demo_title">Báo cáo ROI · Luồng báo giá</div>
+              <div style="font-weight:650;color:var(--ink)" data-i18n="demo_title">Báo cáo ROI · Luồng báo giá</div>
               <div class="small muted" data-i18n="demo_sub">Ví dụ minh hoạ</div>
             </div>
             <span class="badge ok" data-i18n="demo_badge">Đang chạy</span>
           </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)">
-            <div style="padding:18px 22px;border-right:1px solid var(--line)">
+          <div class="roi" style="display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:end">
+            <div style="padding:16px 20px">
               <div class="small muted" data-i18n="demo_k1">Giờ công / tuần</div>
-              <div style="font-size:1.6rem;font-weight:700;color:var(--ink)">14h → 5h</div>
+              <div class="num" style="font-size:1.75rem">14h → 5h</div>
             </div>
-            <div style="padding:18px 22px">
+            <div style="padding:16px 20px;border-left:1px solid var(--line)">
               <div class="small muted" data-i18n="demo_k2">Thời gian ra báo giá</div>
-              <div style="font-size:1.6rem;font-weight:700;color:var(--ink)" data-i18n="demo_v2">2 ngày → 3 giờ</div>
+              <div class="num" style="font-size:1.75rem" data-i18n="demo_v2">2 ngày → 3 giờ</div>
             </div>
-          </div>
-          <div style="padding:20px 22px 22px">
-            <div class="small muted" style="margin-bottom:12px" data-i18n="demo_chart">Giờ công tiết kiệm theo tuần</div>
-            <svg viewBox="0 0 320 110" style="width:100%;height:auto">
-              <g fill="#EAF1FB"><rect x="4" y="80" width="30" height="26" rx="4"/><rect x="44" y="70" width="30" height="36" rx="4"/><rect x="84" y="58" width="30" height="48" rx="4"/><rect x="124" y="50" width="30" height="56" rx="4"/></g>
-              <g fill="#1D4F91"><rect x="164" y="40" width="30" height="66" rx="4"/><rect x="204" y="32" width="30" height="74" rx="4"/><rect x="244" y="26" width="30" height="80" rx="4"/><rect x="284" y="20" width="30" height="86" rx="4"/></g>
-              <line x1="0" y1="106" x2="320" y2="106" stroke="#E3E8EF"/>
-              <line x1="158" y1="6" x2="158" y2="106" stroke="#C9962B" stroke-dasharray="4 4"/>
-            </svg>
-            <div style="display:flex;justify-content:space-between;margin-top:10px" class="small muted">
-              <span data-i18n="demo_pilot">Thí điểm</span><span style="color:var(--gold-d);font-weight:600" data-i18n="demo_scale">Nhân rộng</span>
+            <div style="padding:14px 20px 16px;border-left:1px solid var(--line)">
+              <svg viewBox="0 0 160 56" style="width:100%;height:auto">
+                <g fill="#E7E1D6"><rect x="2" y="38" width="14" height="16" rx="3"/><rect x="22" y="33" width="14" height="21" rx="3"/><rect x="42" y="27" width="14" height="27" rx="3"/><rect x="62" y="24" width="14" height="30" rx="3"/></g>
+                <g fill="#121315"><rect x="84" y="18" width="14" height="36" rx="3"/><rect x="104" y="13" width="14" height="41" rx="3"/><rect x="124" y="8" width="14" height="46" rx="3"/><rect x="144" y="3" width="14" height="51" rx="3"/></g>
+                <line x1="80" y1="0" x2="80" y2="56" stroke="#D4A437" stroke-width="1.5" stroke-dasharray="3 3"/>
+              </svg>
+              <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:.72rem" class="muted">
+                <span data-i18n="demo_pilot">Thí điểm</span><span style="color:var(--gold-d);font-weight:600" data-i18n="demo_scale">Nhân rộng</span>
+              </div>
             </div>
           </div>
         </div>
@@ -148,7 +174,7 @@ gtag('config', 'G-FTTBTTNR0R');
 </section>
 
 <!-- ═══ DẤU HIỆU ═══ -->
-<section class="sec" id="dau-hieu">
+<section class="sec sec-soft" id="dau-hieu">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow" data-i18n="s1_k">Rà soát nhanh</span>
@@ -169,15 +195,15 @@ gtag('config', 'G-FTTBTTNR0R');
 </section>
 
 <!-- ═══ DỊCH VỤ ═══ -->
-<section class="sec sec-soft" id="dich-vu">
+<section class="sec" id="dich-vu">
   <div class="wrap">
-    <div class="sec-head center rv">
+    <div class="sec-head rv">
       <span class="eyebrow" data-i18n="s2_k">Dịch vụ</span>
       <h2 data-i18n="s2_h">Ba mảng việc MERUVA làm cùng doanh nghiệp</h2>
       <p class="lead" data-i18n="s2_p">Không bán phần mềm, không khoá bạn vào một nền tảng. Ưu tiên dùng sâu công cụ bạn đã có trước khi mua thêm.</p>
     </div>
-    <div class="grid g3">
-      <article class="card hover rv">
+    <div class="cols">
+      <article class="rv">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M8 11h6M11 8v6"/></svg></div>
         <h3 data-i18n="sv1_h">Tư vấn ứng dụng AI</h3>
         <p data-i18n="sv1_p">Kiểm kê công cụ đang dùng, đo giờ công từng luồng việc, chấm điểm và chọn đúng việc để AI làm trước.</p>
@@ -187,7 +213,7 @@ gtag('config', 'G-FTTBTTNR0R');
           <li data-i18n="sv1_3">Chọn công cụ phù hợp, cắt phần thừa</li>
         </ul>
       </article>
-      <article class="card hover rv">
+      <article class="rv">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg></div>
         <h3 data-i18n="sv2_h">Thiết kế hệ thống vận hành</h3>
         <p data-i18n="sv2_p">Gom dữ liệu khách hàng, đơn hàng, công việc về một chỗ. Dashboard để chủ doanh nghiệp đọc số trong một phút.</p>
@@ -197,7 +223,7 @@ gtag('config', 'G-FTTBTTNR0R');
           <li data-i18n="sv2_3">Dashboard báo cáo tự cập nhật</li>
         </ul>
       </article>
-      <article class="card hover rv">
+      <article class="rv">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
         <h3 data-i18n="sv3_h">Tự động hoá &amp; đào tạo</h3>
         <p data-i18n="sv3_p">Dựng tận tay trên luồng việc thật, đào tạo đúng người dùng hằng ngày, kèm người phụ trách nội bộ để bạn không phụ thuộc.</p>
@@ -212,7 +238,7 @@ gtag('config', 'G-FTTBTTNR0R');
 </section>
 
 <!-- ═══ LỘ TRÌNH ═══ -->
-<section class="sec" id="lo-trinh">
+<section class="sec sec-soft" id="lo-trinh">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow" data-i18n="s3_k">Lộ trình</span>
@@ -249,7 +275,7 @@ gtag('config', 'G-FTTBTTNR0R');
 </section>
 
 <!-- ═══ SẢN PHẨM ĐÃ DỰNG ═══ -->
-<section class="sec sec-soft" id="san-pham">
+<section class="sec" id="san-pham">
   <div class="wrap">
     <div class="sec-head split rv">
       <div>
@@ -260,28 +286,23 @@ gtag('config', 'G-FTTBTTNR0R');
     </div>
     <div class="works">
       <a class="work rv" href="/demo/crm_product_demo.html" target="_blank" rel="noopener">
-        <div class="work-bar"><i></i><i></i><i></i><span>aurora-crm · dashboard</span></div>
-        <div class="work-frame" data-src="/demo/crm_product_demo.html" data-w="1440" data-h="900"><div class="skel" data-i18n="loading">Đang tải bản xem trước…</div></div>
+        <div class="shot"><div class="bar"><i></i><i></i><i></i><span>aurora-crm · dashboard</span></div><img src="/assets/work/crm.jpg" alt="Màn hình tổng quan Aurora CRM" loading="lazy" width="1440" height="900"></div>
         <div class="work-meta"><h3>Aurora CRM</h3><p data-i18n="w1">Quản lý khách hàng &amp; bán hàng: pipeline, hoạt động, báo cáo trên một màn hình.</p></div>
       </a>
       <a class="work rv" href="/demo/notions.so.html" target="_blank" rel="noopener">
-        <div class="work-bar"><i></i><i></i><i></i><span>personal-os · workspace</span></div>
-        <div class="work-frame" data-src="/demo/notions.so.html" data-w="1440" data-h="900"><div class="skel" data-i18n="loading">Đang tải bản xem trước…</div></div>
+        <div class="shot"><div class="bar"><i></i><i></i><i></i><span>personal-os · workspace</span></div><img src="/assets/work/os.jpg" alt="Màn hình Personal OS" loading="lazy" width="1440" height="900"></div>
         <div class="work-meta"><h3>Personal OS</h3><p data-i18n="w2">Không gian làm việc kiểu Notion — dự án, lĩnh vực, nhịp review hằng tuần.</p></div>
       </a>
       <a class="work rv" href="/demo/energy_flow_tracker.html" target="_blank" rel="noopener">
-        <div class="work-bar"><i></i><i></i><i></i><span>energy-flow</span></div>
-        <div class="work-frame" data-src="/demo/energy_flow_tracker.html" data-w="430" data-h="900"><div class="skel" data-i18n="loading">Đang tải bản xem trước…</div></div>
+        <div class="shot"><img src="/assets/work/energy.jpg" alt="Ứng dụng Energy Flow trên điện thoại" loading="lazy" width="780" height="1688"></div>
         <div class="work-meta"><h3>Energy Flow</h3><p data-i18n="w3">Theo dõi năng lượng trong ngày để xếp việc vào đúng khung giờ.</p></div>
       </a>
       <a class="work rv" href="/demo/trackingcaloNu.html" target="_blank" rel="noopener">
-        <div class="work-bar"><i></i><i></i><i></i><span>élysée · health</span></div>
-        <div class="work-frame" data-src="/demo/trackingcaloNu.html" data-w="430" data-h="900"><div class="skel" data-i18n="loading">Đang tải bản xem trước…</div></div>
+        <div class="shot"><img src="/assets/work/elysee.jpg" alt="Ứng dụng ÉLYSÉE trên điện thoại" loading="lazy" width="780" height="1688"></div>
         <div class="work-meta"><h3>ÉLYSÉE</h3><p data-i18n="w4">Ứng dụng sức khoẻ &amp; chu kỳ, thiết kế riêng cho người dùng nữ.</p></div>
       </a>
       <a class="work rv" href="/demo/trackingcaloNam.html" target="_blank" rel="noopener">
-        <div class="work-bar"><i></i><i></i><i></i><span>forge · fitness</span></div>
-        <div class="work-frame" data-src="/demo/trackingcaloNam.html" data-w="430" data-h="900"><div class="skel" data-i18n="loading">Đang tải bản xem trước…</div></div>
+        <div class="shot"><img src="/assets/work/forge.jpg" alt="Ứng dụng FORGE trên điện thoại" loading="lazy" width="780" height="1688"></div>
         <div class="work-meta"><h3>FORGE</h3><p data-i18n="w5">Theo dõi dinh dưỡng &amp; tập luyện, tính khẩu phần theo mục tiêu.</p></div>
       </a>
     </div>
@@ -289,7 +310,7 @@ gtag('config', 'G-FTTBTTNR0R');
 </section>
 
 <!-- ═══ GÓI DỊCH VỤ ═══ -->
-<section class="sec" id="goi">
+<section class="sec sec-soft" id="goi">
   <div class="wrap">
     <div class="sec-head center rv">
       <span class="eyebrow" data-i18n="s5_k">Cách làm việc</span>
@@ -340,10 +361,21 @@ gtag('config', 'G-FTTBTTNR0R');
 </section>
 
 <!-- ═══ NGƯỜI SÁNG LẬP + CAM KẾT ═══ -->
-<section class="sec sec-soft" id="ve-meruva">
+<section class="sec" id="ve-meruva">
   <div class="wrap founder">
     <div class="portrait rv">
-      <img src="/logo-mark-192.png" alt="" width="120" height="120">
+      <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="pSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121315"/><stop offset="1" stop-color="#2A2B30"/></linearGradient></defs>
+        <rect width="400" height="500" fill="url(#pSky)"/>
+        <g fill="#E7E3DA"><circle cx="60" cy="60" r="1.6"/><circle cx="140" cy="38" r="1.2"/><circle cx="230" cy="80" r="1.5"/><circle cx="320" cy="48" r="1.2"/><circle cx="360" cy="120" r="1.6"/><circle cx="100" cy="130" r="1"/><circle cx="270" cy="150" r="1.1"/></g>
+        <circle cx="300" cy="110" r="34" fill="#D4A437" opacity=".9"/>
+        <path d="M0 330 L90 250 L170 300 L260 190 L330 260 L400 220 V500 H0Z" fill="#33353B"/>
+        <path d="M260 190 L330 260 L400 220 V500 H260Z" fill="#3D4047"/>
+        <path d="M60 500 L210 230 L360 500Z" fill="#1B1C20"/>
+        <path d="M210 230 L360 500 H230Z" fill="#26282D"/>
+        <path d="M210 230 L360 500" stroke="#D4A437" stroke-width="2.5"/>
+        <path d="M0 500 V420 C120 400 260 440 400 410 V500Z" fill="#121315" opacity=".85"/>
+      </svg>
       <b>Phạm Duy Kha (Bin)</b>
       <span data-i18n="fd_role">Sáng lập MERUVA · TP.HCM</span>
     </div>
@@ -363,7 +395,7 @@ gtag('config', 'G-FTTBTTNR0R');
 </section>
 
 <!-- ═══ CÂU HỎI THƯỜNG GẶP ═══ -->
-<section class="sec" id="hoi-dap">
+<section class="sec sec-soft" id="hoi-dap">
   <div class="wrap">
     <div class="sec-head center rv">
       <span class="eyebrow" data-i18n="s7_k">Hỏi đáp</span>
@@ -383,7 +415,7 @@ gtag('config', 'G-FTTBTTNR0R');
 </section>
 
 <!-- ═══ TIN MỚI — phần giữa hai mốc do tin-tuc/build.js tự sinh mỗi lần deploy ═══ -->
-<section class="sec sec-soft" id="tin-moi">
+<section class="sec" id="tin-moi">
   <div class="wrap">
     <div class="sec-head split rv">
       <div>
@@ -418,30 +450,33 @@ gtag('config', 'G-FTTBTTNR0R');
 </section>
 
 <!-- ═══ HỆ SINH THÁI ═══ -->
-<section class="sec" id="he-sinh-thai">
+<section class="sec" id="he-sinh-thai" style="padding-top:0">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow" data-i18n="s9_k">Hệ sinh thái MERUVA</span>
       <h2 data-i18n="s9_h">Nơi các hệ thống được chạy thật trước</h2>
     </div>
     <div class="eco">
-      <a href="/cafe/" class="rv" style="border-top:3px solid #8A5A2B">
-        <span class="k" style="color:#8A5A2B">MERUVA Coffee</span>
+      <a href="/cafe/" class="e-cafe rv">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="176" rx="86" ry="16" fill="#fff" opacity=".18"/><path d="M40 92h110v40a52 52 0 0 1-52 52h-6a52 52 0 0 1-52-52z" fill="#F5F0E6"/><path d="M40 92h55v40a52 52 0 0 0 4 20h-11a52 52 0 0 1-48-48z" fill="#E3D3B6"/><path d="M150 102h10a20 20 0 0 1 0 40h-14" fill="none" stroke="#F5F0E6" stroke-width="9"/><ellipse cx="95" cy="92" rx="55" ry="10" fill="#C9A27A"/><path d="M80 66c-8 10 8 14 0 24M102 58c-8 10 8 14 0 24" stroke="#F5F0E6" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/></svg>
+        <span class="k">MERUVA Coffee</span>
         <b data-i18n="e1_h">Cà phê đặc sản &amp; bánh artisan</b>
         <p data-i18n="e1_p">Hạt Đà Lạt rang mẻ nhỏ, bánh nướng mỗi sáng lúc 7 giờ.</p>
-        <span class="go" style="color:#8A5A2B" data-i18n="e_go">Xem trang →</span>
+        <span class="go" data-i18n="e_go">Xem trang →</span>
       </a>
-      <a href="/nha-o/" class="rv" style="border-top:3px solid #1F6F62">
-        <span class="k" style="color:#1F6F62">MERUVA Stay</span>
+      <a href="/nha-o/" class="e-stay rv">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><path d="M40 40h110v160H40z" fill="#F5F0E6"/><path d="M40 40h22v160H40z" fill="#E3D3B6"/><g fill="#245E6B"><rect x="72" y="56" width="18" height="24" rx="2"/><rect x="100" y="56" width="18" height="24" rx="2"/><rect x="128" y="56" width="14" height="24" rx="2"/><rect x="72" y="96" width="18" height="24" rx="2"/><rect x="100" y="96" width="18" height="24" rx="2"/><rect x="128" y="96" width="14" height="24" rx="2"/><rect x="72" y="136" width="18" height="24" rx="2"/><rect x="100" y="136" width="18" height="24" rx="2"/><rect x="128" y="136" width="14" height="24" rx="2"/></g><rect x="34" y="32" width="122" height="10" fill="#D4A437"/></svg>
+        <span class="k">MERUVA Stay</span>
         <b data-i18n="e2_h">Studio cho thuê tại Gò Vấp</b>
         <p data-i18n="e2_p">9 studio khép kín mặt tiền Quang Trung, từ 6 triệu/tháng.</p>
-        <span class="go" style="color:#1F6F62" data-i18n="e_go">Xem trang →</span>
+        <span class="go" data-i18n="e_go">Xem trang →</span>
       </a>
-      <a href="/tin-tuc/" class="rv" style="border-top:3px solid var(--gold)">
-        <span class="k" style="color:var(--gold-d)">MERUVA News</span>
+      <a href="/tin-tuc/" class="e-news rv">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><rect x="46" y="44" width="120" height="150" rx="8" fill="#fff"/><rect x="46" y="44" width="120" height="150" rx="8" fill="none" stroke="#121315" stroke-opacity=".12"/><rect x="62" y="62" width="88" height="44" rx="4" fill="#121315"/><path d="M70 100 L92 76 L104 88 L116 72 L142 100Z" fill="#D4A437"/><g fill="#121315" opacity=".25"><rect x="62" y="118" width="88" height="6" rx="3"/><rect x="62" y="132" width="70" height="6" rx="3"/><rect x="62" y="146" width="80" height="6" rx="3"/><rect x="62" y="160" width="56" height="6" rx="3"/></g></svg>
+        <span class="k">MERUVA News</span>
         <b data-i18n="e3_h">Tin tức &amp; nhật ký</b>
         <p data-i18n="e3_p">Chuyện hậu trường, ưu đãi và bài học từ cả hệ sinh thái.</p>
-        <span class="go" style="color:var(--gold-d)" data-i18n="e_go">Xem trang →</span>
+        <span class="go" data-i18n="e_go">Xem trang →</span>
       </a>
     </div>
   </div>

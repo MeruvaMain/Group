@@ -33,75 +33,83 @@ gtag('config', 'G-FTTBTTNR0R');
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="dns-prefetch" href="https://ztqyojsyafhpkmhrawtd.supabase.co">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=2">
 <style>
 /* riêng trang Nhà ở */
-.soon{display:inline-flex;align-items:center;gap:8px;margin-top:-4px;font-size:.9rem;font-weight:600;color:var(--ink)}
-.soon::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 5px var(--ac-50)}
-.pricebox{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-2);padding:26px}
-.pricebox h3{font-size:1rem;color:var(--muted);font-weight:600}
-.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
-.pcell{border:1px solid var(--line);border-radius:var(--r-sm);padding:16px 10px;text-align:center}
-.pcell.pop{border-color:var(--ac);background:var(--ac-50)}
+.soon{display:inline-flex;align-items:center;gap:10px;margin-top:-6px;font-size:.92rem;font-weight:600;color:var(--ink)}
+.soon::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px var(--gold-50)}
+.pricebox{padding:20px 22px}
+.pricebox h3{font-size:.9rem;color:var(--muted);font-weight:600}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.pcell{border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
+.pcell.pop{border-color:var(--ink);background:var(--ink);color:#fff}
 .pcell small{display:block;font-size:.8rem;color:var(--muted);font-weight:600}
-.pcell b{display:block;font-size:1.7rem;color:var(--ink);letter-spacing:-.03em;line-height:1.2;margin:4px 0 0}
-.pcell span{font-size:.78rem;color:var(--muted)}
-.early{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--r-sm);background:var(--gold-50);color:var(--gold-d);font-size:.88rem;font-weight:500}
-.floors{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start}
+.pcell b{display:block;font-family:var(--serif);font-feature-settings:'lnum' 1;font-size:2rem;font-weight:600;color:var(--ink);line-height:1.1;margin:2px 0 0}
+.pcell span{font-size:.76rem;color:var(--muted)}
+.pcell.pop b{color:#fff}.pcell.pop small,.pcell.pop span{color:#B9BDC4}
+.early{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:var(--gold-50);color:var(--gold-d);font-size:.86rem;font-weight:500}
+.floors{display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:start}
 .flist{display:flex;flex-direction:column;gap:8px}
-.fbtn{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:16px 18px;border-radius:var(--r-sm);
-  border:1.5px solid var(--line);background:#fff;cursor:pointer;font-weight:600;color:var(--ink);transition:border-color .2s,background .2s}
-.fbtn small{font-weight:500;color:var(--muted);font-size:.8rem}
+.fbtn{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:18px 20px;min-height:56px;border-radius:14px;
+  border:1.5px solid transparent;background:#fff;cursor:pointer;font-weight:600;color:var(--ink);transition:border-color .2s,background .2s}
+.fbtn small{font-weight:500;color:var(--muted);font-size:.82rem}
 .fbtn:hover{border-color:var(--line-2)}
-.fbtn[aria-selected="true"]{border-color:var(--ac);background:var(--ac-50)}
-.fpanel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--sh-1)}
-.fpanel h3{margin-bottom:4px}
-.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
-.room{border:1px solid var(--line);border-radius:var(--r-sm);padding:16px;display:flex;flex-direction:column;gap:6px}
+.fbtn[aria-selected="true"]{background:var(--ink);color:#fff}
+.fbtn[aria-selected="true"] small{color:var(--gold)}
+.fpanel{background:#fff;border-radius:20px;padding:32px}
+.fpanel h3{font-family:var(--serif);font-size:2rem;font-weight:600;margin-bottom:4px}
+.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.room{border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px;background:var(--cream-2)}
 .room b{color:var(--ink);font-size:1.05rem}
 .room span{font-size:.88rem;color:var(--muted)}
 .room .badge{align-self:flex-start;margin-top:4px}
-.type{display:flex;flex-direction:column}
-.type .size{font-size:2.4rem;font-weight:700;color:var(--ink);letter-spacing:-.04em;line-height:1;margin:8px 0 4px}
-.type .foot{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.type .price{font-size:1.25rem;font-weight:700;color:var(--ink)}
+.type{display:flex;flex-direction:column;border-radius:20px}
+.type .badge{align-self:flex-start}
+.type .size{font-family:var(--serif);font-feature-settings:'lnum' 1;font-size:4rem;font-weight:600;color:var(--ink);line-height:1;margin:14px 0 4px}
+.type .foot{margin-top:auto;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.type .price{font-size:1.2rem;font-weight:700;color:var(--ink)}
 .type .price small{font-size:.8rem;font-weight:500;color:var(--muted)}
-.type.pop{border:2px solid var(--ac)}
-.amen{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.am{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:22px 10px;background:#fff;border:1px solid var(--line);border-radius:var(--r-sm)}
-.am svg{width:28px;height:28px;color:var(--ac)}
-.am span{font-size:.9rem;font-weight:500;color:var(--ink)}
-.loc{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:stretch}
-.loc-list{list-style:none;display:flex;flex-direction:column;gap:4px}
-.loc-list li{display:grid;grid-template-columns:36px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
-.loc-list li:last-child{border-bottom:0}
-.loc-list .ico{width:36px;height:36px;margin:0;border-radius:9px}
-.loc-list .ico svg{width:18px;height:18px}
+.type.pop{background:var(--ink);border-color:var(--ink);color:#C9CCD1}
+.type.pop .size,.type.pop .price{color:#fff}
+.type.pop .foot{border-color:rgba(255,255,255,.14)}
+.type.pop .badge{background:var(--gold);color:var(--ink)}
+.type.pop .btn-primary{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.type.pop .ticks li::before{background-color:rgba(212,164,55,.18)}
+.amen{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.am{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:26px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.am svg{width:30px;height:30px;color:var(--ac)}
+.am span{font-size:.98rem;font-weight:600;color:var(--ink)}
+.loc{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:stretch}
+.loc-list{list-style:none;display:flex;flex-direction:column;border-top:1px solid var(--line-2)}
+.loc-list li{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line-2)}
+.loc-list .ico{width:44px;height:44px;margin:0;border-radius:12px}
+.loc-list .ico svg{width:20px;height:20px}
 .loc-list b{display:block;color:var(--ink)}
-.loc-list span{font-size:.92rem;color:var(--muted)}
-.map{border-radius:var(--r);border:1px solid var(--line);background:
-  linear-gradient(var(--line) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/32px 32px,var(--bg-soft);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:32px;text-align:center;min-height:280px}
-.map .pin{width:52px;height:52px;border-radius:50%;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px var(--ac-50)}
-.map b{color:var(--ink);font-size:1.1rem;margin-top:8px}
-.map span{font-size:.9rem;color:var(--muted)}
+.loc-list span{font-size:.93rem;color:var(--muted)}
+.map{border-radius:24px;background:var(--ink);color:#C9CCD1;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:6px;padding:36px;min-height:320px}
+.map b{font-family:var(--serif);font-size:2.6rem;font-weight:600;line-height:1.05;color:#fff;margin-top:18px;font-feature-settings:'lnum' 1}
+.map span{font-size:.95rem}
 .calc{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-.calc .card{padding:28px}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:12px;background:var(--bg-soft);border:1px solid var(--line)}
-.seg button{border:0;background:none;padding:10px 8px;border-radius:9px;font-weight:600;font-size:.88rem;color:var(--muted);cursor:pointer}
-.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:var(--sh-1)}
+.calc .card{padding:32px;border-radius:20px}
+#cRoom{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:50px;background:var(--cream-2);font-size:16px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:999px;background:var(--cream);}
+.seg button{border:0;background:none;padding:10px 8px;min-height:44px;border-radius:999px;font-weight:600;font-size:.9rem;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .seg button:disabled{opacity:.4;cursor:not-allowed}
-.cf{margin-bottom:20px}
-.cf>label,.cf>.lbl{display:block;font-size:.86rem;font-weight:600;color:var(--ink);margin-bottom:8px}
+.cf{margin-bottom:22px}
+.cf>label,.cf>.lbl{display:block;font-size:.88rem;font-weight:600;color:var(--ink);margin-bottom:8px}
 .bill{display:flex;flex-direction:column}
-.bl{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+.bl{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
 .bl b{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 .bl.save b{color:var(--ok)}
-.bl.big{border-bottom:0;border-top:2px solid var(--ink);margin-top:6px;padding-top:16px}
-.bl.big b{font-size:1.5rem;color:var(--ac)}
-@media (max-width:1080px){.floors,.loc,.calc{grid-template-columns:1fr}.amen{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:720px){.rooms,.pgrid{grid-template-columns:1fr 1fr 1fr}.amen{grid-template-columns:1fr 1fr}.pcell b{font-size:1.35rem}.rooms{grid-template-columns:1fr}}
+.bl.big{border-bottom:0;border-top:2px solid var(--ink);margin-top:6px;padding-top:18px;align-items:baseline}
+.bl.big b{font-family:var(--serif);font-feature-settings:'lnum' 1;font-size:2.4rem;font-weight:600;color:var(--ac)}
+.pg-stay .ico{background:var(--ac);color:#F5F0E6}
+@media (max-width:1080px){.floors,.loc,.calc{grid-template-columns:minmax(0,1fr)}.amen{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:720px){
+  .rooms{grid-template-columns:minmax(0,1fr)}.amen{grid-template-columns:1fr 1fr}.pcell b{font-size:1.6rem}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LodgingBusiness","name":"MERUVA Stay","url":"https://meruva.vn/nha-o/","image":"https://meruva.vn/og/og-stay.png",
@@ -154,7 +162,34 @@ gtag('config', 'G-FTTBTTNR0R');
           <a href="#tinh-gia" class="btn" data-i18n="hero_cta2">Tính giá thử</a>
         </div>
       </div>
-      <div class="pricebox rv">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 600 640" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="sSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6E8E8"/><stop offset=".8" stop-color="#F5F0E6"/></linearGradient>
+            <linearGradient id="sWin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E6B8"/><stop offset="1" stop-color="#E3B85A"/></linearGradient>
+          </defs>
+          <rect width="600" height="640" fill="url(#sSky)"/>
+          <circle cx="500" cy="96" r="44" fill="#F4D98F"/>
+          <path d="M0 300 h60 v-60 h50 v90 h40 V230 h-150Z M470 330 v-110 h60 v40 h70 v70Z" fill="#C3D6D6"/>
+          <path d="M60 110 q14-16 34-8 q12-14 30-4 q20-2 22 12z" fill="#fff" opacity=".85"/>
+          <!-- toà nhà: mặt chính sáng, mặt hông trong bóng -->
+          <path d="M150 74 H178 V480 H150Z" fill="#B8AFA0"/>
+          <path d="M178 74 H470 V480 H178Z" fill="#FBF8F2"/>
+          <path d="M140 60 H480 V78 H140Z" fill="#245E6B"/>
+          <path d="M178 182 H470 M178 280 H470 M178 378 H470" stroke="#E7E1D6" stroke-width="3"/>
+          <rect x="196" y="100" width="62" height="58" rx="3" fill="url(#sWin)"/><rect x="196" y="100" width="62" height="58" rx="3" fill="none" stroke="#1A4751" stroke-width="3"/><path d="M227 100 V158" stroke="#1A4751" stroke-width="2"/><rect x="190" y="158" width="74" height="6" fill="#1A4751"/><rect x="284" y="100" width="62" height="58" rx="3" fill="url(#sWin)"/><rect x="284" y="100" width="62" height="58" rx="3" fill="none" stroke="#1A4751" stroke-width="3"/><path d="M315 100 V158" stroke="#1A4751" stroke-width="2"/><rect x="278" y="158" width="74" height="6" fill="#1A4751"/><rect x="372" y="100" width="62" height="58" rx="3" fill="url(#sWin)"/><rect x="372" y="100" width="62" height="58" rx="3" fill="none" stroke="#1A4751" stroke-width="3"/><path d="M403 100 V158" stroke="#1A4751" stroke-width="2"/><rect x="366" y="158" width="74" height="6" fill="#1A4751"/><rect x="196" y="198" width="62" height="58" rx="3" fill="url(#sWin)"/><rect x="196" y="198" width="62" height="58" rx="3" fill="none" stroke="#1A4751" stroke-width="3"/><path d="M227 198 V256" stroke="#1A4751" stroke-width="2"/><rect x="190" y="256" width="74" height="6" fill="#1A4751"/><rect x="284" y="198" width="62" height="58" rx="3" fill="url(#sWin)"/><rect x="284" y="198" width="62" height="58" rx="3" fill="none" stroke="#1A4751" stroke-width="3"/><path d="M315 198 V256" stroke="#1A4751" stroke-width="2"/><rect x="278" y="256" width="74" height="6" fill="#1A4751"/><rect x="372" y="198" width="62" height="58" rx="3" fill="url(#sWin)"/><rect x="372" y="198" width="62" height="58" rx="3" fill="none" stroke="#1A4751" stroke-width="3"/><path d="M403 198 V256" stroke="#1A4751" stroke-width="2"/><rect x="366" y="256" width="74" height="6" fill="#1A4751"/><rect x="196" y="296" width="62" height="58" rx="3" fill="url(#sWin)"/><rect x="196" y="296" width="62" height="58" rx="3" fill="none" stroke="#1A4751" stroke-width="3"/><path d="M227 296 V354" stroke="#1A4751" stroke-width="2"/><rect x="190" y="354" width="74" height="6" fill="#1A4751"/><rect x="284" y="296" width="62" height="58" rx="3" fill="url(#sWin)"/><rect x="284" y="296" width="62" height="58" rx="3" fill="none" stroke="#1A4751" stroke-width="3"/><path d="M315 296 V354" stroke="#1A4751" stroke-width="2"/><rect x="278" y="354" width="74" height="6" fill="#1A4751"/><rect x="372" y="296" width="62" height="58" rx="3" fill="url(#sWin)"/><rect x="372" y="296" width="62" height="58" rx="3" fill="none" stroke="#1A4751" stroke-width="3"/><path d="M403 296 V354" stroke="#1A4751" stroke-width="2"/><rect x="366" y="354" width="74" height="6" fill="#1A4751"/>
+          <path d="M178 384 H470 V404 H178Z" fill="#121315"/>
+          <text x="324" y="399" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="700" font-size="14" letter-spacing="5" fill="#D4A437">MERUVA STAY</text>
+          <path d="M196 414 H452 V480 H196Z" fill="#DCD5C8"/>
+          <path d="M196 424 H452 M196 436 H452 M196 448 H452 M196 460 H452" stroke="#C9C1B2" stroke-width="2"/>
+          <!-- cây -->
+          <path d="M96 480 V380" stroke="#6B4A2E" stroke-width="8"/>
+          <circle cx="96" cy="350" r="44" fill="#4F8A5B"/><circle cx="74" cy="372" r="30" fill="#3F7449"/><circle cx="118" cy="330" r="22" fill="#6BA374"/>
+          <path d="M0 480 H600 V640 H0Z" fill="#D9D2C5"/>
+          <path d="M0 480 H600 V492 H0Z" fill="#C6BEAF"/>
+          <path d="M40 560 h60 M180 560 h60 M320 560 h60 M460 560 h60" stroke="#F5F0E6" stroke-width="6"/>
+        </svg>
+        <div class="float pricebox">
         <h3 data-i18n="pb_h">Bảng giá · 3 loại phòng</h3>
         <div class="pgrid">
           <div class="pcell" data-area="17"><small>17m²</small><b class="js-short">6tr</b><span data-i18n="per_mo">/tháng</span></div>
@@ -162,6 +197,7 @@ gtag('config', 'G-FTTBTTNR0R');
           <div class="pcell" data-area="24"><small>24m²</small><b class="js-short">8tr</b><span data-i18n="per_mo">/tháng</span></div>
         </div>
         <div class="early"><span aria-hidden="true">★</span><span data-i18n="pb_early">Đặt giữ chỗ trước tháng 09/2026 để nhận ưu đãi đặc biệt.</span></div>
+      </div>
       </div>
     </div>
 
@@ -249,7 +285,7 @@ gtag('config', 'G-FTTBTTNR0R');
 <!-- ═══ TIỆN ÍCH ═══ -->
 <section class="sec" id="tien-ich">
   <div class="wrap">
-    <div class="sec-head center rv">
+    <div class="sec-head rv">
       <span class="eyebrow" data-i18n="am_k">Tiện ích</span>
       <h2 data-i18n="am_h">Đầy đủ để dọn vào ở ngay</h2>
     </div>
@@ -283,11 +319,10 @@ gtag('config', 'G-FTTBTTNR0R');
         <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></span><div><b data-i18n="l4_h">An ninh khu dân cư</b><span data-i18n="l4_p">Camera toà nhà, khoá cửa riêng từng phòng.</span></div></li>
       </ul>
       <div class="map rv">
-        <div class="pin"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></div>
+        <svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true"><path d="M24 44s-14-12.4-14-23a14 14 0 0 1 28 0c0 10.6-14 23-14 23z" fill="#D4A437"/><circle cx="24" cy="21" r="5.5" fill="#121315"/></svg>
         <b>654A Quang Trung</b>
         <span data-i18n="map_sub">Phường 11 · Gò Vấp · TP.HCM</span>
-        <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=654A+Quang+Trung,+Ph%C6%B0%E1%BB%9Dng+11,+G%C3%B2+V%E1%BA%A5p,+TP.HCM" target="_blank" rel="noopener" style="margin-top:8px" data-i18n="map_btn">Mở Google Maps</a>
-      </div>
+        <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&amp;query=654A+Quang+Trung,+Ph%C6%B0%E1%BB%9Dng+11,+G%C3%B2+V%E1%BA%A5p,+TP.HCM" target="_blank" rel="noopener" style="margin-top:14px" data-i18n="map_btn">Mở Google Maps</a>
     </div>
   </div>
 </section>
@@ -303,7 +338,7 @@ gtag('config', 'G-FTTBTTNR0R');
     <div class="calc rv">
       <div class="card">
         <div class="cf"><label for="cRoom" data-i18n="cc_room">Loại phòng</label>
-          <select id="cRoom" style="width:100%;border:1.5px solid var(--line-2);border-radius:var(--r-sm);padding:12px 14px;min-height:48px;background:#fff">
+          <select id="cRoom">
             <option value="17">Phòng A · 17m²</option>
             <option value="21" selected>Phòng B · 21m²</option>
             <option value="24">Phòng C · 24m²</option>

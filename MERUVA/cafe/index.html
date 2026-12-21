@@ -33,31 +33,30 @@ gtag('config', 'G-FTTBTTNR0R');
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="dns-prefetch" href="https://ztqyojsyafhpkmhrawtd.supabase.co">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=2">
 <style>
 /* riêng trang Cafe */
-.menu-wrap{display:grid;grid-template-columns:1fr;gap:24px}
+.menu-wrap{display:grid;grid-template-columns:1fr;gap:28px}
 .menu-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 32px;box-shadow:var(--sh-1)}
-.mi{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;background:#fff;border-radius:24px;padding:16px 40px}
+.mi{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
 .mi:nth-last-child(-n+2){border-bottom:0}
-.mi b{display:block;color:var(--ink);font-size:1.05rem}
-.mi span{display:block;font-size:.88rem;color:var(--muted);margin-top:2px}
-.mi em{font-weight:700;color:var(--ac);white-space:nowrap;font-variant-numeric:tabular-nums}
-.today{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-2);overflow:hidden}
-.today-h{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.mi b{display:block;font-family:var(--serif);font-weight:600;color:var(--ink);font-size:1.45rem;line-height:1.15}
+.mi span{display:block;font-size:.9rem;color:var(--muted);margin-top:4px}
+.mi em{font-weight:650;color:var(--ac);white-space:nowrap;font-variant-numeric:tabular-nums}
+.today-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line)}
 .today-h b{color:var(--ink)}
-.tl{list-style:none;padding:10px 22px 18px}
-.tl li{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.tl{list-style:none;padding:4px 22px 10px}
+.tl li{display:grid;grid-template-columns:62px 1fr;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line)}
 .tl li:last-child{border-bottom:0}
-.tl time{font-weight:700;color:var(--ac);font-variant-numeric:tabular-nums}
-.tl b{display:block;color:var(--ink);font-size:.98rem}
+.tl time{font-family:var(--serif);font-size:1.35rem;font-weight:600;line-height:1.1;color:var(--ac);font-feature-settings:'lnum' 1}
+.tl b{display:block;color:var(--ink);font-size:.96rem}
 .tl span{font-size:.86rem;color:var(--muted)}
-.cup{height:170px;background:linear-gradient(135deg,var(--ac-50),var(--gold-50));display:flex;align-items:center;justify-content:center}
-.cup svg{width:120px;height:120px}
+@media (min-width:721px){.pg-cafe .art{aspect-ratio:1/1.08}}
+.pg-cafe .ico{background:var(--ac);color:#F5F0E6}
 @media (max-width:720px){
-  .menu{grid-template-columns:1fr;padding:6px 20px}
+  .menu{grid-template-columns:1fr;padding:6px 22px}
   .mi:nth-last-child(2){border-bottom:1px solid var(--line)}
 }
 </style>
@@ -111,21 +110,56 @@ gtag('config', 'G-FTTBTTNR0R');
         </div>
         <p class="hero-note rv" data-i18n="hero_note">Bánh kem đặt riêng vui lòng báo trước 2 ngày.</p>
       </div>
-      <div class="today rv">
-        <div class="cup" aria-hidden="true">
-          <svg viewBox="0 0 120 120" fill="none" stroke="#8A5A2B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M24 50h60v18a30 30 0 0 1-30 30h0a30 30 0 0 1-30-30z" fill="#fff"/>
-            <path d="M84 56h6a10 10 0 0 1 0 20h-8"/>
-            <path d="M20 104h72"/>
-            <path d="M42 22c-4 6 4 10 0 16M56 18c-4 6 4 10 0 16M70 22c-4 6 4 10 0 16" stroke="#C9962B"/>
-          </svg>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 600 640" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="cBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E3CC"/><stop offset="1" stop-color="#E6C9A2"/></linearGradient>
+            <linearGradient id="cTab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A86F3F"/><stop offset="1" stop-color="#8A5A2F"/></linearGradient>
+            <linearGradient id="cCr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E7A852"/><stop offset="1" stop-color="#B66E27"/></linearGradient>
+          </defs>
+          <rect width="600" height="640" fill="url(#cBg)"/>
+          <g transform="translate(0 -110)">
+          <path d="M360 0 H600 V250 L470 330 H300Z" fill="#FBF3E6" opacity=".55"/>
+          <path d="M0 360 H600 V800 H0Z" fill="url(#cTab)"/>
+          <path d="M0 360 H600 V372 H0Z" fill="#C08A57"/>
+          <!-- dĩa + ly -->
+          <ellipse cx="236" cy="412" rx="170" ry="38" fill="#6E4524" opacity=".45"/>
+          <ellipse cx="226" cy="398" rx="160" ry="36" fill="#FBF7F0"/>
+          <ellipse cx="226" cy="394" rx="112" ry="22" fill="#EDE5D8"/>
+          <path d="M348 256 C420 252 420 344 342 344" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"/>
+          <path d="M112 236 H340 V300 C340 360 292 392 226 392 C160 392 112 360 112 300Z" fill="#FFFFFF"/>
+          <path d="M112 236 H190 V390 C146 380 112 346 112 300Z" fill="#ECE4D7"/>
+          <ellipse cx="226" cy="236" rx="114" ry="24" fill="#F4EEE5"/>
+          <ellipse cx="226" cy="238" rx="100" ry="18" fill="#6B3B1A"/>
+          <path d="M226 252 C196 240 196 222 212 222 C220 222 224 228 226 232 C228 228 232 222 240 222 C256 222 256 240 226 252Z" fill="#EBD2AC"/>
+          <path d="M190 190 c-14 -18 14 -26 0 -46 M228 180 c-14 -18 14 -26 0 -46 M266 190 c-14 -18 14 -26 0 -46" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+          <!-- croissant -->
+          <ellipse cx="478" cy="426" rx="100" ry="20" fill="#6E4524" opacity=".4"/>
+          <g transform="translate(476 392) rotate(-12)">
+            <ellipse cx="-74" cy="10" rx="30" ry="18" transform="rotate(-35 -74 10)" fill="url(#cCr)"/>
+            <ellipse cx="74" cy="10" rx="30" ry="18" transform="rotate(35 74 10)" fill="url(#cCr)"/>
+            <ellipse cx="-40" cy="-6" rx="34" ry="28" fill="url(#cCr)"/>
+            <ellipse cx="40" cy="-6" rx="34" ry="28" fill="url(#cCr)"/>
+            <ellipse cx="0" cy="-14" rx="38" ry="34" fill="url(#cCr)"/>
+            <path d="M-56 -22 q10 18 0 36 M-22 -40 q12 24 0 48 M22 -40 q-12 24 0 48 M56 -22 q-10 18 0 36" fill="none" stroke="#8E4F16" stroke-width="3" opacity=".55"/>
+            <path d="M-20 -40 q20 -10 40 0" fill="none" stroke="#FBD9A0" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <!-- hạt cà phê -->
+          <g fill="#4A2A12">
+            <ellipse cx="90" cy="470" rx="13" ry="9" transform="rotate(20 90 470)"/><ellipse cx="128" cy="486" rx="13" ry="9" transform="rotate(-30 128 486)"/>
+            <ellipse cx="380" cy="478" rx="13" ry="9" transform="rotate(50 380 478)"/><ellipse cx="560" cy="470" rx="13" ry="9" transform="rotate(-10 560 470)"/>
+          </g>
+          <g stroke="#7A4A22" stroke-width="2"><path d="M80 466 q10 4 20 8"/><path d="M120 492 q8 -6 16 -12"/><path d="M374 470 q6 8 12 16"/><path d="M548 470 h24"/></g>
+          </g>
+        </svg>
+        <div class="float today">
+          <div class="today-h"><b data-i18n="td_h">Một ngày ở MERUVA Coffee</b><span class="badge" data-i18n="td_b">Mỗi ngày</span></div>
+          <ul class="tl">
+            <li><time>7:00</time><div><b data-i18n="td1_h">Mẻ bánh đầu tiên ra lò</b><span data-i18n="td1_p">Croissant, pain au chocolat, kouign-amann</span></div></li>
+            <li><time>7:30</time><div><b data-i18n="td2_h">Quầy pha mở</b><span data-i18n="td2_p">Espresso, pour-over V60, cold brew ủ 12 giờ</span></div></li>
+            <li><time>22:00</time><div><b data-i18n="td3_h">Đóng quầy</b><span data-i18n="td3_p">Bánh còn lại không bán lại hôm sau</span></div></li>
+          </ul>
         </div>
-        <div class="today-h"><b data-i18n="td_h">Một ngày ở MERUVA Coffee</b><span class="badge" data-i18n="td_b">Mỗi ngày</span></div>
-        <ul class="tl">
-          <li><time>7:00</time><div><b data-i18n="td1_h">Mẻ bánh đầu tiên ra lò</b><span data-i18n="td1_p">Croissant, pain au chocolat, kouign-amann</span></div></li>
-          <li><time>7:30</time><div><b data-i18n="td2_h">Quầy pha mở</b><span data-i18n="td2_p">Espresso, pour-over V60, cold brew ủ 12 giờ</span></div></li>
-          <li><time>22:00</time><div><b data-i18n="td3_h">Đóng quầy</b><span data-i18n="td3_p">Bánh còn lại không bán lại hôm sau</span></div></li>
-        </ul>
       </div>
     </div>
 
@@ -172,22 +206,22 @@ gtag('config', 'G-FTTBTTNR0R');
 
 <section class="sec" id="cach-lam">
   <div class="wrap">
-    <div class="sec-head center rv">
+    <div class="sec-head rv">
       <span class="eyebrow" data-i18n="cl_k">Cách làm</span>
       <h2 data-i18n="cl_h">Ba thứ không thoả hiệp</h2>
     </div>
-    <div class="grid g3">
-      <article class="card rv">
+    <div class="cols">
+      <article class="rv">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="6" ry="9" transform="rotate(30 12 12)"/><path d="M8.5 6.5c3 3 4 8 7 11"/></svg></div>
         <h3 data-i18n="cl1_h">Nguyên liệu thật</h3>
         <p data-i18n="cl1_p">Hạt tuyển tay từ Đà Lạt, rang mẻ nhỏ để giữ tầng hương. Bánh dùng bơ Pháp, bột nguyên cám và men tự nhiên — không phụ gia tổng hợp.</p>
       </article>
-      <article class="card rv">
+      <article class="rv">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
         <h3 data-i18n="cl2_h">Nướng lúc 7 giờ, không hâm lại</h3>
         <p data-i18n="cl2_p">Mẻ đầu ra lò lúc 7 giờ sáng. Bánh không được hâm nóng để bán tiếp — hết là hết, ngày mai nướng mẻ mới.</p>
       </article>
-      <article class="card rv">
+      <article class="rv">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div>
         <h3 data-i18n="cl3_h">Minh bạch</h3>
         <p data-i18n="cl3_p">Giá niêm yết, định lượng ghi rõ, nguyên liệu nói thật. Bạn biết mình đang trả tiền cho điều gì.</p>
