@@ -33,31 +33,35 @@ gtag('config', 'G-FTTBTTNR0R');
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="dns-prefetch" href="https://ztqyojsyafhpkmhrawtd.supabase.co">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=3">
 <style>
 /* riêng trang Cafe */
-.menu-wrap{display:grid;grid-template-columns:1fr;gap:28px}
-.menu-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;background:#fff;border-radius:24px;padding:16px 40px}
-.mi{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.menu-wrap{display:grid;grid-template-columns:1fr;gap:24px}
+.menu-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:8px 28px}
+.mi{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
 .mi:nth-last-child(-n+2){border-bottom:0}
-.mi b{display:block;font-family:var(--serif);font-weight:600;color:var(--ink);font-size:1.45rem;line-height:1.15}
-.mi span{display:block;font-size:.9rem;color:var(--muted);margin-top:4px}
-.mi em{font-weight:650;color:var(--ac);white-space:nowrap;font-variant-numeric:tabular-nums}
-.today-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line)}
-.today-h b{color:var(--ink)}
-.tl{list-style:none;padding:4px 22px 10px}
-.tl li{display:grid;grid-template-columns:62px 1fr;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.mi b{display:block;color:var(--ink);font-weight:600;font-size:1rem}
+.mi span{display:block;font-size:.86rem;color:var(--muted);margin-top:2px}
+.mi em{font-weight:600;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.today-h{padding:14px 0 6px}
+.today-h b{color:var(--ink);font-weight:600}
+.tl{list-style:none}
+.tl li{display:grid;grid-template-columns:56px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
 .tl li:last-child{border-bottom:0}
-.tl time{font-family:var(--serif);font-size:1.35rem;font-weight:600;line-height:1.1;color:var(--ac);font-feature-settings:'lnum' 1}
-.tl b{display:block;color:var(--ink);font-size:.96rem}
-.tl span{font-size:.86rem;color:var(--muted)}
-@media (min-width:721px){.pg-cafe .art{aspect-ratio:1/1.08}}
-.pg-cafe .ico{background:var(--ac);color:#F5F0E6}
+.tl time{font-weight:600;color:var(--ac);font-variant-numeric:tabular-nums;font-size:.92rem}
+.tl b{display:block;color:var(--ink);font-size:.94rem;font-weight:500}
+.tl span{font-size:.84rem;color:var(--muted)}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);background:var(--bg-soft)}
+.mini div{padding:14px 18px;border-right:1px solid var(--line)}
+.mini div:last-child{border-right:0}
+.mini span{display:block;font-size:.78rem;color:var(--muted)}
+.mini b{font-size:.95rem;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 @media (max-width:720px){
-  .menu{grid-template-columns:1fr;padding:6px 22px}
+  .menu{grid-template-columns:1fr;padding:4px 18px}
   .mi:nth-last-child(2){border-bottom:1px solid var(--line)}
+  .mini{grid-template-columns:1fr}.mini div{border-right:0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
 }
 </style>
 <script type="application/ld+json">
@@ -101,69 +105,34 @@ gtag('config', 'G-FTTBTTNR0R');
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <span class="eyebrow rv" data-i18n="hero_eyebrow">MERUVA Coffee · Cà phê đặc sản &amp; bánh artisan</span>
-        <h1 class="rv" data-i18n="hero_h1">Rang từng mẻ nhỏ. <span class="hl">Nướng lúc 7 giờ sáng.</span></h1>
-        <p class="lead rv" data-i18n="hero_lead">Hạt Đà Lạt tuyển tay, rang chậm khoảng 14 phút mỗi mẻ. Bánh nướng mỗi sáng bằng bơ Pháp và men tự nhiên. Không hâm nóng, không chất bảo quản — hết là hết.</p>
-        <div class="hero-cta rv">
+        <span class="eyebrow" data-i18n="hero_eyebrow">MERUVA Coffee · Cà phê đặc sản &amp; bánh artisan</span>
+        <h1  data-i18n="hero_h1">Rang từng mẻ nhỏ. <span class="hl">Nướng lúc 7 giờ sáng.</span></h1>
+        <p class="lead" data-i18n="hero_lead">Hạt Đà Lạt tuyển tay, rang chậm khoảng 14 phút mỗi mẻ. Bánh nướng mỗi sáng bằng bơ Pháp và men tự nhiên. Không hâm nóng, không chất bảo quản — hết là hết.</p>
+        <div class="hero-cta">
           <a href="#dat-hang" class="btn btn-primary" data-i18n="hero_cta1">Đặt trước, ghé lấy</a>
           <a href="#menu" class="btn" data-i18n="hero_cta2">Xem menu</a>
         </div>
-        <p class="hero-note rv" data-i18n="hero_note">Bánh kem đặt riêng vui lòng báo trước 2 ngày.</p>
+        <p class="hero-note" data-i18n="hero_note">Bánh kem đặt riêng vui lòng báo trước 2 ngày.</p>
       </div>
-      <div class="art" aria-hidden="true">
-        <svg viewBox="0 0 600 640" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <linearGradient id="cBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E3CC"/><stop offset="1" stop-color="#E6C9A2"/></linearGradient>
-            <linearGradient id="cTab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A86F3F"/><stop offset="1" stop-color="#8A5A2F"/></linearGradient>
-            <linearGradient id="cCr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E7A852"/><stop offset="1" stop-color="#B66E27"/></linearGradient>
-          </defs>
-          <rect width="600" height="640" fill="url(#cBg)"/>
-          <g transform="translate(0 -110)">
-          <path d="M360 0 H600 V250 L470 330 H300Z" fill="#FBF3E6" opacity=".55"/>
-          <path d="M0 360 H600 V800 H0Z" fill="url(#cTab)"/>
-          <path d="M0 360 H600 V372 H0Z" fill="#C08A57"/>
-          <!-- dĩa + ly -->
-          <ellipse cx="236" cy="412" rx="170" ry="38" fill="#6E4524" opacity=".45"/>
-          <ellipse cx="226" cy="398" rx="160" ry="36" fill="#FBF7F0"/>
-          <ellipse cx="226" cy="394" rx="112" ry="22" fill="#EDE5D8"/>
-          <path d="M348 256 C420 252 420 344 342 344" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"/>
-          <path d="M112 236 H340 V300 C340 360 292 392 226 392 C160 392 112 360 112 300Z" fill="#FFFFFF"/>
-          <path d="M112 236 H190 V390 C146 380 112 346 112 300Z" fill="#ECE4D7"/>
-          <ellipse cx="226" cy="236" rx="114" ry="24" fill="#F4EEE5"/>
-          <ellipse cx="226" cy="238" rx="100" ry="18" fill="#6B3B1A"/>
-          <path d="M226 252 C196 240 196 222 212 222 C220 222 224 228 226 232 C228 228 232 222 240 222 C256 222 256 240 226 252Z" fill="#EBD2AC"/>
-          <path d="M190 190 c-14 -18 14 -26 0 -46 M228 180 c-14 -18 14 -26 0 -46 M266 190 c-14 -18 14 -26 0 -46" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".75"/>
-          <!-- croissant -->
-          <ellipse cx="478" cy="426" rx="100" ry="20" fill="#6E4524" opacity=".4"/>
-          <g transform="translate(476 392) rotate(-12)">
-            <ellipse cx="-74" cy="10" rx="30" ry="18" transform="rotate(-35 -74 10)" fill="url(#cCr)"/>
-            <ellipse cx="74" cy="10" rx="30" ry="18" transform="rotate(35 74 10)" fill="url(#cCr)"/>
-            <ellipse cx="-40" cy="-6" rx="34" ry="28" fill="url(#cCr)"/>
-            <ellipse cx="40" cy="-6" rx="34" ry="28" fill="url(#cCr)"/>
-            <ellipse cx="0" cy="-14" rx="38" ry="34" fill="url(#cCr)"/>
-            <path d="M-56 -22 q10 18 0 36 M-22 -40 q12 24 0 48 M22 -40 q-12 24 0 48 M56 -22 q-10 18 0 36" fill="none" stroke="#8E4F16" stroke-width="3" opacity=".55"/>
-            <path d="M-20 -40 q20 -10 40 0" fill="none" stroke="#FBD9A0" stroke-width="4" stroke-linecap="round"/>
-          </g>
-          <!-- hạt cà phê -->
-          <g fill="#4A2A12">
-            <ellipse cx="90" cy="470" rx="13" ry="9" transform="rotate(20 90 470)"/><ellipse cx="128" cy="486" rx="13" ry="9" transform="rotate(-30 128 486)"/>
-            <ellipse cx="380" cy="478" rx="13" ry="9" transform="rotate(50 380 478)"/><ellipse cx="560" cy="470" rx="13" ry="9" transform="rotate(-10 560 470)"/>
-          </g>
-          <g stroke="#7A4A22" stroke-width="2"><path d="M80 466 q10 4 20 8"/><path d="M120 492 q8 -6 16 -12"/><path d="M374 470 q6 8 12 16"/><path d="M548 470 h24"/></g>
-          </g>
-        </svg>
-        <div class="float today">
-          <div class="today-h"><b data-i18n="td_h">Một ngày ở MERUVA Coffee</b><span class="badge" data-i18n="td_b">Mỗi ngày</span></div>
+      <div class="app">
+        <div class="app-bar"><i></i><i></i><i></i><span>meruva · coffee</span><span class="badge" data-i18n="td_b">Mỗi ngày</span></div>
+        <div class="app-body" style="padding:6px 22px 10px">
+          <div class="today-h"><b data-i18n="td_h">Một ngày ở MERUVA Coffee</b></div>
           <ul class="tl">
             <li><time>7:00</time><div><b data-i18n="td1_h">Mẻ bánh đầu tiên ra lò</b><span data-i18n="td1_p">Croissant, pain au chocolat, kouign-amann</span></div></li>
             <li><time>7:30</time><div><b data-i18n="td2_h">Quầy pha mở</b><span data-i18n="td2_p">Espresso, pour-over V60, cold brew ủ 12 giờ</span></div></li>
             <li><time>22:00</time><div><b data-i18n="td3_h">Đóng quầy</b><span data-i18n="td3_p">Bánh còn lại không bán lại hôm sau</span></div></li>
           </ul>
         </div>
+        <div class="mini">
+          <div><span>Summit Espresso</span><b data-i18n="p45">45.000₫</b></div>
+          <div><span>Croissant Butter</span><b data-i18n="p45">45.000₫</b></div>
+          <div><span>Cold Brew 12h</span><b data-i18n="p55">55.000₫</b></div>
+        </div>
       </div>
     </div>
 
-    <div class="stats rv">
+    <div class="stats">
       <div class="stat"><b>7:00</b><span data-i18n="st1">mẻ bánh đầu tiên mỗi sáng</span></div>
       <div class="stat"><b data-i18n="st2_v">45.000₫</b><span data-i18n="st2">giá bắt đầu từ</span></div>
       <div class="stat"><b>12</b><span data-i18n="st3">món cà phê &amp; bánh</span></div>
@@ -174,7 +143,7 @@ gtag('config', 'G-FTTBTTNR0R');
 
 <section class="sec sec-soft" id="menu">
   <div class="wrap menu-wrap">
-    <div class="menu-head rv">
+    <div class="menu-head">
       <div class="sec-head" style="margin:0">
         <span class="eyebrow" data-i18n="mn_k">Menu</span>
         <h2 data-i18n="mn_h">Ít món, làm kỹ</h2>
@@ -185,7 +154,7 @@ gtag('config', 'G-FTTBTTNR0R');
         <button class="tab" role="tab" id="t-bakery" aria-controls="m-bakery" aria-selected="false" tabindex="-1" data-i18n="tab_bakery">Bánh</button>
       </div>
     </div>
-    <div class="menu rv" id="m-coffee" role="tabpanel" aria-labelledby="t-coffee">
+    <div class="menu" id="m-coffee" role="tabpanel" aria-labelledby="t-coffee">
       <div class="mi"><div><b>Summit Espresso</b><span data-i18n="c1">Single origin · house blend · 30ml</span></div><em data-i18n="p45">45.000₫</em></div>
       <div class="mi"><div><b data-i18n="c2n">Pour-over Đà Lạt</b><span>V60 · hand-brew · 200ml</span></div><em data-i18n="p65">65.000₫</em></div>
       <div class="mi"><div><b>Cappuccino Cream</b><span data-i18n="c3">Double shot · sữa tươi nguyên kem</span></div><em data-i18n="p55">55.000₫</em></div>
@@ -206,22 +175,22 @@ gtag('config', 'G-FTTBTTNR0R');
 
 <section class="sec" id="cach-lam">
   <div class="wrap">
-    <div class="sec-head rv">
+    <div class="sec-head center">
       <span class="eyebrow" data-i18n="cl_k">Cách làm</span>
       <h2 data-i18n="cl_h">Ba thứ không thoả hiệp</h2>
     </div>
-    <div class="cols">
-      <article class="rv">
+    <div class="grid g3">
+      <article class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="6" ry="9" transform="rotate(30 12 12)"/><path d="M8.5 6.5c3 3 4 8 7 11"/></svg></div>
         <h3 data-i18n="cl1_h">Nguyên liệu thật</h3>
         <p data-i18n="cl1_p">Hạt tuyển tay từ Đà Lạt, rang mẻ nhỏ để giữ tầng hương. Bánh dùng bơ Pháp, bột nguyên cám và men tự nhiên — không phụ gia tổng hợp.</p>
       </article>
-      <article class="rv">
+      <article class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
         <h3 data-i18n="cl2_h">Nướng lúc 7 giờ, không hâm lại</h3>
         <p data-i18n="cl2_p">Mẻ đầu ra lò lúc 7 giờ sáng. Bánh không được hâm nóng để bán tiếp — hết là hết, ngày mai nướng mẻ mới.</p>
       </article>
-      <article class="rv">
+      <article class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div>
         <h3 data-i18n="cl3_h">Minh bạch</h3>
         <p data-i18n="cl3_p">Giá niêm yết, định lượng ghi rõ, nguyên liệu nói thật. Bạn biết mình đang trả tiền cho điều gì.</p>
@@ -232,22 +201,22 @@ gtag('config', 'G-FTTBTTNR0R');
 
 <section class="sec sec-soft" id="cach-dat">
   <div class="wrap">
-    <div class="sec-head rv">
+    <div class="sec-head">
       <span class="eyebrow" data-i18n="od_k">Đặt trước</span>
       <h2 data-i18n="od_h">Ba bước để có phần của bạn</h2>
       <p class="lead" data-i18n="od_p">Mẻ bánh có hạn nên đặt trước là cách chắc chắn nhất để không về tay không.</p>
     </div>
     <div class="steps s3">
-      <div class="step rv"><div class="step-n"><b>1</b></div><h3 data-i18n="od1_h">Gửi yêu cầu</h3><p data-i18n="od1_p">Chọn món, số lượng và ngày muốn lấy trong form bên dưới.</p></div>
-      <div class="step rv"><div class="step-n"><b>2</b><span data-i18n="od2_t">≤ 24 giờ</span></div><h3 data-i18n="od2_h">MERUVA xác nhận</h3><p data-i18n="od2_p">Gọi hoặc nhắn Zalo để chốt món, giờ lấy và cách thanh toán.</p></div>
-      <div class="step rv"><div class="step-n"><b>3</b></div><h3 data-i18n="od3_h">Ghé lấy</h3><p data-i18n="od3_p">Đến đúng giờ hẹn, phần của bạn đã được để riêng.</p></div>
+      <div class="step"><div class="step-n"><b>1</b></div><h3 data-i18n="od1_h">Gửi yêu cầu</h3><p data-i18n="od1_p">Chọn món, số lượng và ngày muốn lấy trong form bên dưới.</p></div>
+      <div class="step"><div class="step-n"><b>2</b><span data-i18n="od2_t">≤ 24 giờ</span></div><h3 data-i18n="od2_h">MERUVA xác nhận</h3><p data-i18n="od2_p">Gọi hoặc nhắn Zalo để chốt món, giờ lấy và cách thanh toán.</p></div>
+      <div class="step"><div class="step-n"><b>3</b></div><h3 data-i18n="od3_h">Ghé lấy</h3><p data-i18n="od3_p">Đến đúng giờ hẹn, phần của bạn đã được để riêng.</p></div>
     </div>
   </div>
 </section>
 
 <section class="sec sec-tint" id="dat-hang">
   <div class="wrap book">
-    <div class="rv">
+    <div >
       <span class="eyebrow" data-i18n="fm_k">Đặt hàng</span>
       <h2 style="margin:12px 0 14px" data-i18n="fm_big">Đặt trước, ghé lấy</h2>
       <p class="lead" data-i18n="fm_lead">Điền vào đây, MERUVA xác nhận trong 24 giờ. Bánh kem đặt riêng vui lòng báo trước 2 ngày.</p>
@@ -258,7 +227,7 @@ gtag('config', 'G-FTTBTTNR0R');
       </ul>
     </div>
 
-    <form class="form rv" data-lead-form data-service-prefix="MERUVA Coffee — " data-service="MERUVA Coffee — Đặt hàng" data-ga="cafe_order" novalidate>
+    <form class="form" data-lead-form data-service-prefix="MERUVA Coffee — " data-service="MERUVA Coffee — Đặt hàng" data-ga="cafe_order" novalidate>
       <div class="form-body">
         <h3 data-i18n="fm_h">Phiếu đặt hàng</h3>
         <p class="sub" data-i18n="fm_sub">Chưa cần thanh toán ở bước này.</p>
