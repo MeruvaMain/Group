@@ -1,0 +1,121 @@
+{
+  "outDir": ".",
+  "outBase": "index",
+  "baseUrl": "https://meruva.vn/tin-tuc/",
+  "ogImage": "https://meruva.vn/og/og-news.png",
+  "languages": [
+    "vi",
+    "en",
+    "ja"
+  ],
+  "i18n": {
+    "vi": {
+      "ogLocale": "vi_VN",
+      "pageTitle": "Tin tức · MERUVA — Tư vấn AI, cafe và nhà ở",
+      "metaDesc": "Tin tức và nhật ký của MERUVA: tư vấn AI & hệ thống cho doanh nghiệp, cà phê đặc sản và bánh, studio cho thuê tại Gò Vấp.",
+      "ogDesc": "Tin tức & nhật ký của MERUVA — tư vấn AI, cafe và nhà ở.",
+      "kicker": "MERUVA News · Tin tức",
+      "titleHtml": "Tin tức &amp; <em>nhật ký</em>",
+      "introHtml": "Chuyện hậu trường, ưu đãi và bài học từ ba mảng của MERUVA: tư vấn AI cho doanh nghiệp, quán cà phê và toà studio cho thuê.",
+      "backLabel": "Trang chủ",
+      "footerHtml": "© 2026 MERUVA. Bảo lưu mọi quyền.",
+      "closeLabel": "Đóng bài đọc",
+      "blogName": "MERUVA News",
+      "blogDesc": "Tin tức & nhật ký hằng tuần của hệ sinh thái MERUVA.",
+      "ui": {
+        "brandSub": "Tin tức",
+        "navAll": "Tất cả bài",
+        "navHome": "Trang chủ",
+        "filterAria": "Lọc bài theo mảng",
+        "all": "Tất cả",
+        "latest": "Mới nhất",
+        "read": "Đọc bài",
+        "min": "phút đọc",
+        "share": "Chia sẻ bài này",
+        "copied": "Đã copy link ✓",
+        "explore": "Khám phá",
+        "empty": "Chưa có bài nào ở mảng này.",
+        "count": "bài",
+        "open": "Mở bài",
+        "branches": {
+          "consult": "Tư vấn AI",
+          "cafe": "Cafe",
+          "stay": "Nhà ở",
+          "other": "Khác"
+        }
+      }
+    },
+    "en": {
+      "ogLocale": "en_US",
+      "pageTitle": "News · MERUVA — AI consulting, café and living",
+      "metaDesc": "News and journal from MERUVA: AI & systems consulting for businesses, specialty coffee and bakery, studios for rent in Gò Vấp.",
+      "ogDesc": "News & journal from MERUVA — AI consulting, café and living.",
+      "kicker": "MERUVA News",
+      "titleHtml": "News &amp; <em>journal</em>",
+      "introHtml": "Behind the scenes, offers and lessons from MERUVA's three areas: AI consulting for businesses, our café and our studio building.",
+      "backLabel": "Home",
+      "footerHtml": "© 2026 MERUVA. All rights reserved.",
+      "closeLabel": "Close article",
+      "blogName": "MERUVA News",
+      "blogDesc": "Weekly news & journal of the MERUVA ecosystem.",
+      "ui": {
+        "brandSub": "News",
+        "navAll": "All posts",
+        "navHome": "Home",
+        "filterAria": "Filter posts by area",
+        "all": "All",
+        "latest": "Latest",
+        "read": "Read",
+        "min": "min read",
+        "share": "Share this post",
+        "copied": "Link copied ✓",
+        "explore": "Explore",
+        "empty": "No posts in this area yet.",
+        "count": "posts",
+        "open": "Open post",
+        "branches": {
+          "consult": "AI Consulting",
+          "cafe": "Café",
+          "stay": "Living",
+          "other": "Other"
+        }
+      }
+    },
+    "ja": {
+      "ogLocale": "ja_JP",
+      "pageTitle": "ニュース · MERUVA — AIコンサル、カフェ、住まい",
+      "metaDesc": "MERUVAのニュースとジャーナル：企業向けAI・業務システムコンサルティング、スペシャルティコーヒーとベーカリー、ゴーヴァップの賃貸スタジオ。",
+      "ogDesc": "MERUVAのニュース＆ジャーナル — AIコンサル、カフェ、住まい。",
+      "kicker": "MERUVA News",
+      "titleHtml": "ニュースと<em>ジャーナル</em>",
+      "introHtml": "MERUVAの3つの領域、企業向けAIコンサルティング、カフェ、賃貸スタジオから、舞台裏や特典、学びをお届けします。",
+      "backLabel": "ホーム",
+      "footerHtml": "© 2026 MERUVA. All rights reserved.",
+      "closeLabel": "記事を閉じる",
+      "blogName": "MERUVA News",
+      "blogDesc": "MERUVAエコシステムの週刊ニュース＆日記。",
+      "ui": {
+        "brandSub": "ニュース",
+        "navAll": "すべての記事",
+        "navHome": "ホーム",
+        "filterAria": "分野で絞り込む",
+        "all": "すべて",
+        "latest": "最新",
+        "read": "読む",
+        "min": "分で読めます",
+        "share": "この記事を共有",
+        "copied": "リンクをコピーしました ✓",
+        "explore": "見る",
+        "empty": "この分野の記事はまだありません。",
+        "count": "件",
+        "open": "記事を開く",
+        "branches": {
+          "consult": "AIコンサル",
+          "cafe": "カフェ",
+          "stay": "住まい",
+          "other": "その他"
+        }
+      }
+    }
+  }
+}

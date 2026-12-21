@@ -1,20 +1,28 @@
-# Ép tên miền chính: chuyển hướng subdomain Netlify -> meruva.vn (tránh duplicate content cho SEO)
+# Ép tên miền chính: subdomain Netlify -> meruva.vn (tránh trùng nội dung cho SEO)
 https://meruva.netlify.app/*   https://meruva.vn/:splat   301!
 http://meruva.netlify.app/*    https://meruva.vn/:splat   301!
 
-# Coffee + Bakery đã gộp thành MERUVA Kitchen — giữ link cũ không bị 404
-/MeruvaCoffee/MeruvaCoffee.html   /MeruvaKitchen/MeruvaKitchen.html   301!
-/MeruvaBakery/MeruvaBakery.html   /MeruvaKitchen/MeruvaKitchen.html   301!
-/MeruvaCoffee/*                   /MeruvaKitchen/MeruvaKitchen.html   301!
-/MeruvaBakery/*                   /MeruvaKitchen/MeruvaKitchen.html   301!
-
-# Trang design/ cũ đã gộp vào nhánh Thiết kế
-/design/*                         /Meruva3D/Meruva3D.html             301!
-
-# MeruvaService đã bỏ khỏi site; các bản demo chuyển sang /demo/
+# ── Bản thiết kế 12/2026: gộp còn 4 trang ─────────────────────────
+#   /  Tư vấn AI · /cafe/ · /nha-o/ · /tin-tuc/
+# Link cũ chuyển hẳn (301) sang trang mới để không mất SEO, không 404.
+/MeruvaKitchen/*                  /cafe/                              301!
+/MeruvaCoffee/*                   /cafe/                              301!
+/MeruvaBakery/*                   /cafe/                              301!
+/MeruvaStay/*                     /nha-o/                             301!
+/MeruvaNews/Main_news.en.html     /tin-tuc/index.en.html              301!
+/MeruvaNews/Main_news.ja.html     /tin-tuc/index.ja.html              301!
+/MeruvaNews/*                     /tin-tuc/                           301!
+/Meruva3D/*                       /                                   301!
+/design/*                         /                                   301!
+/MeruvaCard/*                     /                                   301!
+/MeruvaB2B/*                      /                                   301!
 /MeruvaService/demo/*             /demo/:splat                        301!
-/MeruvaService/MeruvaService.html /                                   301!
 /MeruvaService/*                  /                                   301!
 
-# admin/ chỉ chạy cục bộ (chưa deploy) — không để Netlify publish ra web công khai
+# Nguồn build tin tức — không cho tải về
+/tin-tuc/build.js                 /404.html                           404!
+/tin-tuc/_template.html           /404.html                           404!
+/tin-tuc/content/*                /404.html                           404!
+
+# admin/ chỉ chạy cục bộ — không để Netlify publish ra web công khai
 /admin/*                          /404.html                           404!

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="%LANG%">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FTTBTTNR0R"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-FTTBTTNR0R');
+</script>
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  FILE SINH TỰ ĐỘNG từ _template.html — ĐỪNG sửa trực tiếp.    ║
+     ║  Sửa bài: content/<bảng-tin>/posts/*.post rồi: node build.js  ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<title>%PAGE_TITLE%</title>
+<meta name="description" content="%META_DESC%">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="%CANONICAL%">
+%HREFLANG%
+<meta property="og:type" content="website">
+<meta property="og:url" content="%CANONICAL%">
+<meta property="og:title" content="%PAGE_TITLE%">
+<meta property="og:description" content="%OG_DESC%">
+<meta property="og:image" content="%OG_IMAGE%">
+<meta property="og:locale" content="%OG_LOCALE%">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.json">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="/assets/news.css?v=1">
+%JSONLD%
+<!-- Đồng bộ ngôn ngữ toàn site theo ngôn ngữ của trang này -->
+<script>try{localStorage.setItem('meruva_lang','%LANG%');}catch(e){}</script>
+</head>
+<body class="pg-news">
+<a class="skip" href="#main" data-i18n="skip">Bỏ qua tới nội dung</a>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="/" aria-label="MERUVA">
+      <img src="/logo-mark-96.png" alt="" width="38" height="38">
+      <span><b>MERUVA</b><i>%BRAND_SUB%</i></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/" data-i18n="nav_consult">Tư vấn AI</a>
+      <a href="/cafe/" data-i18n="nav_cafe">Cafe</a>
+      <a href="/nha-o/" data-i18n="nav_stay">Nhà ở</a>
+      <a href="/tin-tuc/" aria-current="page" data-i18n="nav_news">Tin tức</a>
+      <a href="/#dat-lich" class="btn btn-primary nav-cta" data-i18n="nav_book">Đặt lịch tư vấn</a>
+    </nav>
+    <div class="hdr-right">
+      <div class="langs" role="group" aria-label="Language">
+%LANG_SWITCHER%
+      </div>
+      <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero nw-hero">
+    <div class="wrap">
+      <span class="eyebrow rv">%KICKER%</span>
+      <h1 class="rv">%TITLE_HTML%</h1>
+      <p class="lead rv">%INTRO_HTML%</p>
+    </div>
+  </section>
+
+  <!-- BÀI MỚI NHẤT + BỘ LỌC + DANH SÁCH — news.js vẽ từ kho #posts -->
+  <section class="sec nw-sec" id="bai-viet">
+    <div class="wrap">
+      <div class="nw-feat rv" id="nwFeat"></div>
+      <div class="nw-bar rv" id="nwBar" role="group"></div>
+      <div class="nw-list" id="nwList" aria-live="polite"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  KHO BÀI VIẾT (sinh tự động) — nội dung tĩnh cho Google index ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<div id="posts" class="post-store">
+%POSTS%
+</div>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div>
+        <a class="brand" href="/"><img src="/logo-mark-96.png" alt="" width="38" height="38"><span><b>MERUVA</b><i>From the summit, we serve.</i></span></a>
+        <p class="ftr-tag" data-i18n="ftr_tag">Từ đỉnh cao — chúng tôi phục vụ. Tư vấn, cà phê và không gian sống tại TP.HCM.</p>
+      </div>
+      <div><h4 data-i18n="ftr_pages">Trang</h4><ul>
+        <li><a href="/" data-i18n="nav_consult">Tư vấn AI</a></li>
+        <li><a href="/cafe/" data-i18n="nav_cafe">Cafe</a></li>
+        <li><a href="/nha-o/" data-i18n="nav_stay">Nhà ở</a></li>
+        <li><a href="/tin-tuc/" data-i18n="nav_news">Tin tức</a></li>
+      </ul></div>
+      <div><h4 data-i18n="ftr_contact">Liên hệ</h4><ul>
+        <li><a href="mailto:meruva.main@gmail.com">meruva.main@gmail.com</a></li>
+        <li data-i18n="ftr_area">TP.HCM · online toàn quốc</li>
+        <li data-i18n="ftr_hours">Mỗi ngày · 7:00 – 22:00</li>
+      </ul></div>
+      <div><h4 data-i18n="nav_book">Đặt lịch tư vấn</h4><ul>
+        <li><a href="/#dat-lich" data-i18n="nav_consult">Tư vấn AI</a></li>
+        <li><a href="/cafe/#dat-hang" data-i18n="ftr_order">Đặt bánh &amp; cà phê</a></li>
+        <li><a href="/nha-o/#dat-lich" data-i18n="ftr_view">Xem phòng studio</a></li>
+      </ul></div>
+    </div>
+    <div class="ftr-bot"><span>%FOOTER_HTML%</span><span>meruva.vn</span></div>
+  </div>
+</footer>
+
+<!-- HỘP ĐỌC BÀI — mở tại chỗ, giữ nguyên vị trí đang lướt -->
+<div id="article-overlay" class="art-overlay" aria-hidden="true">
+  <article class="art-modal" role="dialog" aria-modal="true" aria-labelledby="artTitle">
+    <div class="art-top">
+      <span class="art-kicker" id="artKicker"></span>
+      <button class="art-close" type="button" aria-label="%CLOSE_LABEL%"><span aria-hidden="true">✕</span></button>
+      <span class="art-prog" id="artProg" aria-hidden="true"></span>
+    </div>
+    <div class="art-scroll">
+      <h2 class="art-title" id="artTitle"></h2>
+      <div class="art-content" id="artContent"></div>
+      <div class="art-foot" id="artFoot"></div>
+    </div>
+  </article>
+</div>
+
+<script type="application/json" id="news-ui">%UI_JSON%</script>
+<script src="/assets/site.js?v=1"></script>
+<script src="/tin-tuc/news.js?v=1"></script>
+</body>
+</html>

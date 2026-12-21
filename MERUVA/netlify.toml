@@ -5,5 +5,5 @@
 # deploy kéo-thả thủ công KHÔNG chạy lệnh build này.
 
 [build]
-  command = "node MeruvaNews/build.js"
+  command = "node tin-tuc/build.js"
   publish = "."

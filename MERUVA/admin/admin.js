@@ -44,8 +44,8 @@ const CHANGELOG = [
 ];
 
 const ACCENT_BRAND = {
-  coffee:'MERUVA Coffee', bakery:'MERUVA Bakery', stay:'MERUVA Stay',
-  service:'MERUVA Service', '3d':'MERUVA 3D', card:'MERUVA Card', promo:'MERUVA'
+  coffee:'MERUVA Coffee', bakery:'MERUVA Coffee', stay:'MERUVA Stay',
+  service:'MERUVA Consulting', '3d':'MERUVA 3D', card:'MERUVA Card', promo:'MERUVA'
 };
 
 /* ── state: bộ nhớ tạm để vẽ giao diện, nạp từ Supabase khi vào app ── */

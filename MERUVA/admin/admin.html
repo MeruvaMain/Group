@@ -75,9 +75,9 @@
           <div class="field"><label>Mã bài (tự sinh)</label><input id="n-slug" placeholder="ten-bai-khong-dau"></div>
           <div class="field"><label>Màu / mảng</label>
             <select id="n-accent" onchange="newsAccentChange()">
-              <option value="coffee">coffee</option><option value="bakery">bakery</option>
-              <option value="stay">stay</option><option value="service">service</option>
-              <option value="3d">3d</option><option value="card">card</option><option value="promo">promo</option>
+              <option value="service">service — Tư vấn AI</option>
+              <option value="coffee">coffee — Cafe</option><option value="bakery">bakery — Cafe (bánh)</option>
+              <option value="stay">stay — Nhà ở</option><option value="promo">promo — chung</option>
             </select>
           </div>
           <div class="field"><label>Ngày đăng</label><input id="n-date" type="date"></div>
@@ -85,7 +85,7 @@
           <div class="field"><label>Brand sub</label><input id="n-brandsub" placeholder="Specialty · Đà Lạt"></div>
           <div class="field"><label>Tag (tuỳ chọn)</label><input id="n-tag" placeholder="Mới / Ưu đãi..."></div>
           <div class="field"><label>Bảng tin</label><input id="n-board" value="tin-tong-hop" placeholder="tin-tong-hop"></div>
-          <div class="field"><label>Link nút chân bài</label><input id="n-link" placeholder="../MeruvaKitchen/MeruvaKitchen.html"></div>
+          <div class="field"><label>Link nút chân bài</label><input id="n-link" placeholder="/cafe/"></div>
           <div class="field"><label>Ảnh đại diện — URL</label><input id="n-image" placeholder="https://...supabase.co/.../anh.webp"></div>
           <div class="field"><label>Mô tả ảnh (SEO)</label><input id="n-imagealt" placeholder="Mô tả ngắn nội dung ảnh"></div>
           <div class="field full"><label>Tóm tắt (VI)</label><input id="n-excerpt" placeholder="1–2 câu hiện ở timeline"></div>
@@ -118,7 +118,7 @@
           <button class="btn ghost" onclick="downloadPost(null)">⬇ Tải .post</button>
           <button class="btn ghost" onclick="clearPostForm()">Làm mới form</button>
         </div>
-        <div class="hint"><b>Đăng bài</b> đặt cờ <code>published</code> trong database. Bài lên web sau lần build kế tiếp — <code>node MeruvaNews/build.js</code> chạy tự động mỗi lần Netlify deploy. Bài nháp chỉ mình bạn thấy: RLS chỉ mở cho bài <code>published = true</code>.</div>
+        <div class="hint"><b>Đăng bài</b> đặt cờ <code>published</code> trong database. Bài lên web sau lần build kế tiếp — <code>node tin-tuc/build.js</code> chạy tự động mỗi lần Netlify deploy. Bài nháp chỉ mình bạn thấy: RLS chỉ mở cho bài <code>published = true</code>.</div>
       </div>
     </section>
 
