@@ -22,7 +22,7 @@ gtag('config', 'G-FTTBTTNR0R');
 <meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="%CANONICAL%">
 %HREFLANG%
-<meta property="og:type" content="website">
+<meta property="og:type" content="%OG_TYPE%">
 <meta property="og:url" content="%CANONICAL%">
 <meta property="og:title" content="%PAGE_TITLE%">
 <meta property="og:description" content="%OG_DESC%">
@@ -39,7 +39,7 @@ gtag('config', 'G-FTTBTTNR0R');
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v=4">
-<link rel="stylesheet" href="/assets/news.css?v=4">
+<link rel="stylesheet" href="/assets/news.css?v=5">
 %JSONLD%
 <!-- Ngôn ngữ: khách chưa chọn thì mặc định tiếng Anh (máy tìm kiếm giữ nguyên trang).
      Bấm nút ngôn ngữ thì lưu lựa chọn trước khi chuyển trang. -->
@@ -73,6 +73,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   </div>
 </header>
 
+<!-- PAGE:START -->
 <main id="main">
 
   <section class="hero nw-hero">
@@ -95,11 +96,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </main>
 
 <!-- ╔══════════════════════════════════════════════════════════════╗
-     ║  KHO BÀI VIẾT (sinh tự động) — nội dung tĩnh cho Google index ║
+     ║  KHO BÀI (sinh tự động): tiêu đề, tóm tắt, link tới trang riêng của bài ║
      ╚══════════════════════════════════════════════════════════════╝ -->
 <div id="posts" class="post-store">
 %POSTS%
 </div>
+<!-- PAGE:END -->
 
 <footer class="ftr">
   <div class="wrap">
@@ -129,24 +131,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   </div>
 </footer>
 
-<!-- HỘP ĐỌC BÀI — mở tại chỗ, giữ nguyên vị trí đang lướt -->
-<div id="article-overlay" class="art-overlay" aria-hidden="true">
-  <article class="art-modal" role="dialog" aria-modal="true" aria-labelledby="artTitle">
-    <div class="art-top">
-      <span class="art-kicker" id="artKicker"></span>
-      <button class="art-close" type="button" aria-label="%CLOSE_LABEL%"><span aria-hidden="true">✕</span></button>
-      <span class="art-prog" id="artProg" aria-hidden="true"></span>
-    </div>
-    <div class="art-scroll">
-      <h2 class="art-title" id="artTitle"></h2>
-      <div class="art-content" id="artContent"></div>
-      <div class="art-foot" id="artFoot"></div>
-    </div>
-  </article>
-</div>
-
+<!-- NEWSJS:START -->
 <script type="application/json" id="news-ui">%UI_JSON%</script>
+<!-- NEWSJS:END -->
 <script src="/assets/site.js?v=3"></script>
-<script src="/tin-tuc/news.js?v=1"></script>
+<!-- NEWSJS2:START --><script src="/tin-tuc/news.js?v=2"></script><!-- NEWSJS2:END -->
 </body>
 </html>

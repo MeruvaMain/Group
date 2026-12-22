@@ -12,9 +12,15 @@ ra HTML tĩnh chuẩn SEO cho từng ngôn ngữ (vi / en / ja).
    ```
    node build.js
    ```
-3. Upload các file vừa sinh ra: `index.html`, `index.en.html`, `index.ja.html`
+3. Build sinh ra:
+   - trang danh sách `index.html`, `index.en.html`, `index.ja.html`
+   - **mỗi bài một trang riêng** `tin-tuc/<id>/index.html` (+ `.en` / `.ja`),
+     tức URL `https://meruva.vn/tin-tuc/<id>/` — đây là trang Google xếp hạng
+   - danh sách bài trong `/sitemap.xml` (giữa mốc `POSTS:START` … `POSTS:END`)
+   Bài bị xoá thì thư mục trang riêng của nó cũng tự bị xoá ở lần build sau.
+   Link cũ dạng `/tin-tuc/#id` vẫn dùng được: trang tin tự chuyển sang URL mới.
 
-> ⚠️ **KHÔNG** sửa trực tiếp `index.html` / `index.en.html` / `index.ja.html` —
+> ⚠️ **KHÔNG** sửa trực tiếp `index.html` / `index.en.html` / `index.ja.html` hay các thư mục bài —
 > chúng bị ghi đè mỗi lần build. Chỉ sửa file `.post` và `board.json`.
 
 ---
@@ -23,7 +29,7 @@ ra HTML tĩnh chuẩn SEO cho từng ngôn ngữ (vi / en / ja).
 
 ```
 === META ===
-id: ten-bai-khong-dau          # link chia sẻ (#id), không dấu, không cách
+id: ten-bai-khong-dau          # thành URL /tin-tuc/<id>/ — không dấu, không cách, đừng đổi sau khi đăng
 accent: coffee                 # màu: service|coffee|bakery|stay|promo
 date: 22 · 06 · 2026           # ngày hiển thị (số — chung cho mọi ngôn ngữ)
 dateISO: 2026-06-22            # ngày chuẩn SEO + dùng để sắp xếp (mới nhất lên đầu)
