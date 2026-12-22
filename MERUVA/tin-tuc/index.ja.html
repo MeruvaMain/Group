@@ -21,10 +21,10 @@ gtag('config', 'G-FTTBTTNR0R');
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://meruva.vn/tin-tuc/index.ja.html">
-<link rel="alternate" hreflang="vi" href="https://meruva.vn/tin-tuc/">
 <link rel="alternate" hreflang="en" href="https://meruva.vn/tin-tuc/index.en.html">
+<link rel="alternate" hreflang="vi" href="https://meruva.vn/tin-tuc/">
 <link rel="alternate" hreflang="ja" href="https://meruva.vn/tin-tuc/index.ja.html">
-<link rel="alternate" hreflang="x-default" href="https://meruva.vn/tin-tuc/">
+<link rel="alternate" hreflang="x-default" href="https://meruva.vn/tin-tuc/index.en.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://meruva.vn/tin-tuc/index.ja.html">
 <meta property="og:title" content="ニュース · MERUVA — AIコンサル、カフェ、住まい">
@@ -49,8 +49,12 @@ gtag('config', 'G-FTTBTTNR0R');
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://meruva.vn/"},{"@type":"ListItem","position":2,"name":"ニュース","item":"https://meruva.vn/tin-tuc/index.ja.html"}]}
 </script>
-<!-- Đồng bộ ngôn ngữ toàn site theo ngôn ngữ của trang này -->
-<script>try{localStorage.setItem('meruva_lang','ja');}catch(e){}</script>
+<!-- Ngôn ngữ: khách chưa chọn thì mặc định tiếng Anh (máy tìm kiếm giữ nguyên trang).
+     Bấm nút ngôn ngữ thì lưu lựa chọn trước khi chuyển trang. -->
+<script>(function(){var P='ja',F={vi:'index.html',en:'index.en.html',ja:'index.ja.html'};
+try{var bot=/bot|crawl|spider|slurp|facebookexternalhit|zalo/i.test(navigator.userAgent),s=localStorage.getItem('meruva_lang')||(bot?P:'en');
+if(s!==P&&F[s]){location.replace(F[s]+location.hash);return}localStorage.setItem('meruva_lang',P);}catch(e){}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.lang-btn');if(a)try{localStorage.setItem('meruva_lang',a.getAttribute('data-lang'))}catch(_){}});})();</script>
 </head>
 <body class="pg-news">
 <a class="skip" href="#main" data-i18n="skip">Bỏ qua tới nội dung</a>
@@ -70,8 +74,8 @@ gtag('config', 'G-FTTBTTNR0R');
     </nav>
     <div class="hdr-right">
       <div class="langs" role="group" aria-label="Language">
-        <a class="lang-btn" data-lang="vi" hreflang="vi" href="index.html">VI</a>
         <a class="lang-btn" data-lang="en" hreflang="en" href="index.en.html">EN</a>
+        <a class="lang-btn" data-lang="vi" hreflang="vi" href="index.html">VI</a>
         <a class="lang-btn lang-active" data-lang="ja" hreflang="ja" href="index.ja.html" aria-current="page">JA</a>
       </div>
       <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button>
@@ -208,7 +212,7 @@ gtag('config', 'G-FTTBTTNR0R');
 </div>
 
 <script type="application/json" id="news-ui">{"brandSub":"ニュース","navAll":"すべての記事","navHome":"ホーム","filterAria":"分野で絞り込む","all":"すべて","latest":"最新","read":"読む","min":"分で読めます","share":"この記事を共有","copied":"リンクをコピーしました ✓","explore":"見る","empty":"この分野の記事はまだありません。","count":"件","open":"記事を開く","branches":{"consult":"AIコンサル","cafe":"カフェ","stay":"住まい","other":"その他"}}</script>
-<script src="/assets/site.js?v=2"></script>
+<script src="/assets/site.js?v=3"></script>
 <script src="/tin-tuc/news.js?v=1"></script>
 </body>
 </html>

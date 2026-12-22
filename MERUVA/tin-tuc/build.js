@@ -203,7 +203,7 @@ function buildPosts(posts, lang){
 function buildHreflang(board){
   const links = board.languages.map(l =>
     '<link rel="alternate" hreflang="'+l+'" href="'+urlFor(board,l)+'">');
-  links.push('<link rel="alternate" hreflang="x-default" href="'+urlFor(board,'vi')+'">');
+  links.push('<link rel="alternate" hreflang="x-default" href="'+urlFor(board,'en')+'">');
   return links.join('\n');
 }
 

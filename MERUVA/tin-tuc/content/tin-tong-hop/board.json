@@ -4,8 +4,8 @@
   "baseUrl": "https://meruva.vn/tin-tuc/",
   "ogImage": "https://meruva.vn/og/og-news.png",
   "languages": [
-    "vi",
     "en",
+    "vi",
     "ja"
   ],
   "i18n": {

@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════
    MERUVA · SCRIPT CHUNG cho cả 4 trang
    ───────────────────────────────────────────────────────────────
-   • Ngôn ngữ VI / EN / JA: tiếng Việt viết thẳng trong HTML; bản
+   • Ngôn ngữ EN / VI / JA (mặc định EN): tiếng Việt viết thẳng trong HTML; bản
      EN / JA nằm trong assets/i18n/<trang>.js (window.I18N_PAGE).
      Gắn data-i18n="khoá" để dịch nội dung, data-i18n-attr="attr:khoá"
      để dịch thuộc tính (placeholder, aria-label, content…).
@@ -51,7 +51,7 @@
     }
   };
   var PAGE = window.I18N_PAGE || {};
-  var LANGS = ['vi', 'en', 'ja'];
+  var LANGS = ['en', 'vi', 'ja'];
 
   function dict(lang) {
     var d = {}, k;
@@ -61,12 +61,15 @@
     return d;
   }
 
-  var lang = 'vi';
+  /* Khách chưa chọn ngôn ngữ: mặc định tiếng Anh. Máy tìm kiếm vẫn đọc bản
+     tiếng Việt viết trong HTML. */
+  var BOT = /bot|crawl|spider|slurp|facebookexternalhit|zalo/i.test(navigator.userAgent);
+  var lang = BOT ? 'vi' : 'en';
   try {
     var q = new URLSearchParams(location.search).get('lang');
-    lang = LANGS.indexOf(q) > -1 ? q : (localStorage.getItem('meruva_lang') || 'vi');
+    lang = LANGS.indexOf(q) > -1 ? q : (localStorage.getItem('meruva_lang') || lang);
   } catch (e) {}
-  if (LANGS.indexOf(lang) < 0) lang = 'vi';
+  if (LANGS.indexOf(lang) < 0) lang = 'en';
 
   /* Bản tiếng Việt là chính nội dung HTML: lưu lại lần đầu để trả về */
   var origHTML = new WeakMap(), origAttr = new WeakMap();
@@ -104,6 +107,7 @@
     else if (lang === 'vi' && origTitle) document.title = origTitle;
     try { localStorage.setItem('meruva_lang', lang); } catch (e) {}
     document.dispatchEvent(new CustomEvent('meruva:lang', { detail: { lang: lang } }));
+    doc.classList.remove('i18n-wait');
   }
   var origTitle = document.title;
   window.setLang = applyLang;

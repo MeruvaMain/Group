@@ -41,8 +41,12 @@ gtag('config', 'G-FTTBTTNR0R');
 <link rel="stylesheet" href="/assets/site.css?v=4">
 <link rel="stylesheet" href="/assets/news.css?v=4">
 %JSONLD%
-<!-- Đồng bộ ngôn ngữ toàn site theo ngôn ngữ của trang này -->
-<script>try{localStorage.setItem('meruva_lang','%LANG%');}catch(e){}</script>
+<!-- Ngôn ngữ: khách chưa chọn thì mặc định tiếng Anh (máy tìm kiếm giữ nguyên trang).
+     Bấm nút ngôn ngữ thì lưu lựa chọn trước khi chuyển trang. -->
+<script>(function(){var P='%LANG%',F={vi:'index.html',en:'index.en.html',ja:'index.ja.html'};
+try{var bot=/bot|crawl|spider|slurp|facebookexternalhit|zalo/i.test(navigator.userAgent),s=localStorage.getItem('meruva_lang')||(bot?P:'en');
+if(s!==P&&F[s]){location.replace(F[s]+location.hash);return}localStorage.setItem('meruva_lang',P);}catch(e){}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.lang-btn');if(a)try{localStorage.setItem('meruva_lang',a.getAttribute('data-lang'))}catch(_){}});})();</script>
 </head>
 <body class="pg-news">
 <a class="skip" href="#main" data-i18n="skip">Bỏ qua tới nội dung</a>
@@ -142,7 +146,7 @@ gtag('config', 'G-FTTBTTNR0R');
 </div>
 
 <script type="application/json" id="news-ui">%UI_JSON%</script>
-<script src="/assets/site.js?v=2"></script>
+<script src="/assets/site.js?v=3"></script>
 <script src="/tin-tuc/news.js?v=1"></script>
 </body>
 </html>
