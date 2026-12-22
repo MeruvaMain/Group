@@ -319,8 +319,23 @@
     if (lang !== 'vi') draw(lang);
   }
 
+  /* ── so sánh trước / sau: kéo trên khung hoặc dùng thanh trượt ── */
+  function initCompare() {
+    document.querySelectorAll('[data-cmp]').forEach(function (box) {
+      var range = box.parentNode.querySelector('[data-cmp-range]'), drag = false;
+      function set(v) { v = Math.max(0, Math.min(100, Math.round(v))); box.style.setProperty('--split', v + '%'); if (range) range.value = v; }
+      function fromX(x) { var r = box.getBoundingClientRect(); set((x - r.left) / r.width * 100); }
+      if (range) range.addEventListener('input', function () { set(+range.value); });
+      box.addEventListener('pointerdown', function (e) { drag = true; try { box.setPointerCapture(e.pointerId); } catch (_) {} fromX(e.clientX); });
+      box.addEventListener('pointermove', function (e) { if (drag) fromX(e.clientX); });
+      box.addEventListener('pointerup', function () { drag = false; });
+      box.addEventListener('pointercancel', function () { drag = false; });
+      set(range ? +range.value : 40);
+    });
+  }
+
   function boot() {
-    initTabs(); initToggles(); initForms(); initWorks(); initNews();
+    initTabs(); initToggles(); initForms(); initWorks(); initNews(); initCompare();
     applyLang(lang);
     initReveal();
   }
