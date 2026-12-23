@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-i18n-static>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,6 +19,10 @@ gtag('config', 'G-FTTBTTNR0R');
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://meruva.vn/">
+<link rel="alternate" hreflang="vi" href="https://meruva.vn/">
+<link rel="alternate" hreflang="en" href="https://meruva.vn/en/">
+<link rel="alternate" hreflang="ja" href="https://meruva.vn/ja/">
+<link rel="alternate" hreflang="x-default" href="https://meruva.vn/en/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://meruva.vn/">
 <meta property="og:title" content="MERUVA Consulting — Tư vấn AI &amp; hệ thống cho doanh nghiệp">
@@ -32,14 +36,15 @@ gtag('config', 'G-FTTBTTNR0R');
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="dns-prefetch" href="https://ztqyojsyafhpkmhrawtd.supabase.co">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=4">
-<!-- Chưa dịch xong thì ẩn trang một chút để khách không thấy chữ đổi ngôn ngữ -->
-<style>.i18n-wait body{visibility:hidden}</style>
-<script>try{var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('meruva_lang')||(/bot|crawl|spider|slurp|facebookexternalhit|zalo/i.test(navigator.userAgent)?'vi':'en');if(l!=='vi'){document.documentElement.classList.add('i18n-wait');setTimeout(function(){document.documentElement.classList.remove('i18n-wait')},2500)}}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=8">
+<!-- Ngôn ngữ: mỗi ngôn ngữ là một trang tĩnh riêng (/, /en/, /ja/). Chỉ trang tiếng Việt mới chuyển hướng:
+     khách chưa chọn → tiếng Anh, đã chọn → ngôn ngữ đã chọn. Link /en/ hoặc /ja/ luôn mở đúng ngôn ngữ đó.
+     Máy tìm kiếm ở lại trang đang đọc. Bấm nút ngôn ngữ thì lưu lựa chọn. -->
+<script>(function(){var P=document.documentElement.lang,U={vi:"/",en:"/en/",ja:"/ja/"};try{var q=new URLSearchParams(location.search).get("lang"),bot=/bot|crawl|spider|slurp|facebookexternalhit|zalo/i.test(navigator.userAgent),s=q||localStorage.getItem("meruva_lang")||(bot?P:"en");if(P==="vi"&&s!=="vi"&&U[s]){location.replace(U[s]+location.hash);return}if(!localStorage.getItem("meruva_lang"))localStorage.setItem("meruva_lang",P)}catch(e){}})();</script>
 
 
 <script type="application/ld+json">
@@ -49,25 +54,16 @@ gtag('config', 'G-FTTBTTNR0R');
 "founder":{"@type":"Person","name":"Phạm Duy Kha","alternateName":"Bin","jobTitle":"AI Adoption Consultant"},
 "parentOrganization":{"@type":"Organization","name":"MERUVA","url":"https://meruva.vn"}}
 </script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Nên bắt đầu ứng dụng AI từ phòng ban nào?","acceptedAnswer":{"@type":"Answer","text":"Không bắt đầu từ phòng ban mà từ luồng việc: việc lặp lại nhiều lần mỗi tuần, tốn giờ công thật, và nếu AI làm chưa chuẩn thì hậu quả nhẹ, sửa được."}},
-{"@type":"Question","name":"Doanh nghiệp mới 8 người, làm AI có sớm quá không?","acceptedAnswer":{"@type":"Answer","text":"Ngược lại. Ở quy mô này mỗi giờ tiết kiệm chiếm tỷ trọng lớn và cả đội học xong trong một buổi."}},
-{"@type":"Question","name":"Chi phí AI hằng tháng thực tế là bao nhiêu?","acceptedAnswer":{"@type":"Answer","text":"Với doanh nghiệp dưới 20 người, phần lớn chi phí là tài khoản trả phí cho vài người dùng chính, không phải cho toàn công ty. Con số cụ thể được chốt ở bước lộ trình."}},
-{"@type":"Question","name":"Đưa dữ liệu công ty vào AI có an toàn không?","acceptedAnswer":{"@type":"Answer","text":"Phụ thuộc dữ liệu nào và công cụ nào. Dữ liệu được phân loại theo mức nhạy cảm trước, rồi mới quyết định nhóm nào được đưa vào AI và trên gói nào."}},
-{"@type":"Question","name":"AI có thay thế nhân sự của tôi không?","acceptedAnswer":{"@type":"Answer","text":"Trong phần lớn doanh nghiệp vừa và nhỏ, AI thay phần việc chứ không thay người: nhập liệu, soạn thảo lặp lại, tổng hợp báo cáo."}},
-{"@type":"Question","name":"Nếu đo xong mà số không thuyết phục?","acceptedAnswer":{"@type":"Answer","text":"Thì dừng. Bạn biết điều đó sau vài tuần thay vì sau một năm trả phí, và có quyền dừng sau bất kỳ bước nào."}}
-]}
-</script>
+<script type="application/ld+json" id="ld-faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Nên bắt đầu ứng dụng AI từ phòng ban nào?","acceptedAnswer":{"@type":"Answer","text":"Không bắt đầu từ phòng ban mà từ luồng việc. Việc đáng làm trước là việc lặp lại nhiều lần mỗi tuần, tốn giờ công thật, và nếu AI làm chưa chuẩn thì hậu quả nhẹ, sửa được. Thường việc đó nằm vắt ngang hai ba phòng ban."}},{"@type":"Question","name":"Doanh nghiệp mới 8 người, làm AI có sớm quá không?","acceptedAnswer":{"@type":"Answer","text":"Ngược lại. Ở quy mô này mỗi giờ tiết kiệm chiếm tỷ trọng lớn trong tổng năng lực, và cả đội học xong trong một buổi. Lộ trình dựng trong vài tuần thay vì vài quý."}},{"@type":"Question","name":"Chi phí AI hằng tháng thực tế là bao nhiêu?","acceptedAnswer":{"@type":"Answer","text":"Với doanh nghiệp dưới 20 người, phần lớn chi phí là tài khoản trả phí cho vài người dùng chính — không phải cho cả công ty. Ai cần bản trả phí, ai dùng bản miễn phí là đủ được chốt ở bước lộ trình."}},{"@type":"Question","name":"Đưa dữ liệu công ty vào AI có an toàn không?","acceptedAnswer":{"@type":"Answer","text":"Phụ thuộc dữ liệu nào và công cụ nào. Dữ liệu được phân loại theo mức nhạy cảm trước, rồi mới quyết định nhóm nào được đưa vào AI và trên gói nào."}},{"@type":"Question","name":"Có cần đặt làm phần mềm riêng không?","acceptedAnswer":{"@type":"Answer","text":"Hiếm khi cần, và gần như không bao giờ ở giai đoạn đầu. Làm chạy được bằng công cụ có sẵn trước, đo, rồi mới tính chuyện đầu tư sâu hơn."}},{"@type":"Question","name":"AI có thay thế nhân sự của tôi không?","acceptedAnswer":{"@type":"Answer","text":"Trong phần lớn doanh nghiệp vừa và nhỏ, AI thay phần việc chứ không thay người: nhập liệu, soạn thảo lặp lại, tổng hợp báo cáo. Hệ thống được thiết kế để đội ngũ làm được nhiều hơn với cùng số người."}},{"@type":"Question","name":"Đội ngũ lớn tuổi, ngại công nghệ thì sao?","acceptedAnswer":{"@type":"Answer","text":"Hệ thống được cắt theo trình độ đội ngũ hiện tại. Nếu đội bạn đang chạy trên Zalo và Excel thì bắt đầu ngay trên Zalo và Excel."}},{"@type":"Question","name":"Nếu đo xong mà số không thuyết phục?","acceptedAnswer":{"@type":"Answer","text":"Thì dừng — và đó là kết quả tốt. Bạn biết điều đó sau vài tuần thay vì sau một năm trả phí."}}]}</script>
 </head>
-<body class="pg-home">
+<body class="pg-home" id="top">
 <a class="skip" href="#main" data-i18n="skip">Bỏ qua tới nội dung</a>
 
 <!-- ═══ HEADER — giống nhau ở cả 4 trang ═══ -->
 <header class="hdr">
   <div class="wrap hdr-in">
     <a class="brand" href="/" aria-label="MERUVA — Trang chủ">
-      <img src="/logo-mark-96.png" alt="" width="38" height="38">
+      <img src="/logo-mark-76.webp" alt="" width="38" height="38">
       <span><b>MERUVA</b><i data-i18n="brand_sub_home">Tư vấn AI &amp; Hệ thống</i></span>
     </a>
     <nav class="nav" id="nav" aria-label="Chính">
@@ -79,9 +75,9 @@ gtag('config', 'G-FTTBTTNR0R');
     </nav>
     <div class="hdr-right">
       <div class="langs" role="group" aria-label="Ngôn ngữ / Language">
-        <button class="lang-btn" type="button" data-lang="en">EN</button>
-        <button class="lang-btn" type="button" data-lang="vi">VI</button>
-        <button class="lang-btn" type="button" data-lang="ja">JA</button>
+        <a class="lang-btn" data-lang="en" hreflang="en" href="/en/">EN</a>
+        <a class="lang-btn" data-lang="vi" hreflang="vi" href="/">VI</a>
+        <a class="lang-btn" data-lang="ja" hreflang="ja" href="/ja/">JA</a>
       </div>
       <a href="#dat-lich" class="btn btn-primary btn-sm" data-i18n="nav_book">Đặt lịch tư vấn</a>
       <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Mở menu" data-i18n-attr="aria-label:aria_menu"><span></span><span></span><span></span></button>
@@ -335,14 +331,14 @@ gtag('config', 'G-FTTBTTNR0R');
       <span class="eyebrow" data-i18n="s6_k">Người làm</span>
       <h2 style="margin:16px 0 0" data-i18n="s6_h">Đã tự chạy AI trong doanh nghiệp của chính mình</h2>
       <p class="quote" data-i18n="fd_q">“Công cụ AI thì ai mua cũng được. Cái khó là đặt nó vào đúng chỗ, và dám đo xem nó có đáng tiền không.”</p>
-      <div class="by"><img src="/logo-mark-96.png" alt="" width="36" height="36"><div><b>Phạm Duy Kha (Bin)</b><span data-i18n="fd_role">Sáng lập MERUVA · TP.HCM</span></div></div>
+      <div class="by"><img src="/logo-mark-76.webp" alt="" width="36" height="36"><div><b>Phạm Duy Kha (Bin)</b><span data-i18n="fd_role">Sáng lập MERUVA · TP.HCM</span></div></div>
       <p style="margin-top:22px" data-i18n="fd_p1">Năm năm làm việc trong môi trường Nhật để lại ba thói quen: <b>genchi genbutsu</b> — xuống tận nơi nhìn việc thật; <b>kaizen</b> — cải tiến từng bước nhỏ đo được; và chốt con số trước khi bắt đầu.</p>
       <p style="margin-top:12px" data-i18n="fd_p2">MERUVA cũng tự vận hành quán cafe và toà studio cho thuê. Mỗi hệ thống đề xuất cho khách đều đã chạy ở đó trước.</p>
     </div>
     <div class="vows">
-        <div class="vow"><h4 data-i18n="v1_h">Dừng sau bất kỳ bước nào</h4><p data-i18n="v1_p">Không ràng buộc trọn gói, không phí huỷ.</p></div>
-        <div class="vow"><h4 data-i18n="v2_h">Bản đồ là của bạn</h4><p data-i18n="v2_p">Kể cả khi bạn tự làm hoặc thuê bên khác.</p></div>
-        <div class="vow"><h4 data-i18n="v3_h">Giá chốt trước khi làm</h4><p data-i18n="v3_p">Không tính theo giờ, không phát sinh.</p></div>
+        <div class="vow"><h3 data-i18n="v1_h">Dừng sau bất kỳ bước nào</h3><p data-i18n="v1_p">Không ràng buộc trọn gói, không phí huỷ.</p></div>
+        <div class="vow"><h3 data-i18n="v2_h">Bản đồ là của bạn</h3><p data-i18n="v2_p">Kể cả khi bạn tự làm hoặc thuê bên khác.</p></div>
+        <div class="vow"><h3 data-i18n="v3_h">Giá chốt trước khi làm</h3><p data-i18n="v3_p">Không tính theo giờ, không phát sinh.</p></div>
     </div>
   </div>
 </section>
@@ -415,7 +411,7 @@ gtag('config', 'G-FTTBTTNR0R');
         <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b data-i18n="c_hours_k">Giờ phản hồi</b><span data-i18n="ftr_hours">Mỗi ngày · 7:00 – 22:00</span></div></li>
       </ul>
       <div class="after">
-        <h4 data-i18n="af_h">Sau khi bạn gửi</h4>
+        <h3 data-i18n="af_h">Sau khi bạn gửi</h3>
         <ol>
           <li data-i18n="af_1">MERUVA phản hồi trong 24 giờ.</li>
           <li data-i18n="af_2">Hai bên chốt giờ và hình thức — tại chỗ hoặc online.</li>
@@ -461,25 +457,32 @@ gtag('config', 'G-FTTBTTNR0R');
 </main>
 
 <!-- ═══ FOOTER — giống nhau ở cả 4 trang ═══ -->
+<!-- Thanh hành động trên điện thoại: hiện khi đã cuộn qua hero, ẩn khi tới form -->
+<div class="mbar" data-target="#dat-lich">
+  <a class="btn btn-primary" href="#dat-lich" data-i18n="hero_cta1">Đặt buổi rà soát AI</a>
+  <a class="mbar-mail" href="mailto:meruva.main@gmail.com" aria-label="Email" title="meruva.main@gmail.com">@</a>
+</div>
+<a class="totop" href="#top" aria-label="Lên đầu trang" data-i18n-attr="aria-label:to_top">↑</a>
+
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr-grid">
       <div>
-        <a class="brand" href="/"><img src="/logo-mark-96.png" alt="" width="38" height="38"><span><b>MERUVA</b><i>From the summit, we serve.</i></span></a>
+        <a class="brand" href="/"><img src="/logo-mark-76.webp" alt="" width="38" height="38"><span><b>MERUVA</b><i>From the summit, we serve.</i></span></a>
         <p class="ftr-tag" data-i18n="ftr_tag">Từ đỉnh cao — chúng tôi phục vụ. Tư vấn, cà phê và không gian sống tại TP.HCM.</p>
       </div>
-      <div><h4 data-i18n="ftr_pages">Trang</h4><ul>
+      <div><h2 class="ftr-h" data-i18n="ftr_pages">Trang</h2><ul>
         <li><a href="/" data-i18n="nav_consult">Tư vấn AI</a></li>
         <li><a href="/cafe/" data-i18n="nav_cafe">Cafe</a></li>
         <li><a href="/nha-o/" data-i18n="nav_stay">Nhà ở</a></li>
         <li><a href="/tin-tuc/" data-i18n="nav_news">Tin tức</a></li>
       </ul></div>
-      <div><h4 data-i18n="ftr_contact">Liên hệ</h4><ul>
+      <div><h2 class="ftr-h" data-i18n="ftr_contact">Liên hệ</h2><ul>
         <li><a href="mailto:meruva.main@gmail.com">meruva.main@gmail.com</a></li>
         <li data-i18n="ftr_area">TP.HCM · online toàn quốc</li>
         <li data-i18n="ftr_hours">Mỗi ngày · 7:00 – 22:00</li>
       </ul></div>
-      <div><h4 data-i18n="nav_book">Đặt lịch tư vấn</h4><ul>
+      <div><h2 class="ftr-h" data-i18n="nav_book">Đặt lịch tư vấn</h2><ul>
         <li><a href="/#dat-lich" data-i18n="nav_consult">Tư vấn AI</a></li>
         <li><a href="/cafe/#dat-hang" data-i18n="ftr_order">Đặt bánh &amp; cà phê</a></li>
         <li><a href="/nha-o/#dat-lich" data-i18n="ftr_view">Xem phòng studio</a></li>
@@ -490,6 +493,6 @@ gtag('config', 'G-FTTBTTNR0R');
 </footer>
 
 <script src="/assets/i18n/home.js?v=1"></script>
-<script src="/assets/site.js?v=3"></script>
+<script src="/assets/site.js?v=7"></script>
 </body>
 </html>

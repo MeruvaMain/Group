@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-static>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -38,39 +38,39 @@ gtag('config', 'G-FTTBTTNR0R');
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=4">
-<link rel="stylesheet" href="/assets/news.css?v=5">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=8">
+<link rel="stylesheet" href="/assets/news.css?v=7">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Blog","name":"MERUVA News","description":"Weekly news & journal of the MERUVA ecosystem.","url":"https://meruva.vn/tin-tuc/index.en.html","inLanguage":"en","blogPost":[{"@type":"BlogPosting","headline":"Why we roast slowly, batch by batch","datePublished":"2026-06-18","description":"Fast roasting is convenient, but it loses the layers of aroma. The story of 14 minutes per batch and why MERUVA doesn't rush.","inLanguage":"en","url":"https://meruva.vn/tin-tuc/coffee-rang-cham/index.en.html","image":"https://meruva.vn/og/og-news.png","author":{"@type":"Person","name":"Phạm Duy Kha (Bin)"},"publisher":{"@type":"Organization","name":"MERUVA","logo":{"@type":"ImageObject","url":"https://meruva.vn/logo-full.png"}}},{"@type":"BlogPosting","headline":"9 studios on Quang Trung are ready","datePublished":"2026-06-18","description":"17m² · 21m² · 24m² — self-contained, fully equipped, with early-bird offers. A place to live \"from the summit\".","inLanguage":"en","url":"https://meruva.vn/tin-tuc/stay-9-studio/index.en.html","image":"https://meruva.vn/og/og-news.png","author":{"@type":"Person","name":"Phạm Duy Kha (Bin)"},"publisher":{"@type":"Organization","name":"MERUVA","logo":{"@type":"ImageObject","url":"https://meruva.vn/logo-full.png"}}},{"@type":"BlogPosting","headline":"\"When it's gone, it's gone\" — the philosophy of a limited batch","datePublished":"2026-06-11","description":"Why doesn't MERUVA over-bake just to keep selling? The story of the 7 a.m. croissant and freshness without compromise.","inLanguage":"en","url":"https://meruva.vn/tin-tuc/bakery-het-la-het/index.en.html","image":"https://meruva.vn/og/og-news.png","author":{"@type":"Person","name":"Phạm Duy Kha (Bin)"},"publisher":{"@type":"Organization","name":"MERUVA","logo":{"@type":"ImageObject","url":"https://meruva.vn/logo-full.png"}}},{"@type":"BlogPosting","headline":"A personal system for Vietnamese freelancers","datePublished":"2026-06-11","description":"Workflow, automation and personal branding — all in a single consulting session. The first service of its kind in Vietnam.","inLanguage":"en","url":"https://meruva.vn/tin-tuc/service-freelancer/index.en.html","image":"https://meruva.vn/og/og-news.png","author":{"@type":"Person","name":"Phạm Duy Kha (Bin)"},"publisher":{"@type":"Organization","name":"MERUVA","logo":{"@type":"ImageObject","url":"https://meruva.vn/logo-full.png"}}}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://meruva.vn/"},{"@type":"ListItem","position":2,"name":"News","item":"https://meruva.vn/tin-tuc/index.en.html"}]}
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://meruva.vn/en/"},{"@type":"ListItem","position":2,"name":"News","item":"https://meruva.vn/tin-tuc/index.en.html"}]}
 </script>
 <!-- Ngôn ngữ: khách chưa chọn thì mặc định tiếng Anh (máy tìm kiếm giữ nguyên trang).
      Bấm nút ngôn ngữ thì lưu lựa chọn trước khi chuyển trang. -->
 <script>(function(){var P='en',F={vi:'index.html',en:'index.en.html',ja:'index.ja.html'};
 try{var bot=/bot|crawl|spider|slurp|facebookexternalhit|zalo/i.test(navigator.userAgent),s=localStorage.getItem('meruva_lang')||(bot?P:'en');
-if(s!==P&&F[s]){location.replace(F[s]+location.hash);return}localStorage.setItem('meruva_lang',P);}catch(e){}
+if(P==='vi'&&s!=='vi'&&F[s]){location.replace(F[s]+location.hash);return}if(!localStorage.getItem('meruva_lang'))localStorage.setItem('meruva_lang',P);}catch(e){}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.lang-btn');if(a)try{localStorage.setItem('meruva_lang',a.getAttribute('data-lang'))}catch(_){}});})();</script>
 </head>
-<body class="pg-news">
+<body class="pg-news" id="top">
 <a class="skip" href="#main" data-i18n="skip">Bỏ qua tới nội dung</a>
 
 <header class="hdr">
   <div class="wrap hdr-in">
-    <a class="brand" href="/" aria-label="MERUVA">
-      <img src="/logo-mark-96.png" alt="" width="38" height="38">
+    <a class="brand" href="/en/" aria-label="MERUVA">
+      <img src="/logo-mark-76.webp" alt="" width="38" height="38">
       <span><b>MERUVA</b><i>News</i></span>
     </a>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="/" data-i18n="nav_consult">Tư vấn AI</a>
-      <a href="/cafe/" data-i18n="nav_cafe">Cafe</a>
-      <a href="/nha-o/" data-i18n="nav_stay">Nhà ở</a>
-      <a href="/tin-tuc/" aria-current="page" data-i18n="nav_news">Tin tức</a>
-      <a href="/#dat-lich" class="btn btn-primary nav-cta" data-i18n="nav_book">Đặt lịch tư vấn</a>
+      <a href="/en/" data-i18n="nav_consult">Tư vấn AI</a>
+      <a href="/en/cafe/" data-i18n="nav_cafe">Cafe</a>
+      <a href="/en/nha-o/" data-i18n="nav_stay">Nhà ở</a>
+      <a href="/tin-tuc/index.en.html" aria-current="page" data-i18n="nav_news">Tin tức</a>
+      <a href="/en/#dat-lich" class="btn btn-primary nav-cta" data-i18n="nav_book">Đặt lịch tư vấn</a>
     </nav>
     <div class="hdr-right">
       <div class="langs" role="group" aria-label="Language">
@@ -94,65 +94,48 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     </div>
   </section>
 
-  <!-- BÀI MỚI NHẤT + BỘ LỌC + DANH SÁCH — news.js vẽ từ kho #posts -->
+  <!-- BÀI MỚI NHẤT + BỘ LỌC + DANH SÁCH — build.js vẽ sẵn; news.js chỉ lo bộ lọc -->
   <section class="sec nw-sec" id="bai-viet">
     <div class="wrap">
-      <div class="nw-feat" id="nwFeat"></div>
-      <div class="nw-bar" id="nwBar" role="group"></div>
-      <div class="nw-list" id="nwList" aria-live="polite"></div>
+      <div class="nw-feat" id="nwFeat"><a class="nw-feat-in ac-coffee" href="/tin-tuc/coffee-rang-cham/index.en.html"><span class="nw-feat-txt"><span class="nw-feat-k"><span class="nw-new">Latest</span><span class="nw-br">MERUVA Coffee</span><time datetime="2026-06-18">18 · 06 · 2026</time></span><span class="nw-feat-t">Why we roast slowly, batch by batch</span><span class="nw-feat-x">Fast roasting is convenient, but it loses the layers of aroma. The story of 14 minutes per batch and why MERUVA doesn't rush.</span><span class="nw-feat-go">Read · 1 min read →</span></span></a></div>
+      <div class="nw-bar" id="nwBar" role="group" aria-label="Filter posts by area"><button class="chip on" type="button" data-f="all" aria-pressed="true">All<b>4</b></button><button class="chip" type="button" data-f="consult" aria-pressed="false"><i class="dot ac-service" aria-hidden="true"></i>AI Consulting<b>1</b></button><button class="chip" type="button" data-f="cafe" aria-pressed="false"><i class="dot ac-coffee" aria-hidden="true"></i>Café<b>2</b></button><button class="chip" type="button" data-f="stay" aria-pressed="false"><i class="dot ac-stay" aria-hidden="true"></i>Living<b>1</b></button></div>
+      <div class="nw-list" id="nwList" aria-live="polite"><a class="entry ac-coffee is-first" data-g="cafe" href="/tin-tuc/coffee-rang-cham/index.en.html" hidden><span class="in"><span class="meta"><span class="nw-br">MERUVA Coffee</span><time datetime="2026-06-18">18 · 06 · 2026</time></span><span class="tag">New</span><span class="et">Why we roast slowly, batch by batch</span><span class="ex">Fast roasting is convenient, but it loses the layers of aroma. The story of 14 minutes per batch and why MERUVA doesn't rush.</span><span class="mn">Read · 1 min read →</span></span></a>
+<a class="entry ac-stay" data-g="stay" href="/tin-tuc/stay-9-studio/index.en.html"><span class="in"><span class="meta"><span class="nw-br">MERUVA Stay</span><time datetime="2026-06-18">18 · 06 · 2026</time></span><span class="et">9 studios on Quang Trung are ready</span><span class="ex">17m² · 21m² · 24m² — self-contained, fully equipped, with early-bird offers. A place to live &quot;from the summit&quot;.</span><span class="mn">Read · 1 min read →</span></span></a>
+<a class="entry ac-bakery" data-g="cafe" href="/tin-tuc/bakery-het-la-het/index.en.html"><span class="in"><span class="meta"><span class="nw-br">MERUVA Coffee</span><time datetime="2026-06-11">11 · 06 · 2026</time></span><span class="et">&quot;When it's gone, it's gone&quot; — the philosophy of a limited batch</span><span class="ex">Why doesn't MERUVA over-bake just to keep selling? The story of the 7 a.m. croissant and freshness without compromise.</span><span class="mn">Read · 1 min read →</span></span></a>
+<a class="entry ac-service" data-g="consult" href="/tin-tuc/service-freelancer/index.en.html"><span class="in"><span class="meta"><span class="nw-br">MERUVA Consulting</span><time datetime="2026-06-11">11 · 06 · 2026</time></span><span class="et">A personal system for Vietnamese freelancers</span><span class="ex">Workflow, automation and personal branding — all in a single consulting session. The first service of its kind in Vietnam.</span><span class="mn">Read · 1 min read →</span></span></a>
+<p class="nw-empty" hidden>No posts in this area yet.</p></div>
     </div>
   </section>
 
 </main>
 
-<!-- ╔══════════════════════════════════════════════════════════════╗
-     ║  KHO BÀI (sinh tự động): tiêu đề, tóm tắt, link tới trang riêng của bài ║
-     ╚══════════════════════════════════════════════════════════════╝ -->
-<div id="posts" class="post-store">
-  <article class="post" id="coffee-rang-cham" data-accent="coffee" data-brand="MERUVA Coffee" data-brandsub="Specialty · Đà Lạt" data-date="18 · 06 · 2026" data-week="Week 25" data-dateiso="2026-06-18" data-url="/tin-tuc/coffee-rang-cham/index.en.html" data-min="1" data-tag="New" data-link="/cafe/">
-    <h2 class="post-title"><a href="/tin-tuc/coffee-rang-cham/index.en.html">Why we roast slowly, batch by batch</a></h2>
-    <p class="post-excerpt">Fast roasting is convenient, but it loses the layers of aroma. The story of 14 minutes per batch and why MERUVA doesn't rush.</p>
-  </article>
 
-  <article class="post" id="stay-9-studio" data-accent="stay" data-brand="MERUVA Stay" data-brandsub="Summit Living · For Rent" data-date="18 · 06 · 2026" data-week="Week 25" data-dateiso="2026-06-18" data-url="/tin-tuc/stay-9-studio/index.en.html" data-min="1" data-link="/nha-o/">
-    <h2 class="post-title"><a href="/tin-tuc/stay-9-studio/index.en.html">9 studios on Quang Trung are ready</a></h2>
-    <p class="post-excerpt">17m² · 21m² · 24m² — self-contained, fully equipped, with early-bird offers. A place to live &quot;from the summit&quot;.</p>
-  </article>
-
-  <article class="post" id="bakery-het-la-het" data-accent="bakery" data-brand="MERUVA Coffee" data-brandsub="Artisan · Mỗi sáng" data-date="11 · 06 · 2026" data-week="Week 24" data-dateiso="2026-06-11" data-url="/tin-tuc/bakery-het-la-het/index.en.html" data-min="1" data-link="/cafe/">
-    <h2 class="post-title"><a href="/tin-tuc/bakery-het-la-het/index.en.html">&quot;When it's gone, it's gone&quot; — the philosophy of a limited batch</a></h2>
-    <p class="post-excerpt">Why doesn't MERUVA over-bake just to keep selling? The story of the 7 a.m. croissant and freshness without compromise.</p>
-  </article>
-
-  <article class="post" id="service-freelancer" data-accent="service" data-brand="MERUVA Consulting" data-brandsub="Personal System · 1:1" data-date="11 · 06 · 2026" data-week="Week 24" data-dateiso="2026-06-11" data-url="/tin-tuc/service-freelancer/index.en.html" data-min="1" data-link="/">
-    <h2 class="post-title"><a href="/tin-tuc/service-freelancer/index.en.html">A personal system for Vietnamese freelancers</a></h2>
-    <p class="post-excerpt">Workflow, automation and personal branding — all in a single consulting session. The first service of its kind in Vietnam.</p>
-  </article>
-</div>
 <!-- PAGE:END -->
+
+<a class="totop" href="#top" aria-label="Lên đầu trang" data-i18n-attr="aria-label:to_top">↑</a>
 
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr-grid">
       <div>
-        <a class="brand" href="/"><img src="/logo-mark-96.png" alt="" width="38" height="38"><span><b>MERUVA</b><i>From the summit, we serve.</i></span></a>
+        <a class="brand" href="/en/"><img src="/logo-mark-76.webp" alt="" width="38" height="38"><span><b>MERUVA</b><i>From the summit, we serve.</i></span></a>
         <p class="ftr-tag" data-i18n="ftr_tag">Từ đỉnh cao — chúng tôi phục vụ. Tư vấn, cà phê và không gian sống tại TP.HCM.</p>
       </div>
-      <div><h4 data-i18n="ftr_pages">Trang</h4><ul>
-        <li><a href="/" data-i18n="nav_consult">Tư vấn AI</a></li>
-        <li><a href="/cafe/" data-i18n="nav_cafe">Cafe</a></li>
-        <li><a href="/nha-o/" data-i18n="nav_stay">Nhà ở</a></li>
-        <li><a href="/tin-tuc/" data-i18n="nav_news">Tin tức</a></li>
+      <div><h2 class="ftr-h" data-i18n="ftr_pages">Trang</h2><ul>
+        <li><a href="/en/" data-i18n="nav_consult">Tư vấn AI</a></li>
+        <li><a href="/en/cafe/" data-i18n="nav_cafe">Cafe</a></li>
+        <li><a href="/en/nha-o/" data-i18n="nav_stay">Nhà ở</a></li>
+        <li><a href="/tin-tuc/index.en.html" data-i18n="nav_news">Tin tức</a></li>
       </ul></div>
-      <div><h4 data-i18n="ftr_contact">Liên hệ</h4><ul>
+      <div><h2 class="ftr-h" data-i18n="ftr_contact">Liên hệ</h2><ul>
         <li><a href="mailto:meruva.main@gmail.com">meruva.main@gmail.com</a></li>
         <li data-i18n="ftr_area">TP.HCM · online toàn quốc</li>
         <li data-i18n="ftr_hours">Mỗi ngày · 7:00 – 22:00</li>
       </ul></div>
-      <div><h4 data-i18n="nav_book">Đặt lịch tư vấn</h4><ul>
-        <li><a href="/#dat-lich" data-i18n="nav_consult">Tư vấn AI</a></li>
-        <li><a href="/cafe/#dat-hang" data-i18n="ftr_order">Đặt bánh &amp; cà phê</a></li>
-        <li><a href="/nha-o/#dat-lich" data-i18n="ftr_view">Xem phòng studio</a></li>
+      <div><h2 class="ftr-h" data-i18n="nav_book">Đặt lịch tư vấn</h2><ul>
+        <li><a href="/en/#dat-lich" data-i18n="nav_consult">Tư vấn AI</a></li>
+        <li><a href="/en/cafe/#dat-hang" data-i18n="ftr_order">Đặt bánh &amp; cà phê</a></li>
+        <li><a href="/en/nha-o/#dat-lich" data-i18n="ftr_view">Xem phòng studio</a></li>
       </ul></div>
     </div>
     <div class="ftr-bot"><span>© 2026 MERUVA. All rights reserved.</span><span>meruva.vn</span></div>
@@ -162,7 +145,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <!-- NEWSJS:START -->
 <script type="application/json" id="news-ui">{"brandSub":"News","navAll":"All posts","navHome":"Home","filterAria":"Filter posts by area","all":"All","latest":"Latest","read":"Read","min":"min read","share":"Share this post","copied":"Link copied ✓","explore":"Explore","empty":"No posts in this area yet.","count":"posts","open":"Open post","branches":{"consult":"AI Consulting","cafe":"Café","stay":"Living","other":"Other"}}</script>
 <!-- NEWSJS:END -->
-<script src="/assets/site.js?v=3"></script>
-<!-- NEWSJS2:START --><script src="/tin-tuc/news.js?v=2"></script><!-- NEWSJS2:END -->
+<script src="/assets/site.js?v=7"></script>
+<!-- NEWSJS2:START --><script src="/tin-tuc/news.js?v=3"></script><!-- NEWSJS2:END -->
 </body>
 </html>

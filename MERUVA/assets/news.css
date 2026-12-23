@@ -1,5 +1,5 @@
 /* ═══ MERUVA · trang Tin tức (v4) (/tin-tuc/) — phần chung nằm ở site.css ═══ */
-.post-store{display:none}          /* kho bài tĩnh: cho Google đọc, không hiển thị */
+
 .nw-hero{padding:64px 0 40px}
 .nw-hero h1{margin:16px 0 14px}
 .nw-hero h1 em{font-style:normal}
@@ -83,3 +83,14 @@
   .nw-feat-txt{padding:24px 22px}
   .nw-list{grid-template-columns:1fr}
 }
+.post-page .art-content h2{font-size:1.45rem;margin:32px 0 12px}
+.post-page .art-content h3{font-size:1.2rem;margin:24px 0 10px}
+.entry[hidden],.nw-feat[hidden]{display:none}
+
+.post-toc{margin:28px 0 8px;padding:18px 22px;border:var(--bw) solid var(--ink);border-radius:var(--r-sm);background:var(--bg-soft)}
+.post-toc b{font-family:var(--display);display:block;margin-bottom:8px}
+.post-toc ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.post-toc a{color:var(--ink)}
+.post-share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:32px 0 0}
+.post-share span{font-weight:600;margin-right:4px}
+.post-share .chip{text-decoration:none;cursor:pointer}

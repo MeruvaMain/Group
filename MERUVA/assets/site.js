@@ -17,6 +17,7 @@
   /* ── chuỗi dùng chung cho mọi trang ─────────────── */
   var COMMON = {
     en: {
+      to_top: 'Back to top',
       nav_consult: 'AI Consulting', nav_cafe: 'Café', nav_stay: 'Living', nav_news: 'News',
       nav_book: 'Book a call', brand_sub_home: 'AI &amp; Systems Consulting',
       brand_sub_cafe: 'Coffee &amp; Bakery', brand_sub_stay: 'Studios for rent',
@@ -31,6 +32,7 @@
       c_area_k: 'Area', c_hours_k: 'Response hours'
     },
     ja: {
+      to_top: 'ページの先頭へ',
       nav_consult: 'AIコンサル', nav_cafe: 'カフェ', nav_stay: '住まい', nav_news: 'ニュース',
       nav_book: '相談を予約', brand_sub_home: 'AI・業務システム コンサルティング',
       brand_sub_cafe: 'コーヒー＆ベーカリー', brand_sub_stay: '賃貸スタジオ',
@@ -45,6 +47,7 @@
       c_area_k: 'エリア', c_hours_k: '対応時間'
     },
     vi: {
+      to_top: 'Lên đầu trang',
       f_sending: 'Đang gửi…', f_err: 'Có lỗi xảy ra. Vui lòng thử lại hoặc gửi email cho MERUVA.',
       f_neterr: 'Không gửi được. Kiểm tra kết nối và thử lại.',
       f_need: 'Vui lòng nhập tên và số điện thoại.'
@@ -64,11 +67,15 @@
   /* Khách chưa chọn ngôn ngữ: mặc định tiếng Anh. Máy tìm kiếm vẫn đọc bản
      tiếng Việt viết trong HTML. */
   var BOT = /bot|crawl|spider|slurp|facebookexternalhit|zalo/i.test(navigator.userAgent);
+  /* Trang có data-i18n-static đã được build sẵn cho từng ngôn ngữ
+     (/, /en/, /ja/…): dùng đúng ngôn ngữ của trang, không dịch tại chỗ. */
+  var STATIC = doc.hasAttribute('data-i18n-static');
   var lang = BOT ? 'vi' : 'en';
   try {
     var q = new URLSearchParams(location.search).get('lang');
     lang = LANGS.indexOf(q) > -1 ? q : (localStorage.getItem('meruva_lang') || lang);
   } catch (e) {}
+  if (STATIC) lang = doc.lang;
   if (LANGS.indexOf(lang) < 0) lang = 'en';
 
   /* Bản tiếng Việt là chính nội dung HTML: lưu lại lần đầu để trả về */
@@ -79,16 +86,18 @@
     return d[key] != null ? d[key] : (dict('vi')[key] || '');
   }
 
-  function applyLang(next) {
+  /* keepDom: trang tĩnh đã có sẵn chữ đúng ngôn ngữ → không ghi lại DOM
+     (tránh tính lại bố cục toàn trang lúc tải) */
+  function applyLang(next, keepDom) {
     lang = next;
     var d = dict(lang);
     doc.lang = lang;
-    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+    if (!keepDom) document.querySelectorAll('[data-i18n]').forEach(function (el) {
       if (!origHTML.has(el)) origHTML.set(el, el.innerHTML);
       var k = el.getAttribute('data-i18n');
       el.innerHTML = (lang !== 'vi' && d[k] != null) ? d[k] : origHTML.get(el);
     });
-    document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
+    if (!keepDom) document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
       var saved = origAttr.get(el) || {};
       el.getAttribute('data-i18n-attr').split(';').forEach(function (pair) {
         var p = pair.split(':'), attr = p[0].trim(), k = (p[1] || '').trim();
@@ -101,9 +110,11 @@
     document.querySelectorAll('.lang-btn').forEach(function (b) {
       var on = b.getAttribute('data-lang') === lang;
       b.classList.toggle('on', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      else if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
-    if (d.page_title) document.title = d.page_title;
+    if (keepDom) {}
+    else if (d.page_title) document.title = d.page_title;
     else if (lang === 'vi' && origTitle) document.title = origTitle;
     try { localStorage.setItem('meruva_lang', lang); } catch (e) {}
     document.dispatchEvent(new CustomEvent('meruva:lang', { detail: { lang: lang } }));
@@ -115,7 +126,35 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest('button.lang-btn[data-lang]');
     if (b) applyLang(b.getAttribute('data-lang'));
+    /* nút là link tới trang ngôn ngữ khác: lưu lựa chọn rồi để trình duyệt chuyển trang */
+    var a = e.target.closest('a.lang-btn[data-lang]');
+    if (a) try { localStorage.setItem('meruva_lang', a.getAttribute('data-lang')); } catch (_) {}
   });
+
+
+  /* ── Tiện ích: thanh đặt lịch trên điện thoại, nút lên đầu trang, chép link ── */
+  (function () {
+    var bar = document.querySelector('.mbar'), top = document.querySelector('.totop');
+    var hero = document.querySelector('.hero, .post-page, .nw-head');
+    var form = bar && document.querySelector(bar.getAttribute('data-target'));
+    var pastHero = false, atForm = false;
+    function sync() {
+      if (bar) bar.classList.toggle('show', pastHero && !atForm);
+      if (top) top.classList.toggle('show', pastHero);
+    }
+    if ('IntersectionObserver' in window) {
+      if (hero) new IntersectionObserver(function (es) { pastHero = !es[0].isIntersecting; sync(); }).observe(hero);
+      if (form) new IntersectionObserver(function (es) { atForm = es[0].isIntersecting; sync(); }, { rootMargin: '0px 0px -20% 0px' }).observe(form);
+    }
+    document.addEventListener('click', function (e) {
+      var c = e.target.closest('[data-copy]'); if (!c) return;
+      var url = c.getAttribute('data-copy'), done = c.getAttribute('data-done'), old = c.textContent;
+      function ok() { c.textContent = done; setTimeout(function () { c.textContent = old; }, 1800); }
+      if (navigator.share && /Mobi|Android/i.test(navigator.userAgent)) { navigator.share({ url: url, title: document.title }).catch(function () {}); return; }
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(ok, function () { prompt('', url); });
+      else prompt('', url);
+    });
+  })();
 
   /* ── Supabase: chỉ nạp khi thật sự cần ─────────── */
   var SB_URL = 'https://ztqyojsyafhpkmhrawtd.supabase.co';
@@ -141,7 +180,9 @@
   /* ── header + menu di động ─────────────────────── */
   var hdr = document.querySelector('.hdr');
   function onScroll() { if (hdr) hdr.classList.toggle('scrolled', scrollY > 8); }
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+  /* đọc scrollY sau khung hình đầu để không ép tính bố cục khi đang tải */
+  requestAnimationFrame(function () { requestAnimationFrame(onScroll); });
 
   var burger = document.querySelector('.burger'), nav = document.getElementById('nav');
   function setNav(open) {
@@ -320,7 +361,7 @@
       }).join('');
     }
     document.addEventListener('meruva:lang', function (e) { draw(e.detail.lang); });
-    if (lang !== 'vi') draw(lang);
+    if (lang !== 'vi' && !STATIC) draw(lang);
   }
 
   /* ── so sánh trước / sau: kéo trên khung hoặc dùng thanh trượt ── */
@@ -340,7 +381,7 @@
 
   function boot() {
     initTabs(); initToggles(); initForms(); initWorks(); initNews(); initCompare();
-    applyLang(lang);
+    applyLang(lang, STATIC);
     initReveal();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

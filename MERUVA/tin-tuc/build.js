@@ -223,32 +223,49 @@ function pick(post, lang){
   };
 }
 
-/* ── HTML kho bài (#posts) cho 1 ngôn ngữ ──────────────────── */
-function buildPosts(board, posts, lang){
-  return posts.map(p => {
-    const d = pick(p, lang), m = p.meta;
-    let attrs =
-      ' id="'+esc(m.id)+'"' +
-      ' data-accent="'+esc(m.accent||'news')+'"' +
-      ' data-brand="'+esc(m.brand||'MERUVA')+'"' +
-      ' data-brandsub="'+esc(m.brandsub||'')+'"' +
-      ' data-date="'+esc(m.date||'')+'"' +
-      ' data-week="'+esc(d.week)+'"' +
-      ' data-dateiso="'+esc(m.dateiso||'')+'"' +
-      ' data-url="'+esc(sitePath(postUrl(board, p, lang)))+'"' +
-      ' data-min="'+readMin(d.body, lang)+'"';
-    if (d.tag)  attrs += ' data-tag="'+esc(d.tag)+'"';
-    if (m.link) attrs += ' data-link="'+esc(m.link)+'"';
-    if (m.image) attrs += ' data-image="'+esc(m.image)+'" data-imagealt="'+esc(m.imagealt||'')+'"';
-    /* Nội dung đầy đủ nằm ở trang riêng của bài; kho này chỉ giữ tiêu đề,
-       tóm tắt và link để news.js vẽ danh sách (tránh trùng nội dung). */
-    return (
-      '  <article class="post"'+attrs+'>\n' +
-      '    <h2 class="post-title"><a href="'+esc(sitePath(postUrl(board, p, lang)))+'">'+esc(d.title)+'</a></h2>\n' +
-      '    <p class="post-excerpt">'+esc(d.excerpt)+'</p>\n' +
-      '  </article>'
-    );
-  }).join('\n\n');
+/* ── DANH SÁCH BÀI (vẽ sẵn lúc build, không chờ JavaScript) ────
+   Bài mới nhất ở khối lớn, rồi bộ lọc theo mảng, rồi lưới bài.
+   news.js chỉ ẩn/hiện thẻ khi khách bấm bộ lọc.                     */
+const GROUP_ORDER = ['consult', 'cafe', 'stay', 'other'];
+const GROUP_DOT = { consult:'service', cafe:'coffee', stay:'stay', other:'card' };
+function accOf(m){ return /^[\w-]+$/.test(m.accent || '') ? m.accent : 'news'; }
+function groupOf(m){ return GROUP[m.accent] || 'other'; }
+
+function buildFeat(board, posts, lang){
+  const a = posts[0]; if (!a) return '';
+  const ui = board.i18n[lang].ui || {}, d = pick(a, lang), m = a.meta;
+  const base = sitePath(board.baseUrl);
+  const img = m.image ? '<img class="nw-feat-img"'+rebase(' src="'+esc(m.image)+'"', base)+' alt="'+esc(m.imagealt || '')+'" width="1200" height="675">' : '';
+  return '<a class="nw-feat-in ac-'+esc(accOf(m))+(m.image ? ' has-img' : '')+'" href="'+esc(sitePath(postUrl(board, a, lang)))+'">' + img +
+    '<span class="nw-feat-txt"><span class="nw-feat-k"><span class="nw-new">'+esc(ui.latest || 'Latest')+'</span>' +
+    '<span class="nw-br">'+esc(m.brand || 'MERUVA')+'</span><time datetime="'+esc(m.dateiso || '')+'">'+esc(m.date || '')+'</time></span>' +
+    '<span class="nw-feat-t">'+esc(d.title)+'</span><span class="nw-feat-x">'+esc(d.excerpt)+'</span>' +
+    '<span class="nw-feat-go">'+esc(ui.read || 'Read')+' · '+readMin(d.body, lang)+' '+esc(ui.min || 'min')+' →</span></span></a>';
+}
+
+function buildBar(board, posts, lang){
+  const ui = board.i18n[lang].ui || {}, B = ui.branches || {}, cnt = {};
+  posts.forEach(p => { const g = groupOf(p.meta); cnt[g] = (cnt[g] || 0) + 1; });
+  let html = '<button class="chip on" type="button" data-f="all" aria-pressed="true">'+esc(ui.all || 'All')+'<b>'+posts.length+'</b></button>';
+  GROUP_ORDER.forEach(g => {
+    if (!cnt[g]) return;
+    html += '<button class="chip" type="button" data-f="'+g+'" aria-pressed="false"><i class="dot ac-'+GROUP_DOT[g]+'" aria-hidden="true"></i>' +
+      esc(B[g] || g)+'<b>'+cnt[g]+'</b></button>';
+  });
+  return html;
+}
+
+function buildList(board, posts, lang){
+  const ui = board.i18n[lang].ui || {}, base = sitePath(board.baseUrl);
+  return posts.map((a, i) => {
+    const d = pick(a, lang), m = a.meta;
+    const img = m.image ? '<img class="thumb"'+rebase(' src="'+esc(m.image)+'"', base)+' alt="" loading="lazy" width="640" height="360">' : '';
+    return '<a class="entry ac-'+esc(accOf(m))+(i === 0 ? ' is-first' : '')+'" data-g="'+groupOf(m)+'" href="'+esc(sitePath(postUrl(board, a, lang)))+'"'+(i === 0 ? ' hidden' : '')+'>' + img +
+      '<span class="in"><span class="meta"><span class="nw-br">'+esc(m.brand || 'MERUVA')+'</span><time datetime="'+esc(m.dateiso || '')+'">'+esc(m.date || '')+'</time></span>' +
+      (d.tag ? '<span class="tag">'+esc(d.tag)+'</span>' : '') +
+      '<span class="et">'+esc(d.title)+'</span><span class="ex">'+esc(d.excerpt)+'</span>' +
+      '<span class="mn">'+esc(ui.read || 'Read')+' · '+readMin(d.body, lang)+' '+esc(ui.min || 'min')+' →</span></span></a>';
+  }).join('\n') + '\n<p class="nw-empty" hidden>'+esc(ui.empty || '')+'</p>';
 }
 
 /* ── khối hreflang ─────────────────────────────────────────── */
@@ -291,7 +308,7 @@ function buildJsonLd(board, lang, posts){
   const blog = { '@context':'https://schema.org', '@type':'Blog', name:I.blogName,
     description:I.blogDesc, url, inLanguage:lang, blogPost };
   const crumb = { '@context':'https://schema.org', '@type':'BreadcrumbList', itemListElement:[
-    { '@type':'ListItem', position:1, name:cb.home, item:'https://meruva.vn/' },
+    { '@type':'ListItem', position:1, name:cb.home, item:'https://meruva.vn' + mainPath(lang, '') },
     { '@type':'ListItem', position:2, name:cb.news, item:url } ] };
   return '<script type="application/ld+json">\n'+JSON.stringify(blog)+'\n</script>\n' +
          '<script type="application/ld+json">\n'+JSON.stringify(crumb)+'\n</script>';
@@ -355,7 +372,10 @@ function buildBoard(slug, template, dbPosts){
       '%FOOTER_HTML%':   I.footerHtml,
       '%CLOSE_LABEL%':   esc(I.closeLabel),
       '%LANG_SWITCHER%': buildLangSwitcher(board, lang),
-      '%POSTS%':         buildPosts(board, posts, lang),
+      '%FEAT%':          buildFeat(board, posts, lang),
+      '%BAR%':           buildBar(board, posts, lang),
+      '%LIST%':          buildList(board, posts, lang),
+      '%FILTER_ARIA%':   esc((I.ui || {}).filterAria || 'Filter'),
       '%OG_TYPE%':       'website',
       '%UI_JSON%':       JSON.stringify(I.ui || {}).replace(/</g, '\\u003c'),
       '%NAV_ALL%':       esc((I.ui || {}).navAll || 'News'),
@@ -364,6 +384,7 @@ function buildBoard(slug, template, dbPosts){
     };
     Object.keys(map).forEach(k => { html = replaceAll(html, k, map[k]); });
 
+    if (lang !== 'vi') html = localizeLinks(html, lang, board);
     const outPath = path.join(outDir, fileFor(board, lang));
     fs.writeFileSync(outPath, html, 'utf8');
 
@@ -415,7 +436,7 @@ function postJsonLd(board, p, lang, d){
       logo:{ '@type':'ImageObject', url:'https://meruva.vn/logo-full.png' } },
     isPartOf:{ '@type':'Blog', name:I.blogName, url:urlFor(board, lang) } };
   const crumb = { '@context':'https://schema.org', '@type':'BreadcrumbList', itemListElement:[
-    { '@type':'ListItem', position:1, name:cb.home, item:'https://meruva.vn/' },
+    { '@type':'ListItem', position:1, name:cb.home, item:'https://meruva.vn' + mainPath(lang, '') },
     { '@type':'ListItem', position:2, name:cb.news, item:urlFor(board, lang) },
     { '@type':'ListItem', position:3, name:d.title, item:url } ] };
   const j = o => JSON.stringify(o).replace(/</g, '\\u003c');
@@ -433,7 +454,26 @@ function relatedPosts(posts, p){
 function postMain(board, posts, p, lang, d){
   const I = board.i18n[lang], ui = I.ui || {}, m = p.meta;
   const base = sitePath(board.baseUrl);
-  const body = eagerImgs(rebase(d.body, base));
+  /* trong trang bài, h1 là tiêu đề → mục trong bài bắt đầu từ h2 */
+  let body = eagerImgs(rebase(d.body, base))
+    .replace(/<(\/?)h3\b/gi, '<$1h2').replace(/<(\/?)h4\b/gi, '<$1h3');
+  /* mục lục: gắn id cho từng h2, đủ 2 mục trở lên mới hiện */
+  const toc = []; const used = {};
+  body = body.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/gi, (all, attrs, inner) => {
+    const label = inner.replace(/<[^>]+>/g, '').trim();
+    let id = (attrs.match(/\sid="([^"]+)"/) || [])[1] || slugify(label) || 'muc';
+    if (used[id]) id += '-' + (++used[id]); else used[id] = 1;
+    toc.push({ id, label });
+    return /\sid="/.test(attrs) ? all : '<h2 id="'+id+'"'+attrs+'>'+inner+'</h2>';
+  });
+  const T = POST_UI[lang] || POST_UI.en;
+  const tocHtml = toc.length >= 2 ? '      <nav class="post-toc" aria-label="'+esc(T.toc)+'"><b>'+esc(T.toc)+'</b><ol>' +
+    toc.map(t => '<li><a href="#'+esc(t.id)+'">'+esc(t.label)+'</a></li>').join('') + '</ol></nav>\n' : '';
+  const shareUrl = 'https://meruva.vn' + sitePath(postUrl(board, p, lang));
+  const shareHtml = '      <div class="post-share"><span>'+esc(T.share)+'</span>' +
+    '<button type="button" class="chip" data-copy="'+esc(shareUrl)+'" data-done="'+esc(T.copied)+'">'+esc(T.copy)+'</button>' +
+    '<a class="chip" href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(shareUrl)+'" target="_blank" rel="noopener">Facebook</a>' +
+    '<a class="chip" href="mailto:?subject='+encodeURIComponent(d.title)+'&amp;body='+encodeURIComponent(shareUrl)+'">Email</a></div>\n';
   const img = m.image ? rebase(' src="'+esc(m.image)+'"', base) : '';
   const link = fixLink(m.link);
   const acc = /^[\w-]+$/.test(m.accent || '') ? m.accent : 'news';
@@ -458,13 +498,21 @@ function postMain(board, posts, p, lang, d){
     '      <h1 class="post-h1">'+esc(d.title)+'</h1>\n' +
     '      <p class="lead post-lead">'+esc(d.excerpt)+'</p>\n' +
     (img ? '      <img class="post-cover"'+img+' alt="'+esc(m.imagealt || d.title)+'">\n' : '') +
+    tocHtml +
     '      <div class="art-content">\n'+body+'\n      </div>\n' +
+    shareHtml +
     (link ? '      <p class="post-cta"><a class="btn btn-primary" href="'+esc(link)+'">'+esc(ui.explore || 'Explore')+' '+esc(m.brand || 'MERUVA')+' →</a></p>\n' : '') +
     '    </div>\n' +
     '  </article>\n' +
     (more ? '  <section class="sec post-more">\n    <div class="wrap">\n      <h2>'+esc(MORE[lang] || MORE.en)+'</h2>\n      <div class="nw-grid">\n'+more+'\n      </div>\n    </div>\n  </section>\n' : '') +
     '</main>';
 }
+
+const POST_UI = {
+  vi: { toc:'Trong bài này', share:'Chia sẻ', copy:'Sao chép link', copied:'Đã chép ✓' },
+  en: { toc:'In this article', share:'Share', copy:'Copy link', copied:'Copied ✓' },
+  ja: { toc:'この記事の内容', share:'共有', copy:'リンクをコピー', copied:'コピーしました ✓' }
+};
 
 function buildPostPages(board, posts, template, outDir){
   const keep = new Set(posts.map(p => p.meta.slug));
@@ -505,6 +553,7 @@ function buildPostPages(board, posts, template, outDir){
         '%BRAND_SUB%':     esc((I.ui || {}).brandSub || 'News')
       };
       Object.keys(map).forEach(k => { html = replaceAll(html, k, map[k]); });
+      if (lang !== 'vi') html = localizeLinks(html, lang, board);
       fs.writeFileSync(path.join(dir, postFile(lang)), html, 'utf8');
     });
   });
@@ -587,6 +636,152 @@ function injectHome(res){
   console.log('\n🏠 Trang chủ: đã cập nhật ' + data.vi.length + ' tin mới nhất');
 }
 
+
+/* ── TRANG CHÍNH EN / JA TĨNH ───────────────────────────────────
+   Từ bản tiếng Việt (/, /cafe/, /nha-o/) sinh /en/… và /ja/…:
+   thay nội dung [data-i18n] và thuộc tính [data-i18n-attr] bằng bản
+   dịch trong assets/i18n/<trang>.js + chuỗi chung trong site.js.
+   Google đọc được cả 3 ngôn ngữ; khách không phải chờ JS dịch.
+   Đồng thời sinh lại dữ liệu FAQPage từ câu hỏi đang hiển thị.     */
+const vm = require('vm');
+const SITE = path.join(ROOT, '..');
+const MAIN_PAGES = [
+  { file: 'index.html',       sub: '',       dict: 'home.js'  },
+  { file: 'cafe/index.html',  sub: 'cafe/',  dict: 'cafe.js'  },
+  { file: 'nha-o/index.html', sub: 'nha-o/', dict: 'nha-o.js' }
+];
+const MAIN_LANGS = ['vi', 'en', 'ja'];
+const OG_LOCALE = { vi: 'vi_VN', en: 'en_US', ja: 'ja_JP' };
+function mainPath(lang, sub){ return (lang === 'vi' ? '/' : '/' + lang + '/') + sub; }
+
+function loadCommon(){
+  const js = fs.readFileSync(path.join(SITE, 'assets', 'site.js'), 'utf8');
+  const m = js.match(/var COMMON = (\{[\s\S]*?\n  \});/);
+  if (!m) throw new Error('site.js: không tìm thấy COMMON');
+  return vm.runInNewContext('(' + m[1] + ')');
+}
+function loadPageDict(file){
+  const ctx = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(SITE, 'assets', 'i18n', file), 'utf8'), ctx);
+  return ctx.window.I18N_PAGE || {};
+}
+
+/* vị trí thẻ đóng khớp với thẻ mở (đếm thẻ cùng tên lồng nhau) */
+function matchClose(html, tag, from){
+  const re = new RegExp('<(/?)' + tag + '\\b[^>]*>', 'gi');
+  re.lastIndex = from; let depth = 1, m;
+  while ((m = re.exec(html))){
+    if (m[1]) { if (--depth === 0) return m.index; }
+    else if (!/\/>$/.test(m[0])) depth++;
+  }
+  return -1;
+}
+
+function translateHtml(html, d){
+  /* thuộc tính */
+  html = html.replace(/<[a-zA-Z][^>]*\sdata-i18n-attr="([^"]+)"[^>]*>/g, (tagStr, spec) => {
+    let t = tagStr;
+    spec.split(';').forEach(pair => {
+      const i = pair.indexOf(':'); if (i < 0) return;
+      const attr = pair.slice(0, i).trim(), key = pair.slice(i + 1).trim();
+      if (!attr || d[key] == null) return;
+      const val = String(d[key]).replace(/"/g, '&quot;');
+      const re = new RegExp('(\\s' + attr + '=")[^"]*(")');
+      t = re.test(t) ? t.replace(re, (_, a, b) => a + val + b) : t.replace(/\s*>$/, ' ' + attr + '="' + val + '">');
+    });
+    return t;
+  });
+  /* nội dung */
+  const open = /<([a-zA-Z][\w-]*)\b[^>]*\sdata-i18n="([^"]+)"[^>]*>/g;
+  let out = '', pos = 0, m;
+  while ((m = open.exec(html))){
+    const tag = m[1], key = m[2], start = m.index + m[0].length;
+    const end = matchClose(html, tag, start);
+    if (end < 0) continue;
+    if (d[key] == null) continue;
+    out += html.slice(pos, start) + d[key];
+    pos = end; open.lastIndex = end;
+  }
+  return out + html.slice(pos);
+}
+
+function faqJsonLd(html){
+  const qa = [];
+  const re = /<details>\s*<summary[^>]*>([\s\S]*?)<\/summary>\s*<div class="ans"[^>]*>([\s\S]*?)<\/div>\s*<\/details>/g;
+  let m;
+  const txt = h => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  while ((m = re.exec(html))) qa.push({ '@type':'Question', name: txt(m[1]),
+    acceptedAnswer: { '@type':'Answer', text: txt(m[2]) } });
+  if (!qa.length) return '';
+  return '<script type="application/ld+json" id="ld-faq">' +
+    JSON.stringify({ '@context':'https://schema.org', '@type':'FAQPage', mainEntity: qa }).replace(/</g, '\\u003c') +
+    '</script>';
+}
+function setFaq(html){
+  /* bỏ khối FAQPage cũ (viết tay hoặc lần build trước), chèn khối mới trước </head> */
+  html = html.replace(/<script type="application\/ld\+json"[^>]*>\s*\{"@context":"https:\/\/schema\.org","@type":"FAQPage"[\s\S]*?<\/script>\n?/g, '');
+  const ld = faqJsonLd(html);
+  return ld ? html.replace('</head>', ld + '\n</head>') : html;
+}
+
+/* link nội bộ trong bản EN/JA trỏ sang trang cùng ngôn ngữ */
+function localizeLinks(html, lang, newsBoard){
+  return html.replace(/<a\b[^>]*>/g, tagStr => {
+    if (/class="[^"]*lang-btn/.test(tagStr)) return tagStr;
+    return tagStr.replace(/\shref="(\/[^"]*)"/, (all, u) => {
+      const hash = u.indexOf('#') >= 0 ? u.slice(u.indexOf('#')) : '', p = u.replace(/#.*$/, '');
+      let n = null;
+      if (p === '/' || p === '') n = mainPath(lang, '');
+      else if (p === '/cafe/' || p === '/nha-o/') n = mainPath(lang, p.slice(1));
+      else if (p === '/tin-tuc/') n = sitePath(urlFor(newsBoard, lang));
+      else if (/^\/tin-tuc\/[a-z0-9-]+\/$/.test(p)) n = p + postFile(lang);
+      return n ? ' href="' + n + hash + '"' : all;
+    });
+  });
+}
+
+function buildMainPages(newsRes){
+  const common = loadCommon();
+  MAIN_PAGES.forEach(pg => {
+    const srcPath = path.join(SITE, pg.file);
+    let vi = fs.readFileSync(srcPath, 'utf8');
+    vi = setFaq(vi);
+    fs.writeFileSync(srcPath, vi, 'utf8');
+    const page = loadPageDict(pg.dict);
+    MAIN_LANGS.filter(l => l !== 'vi').forEach(lang => {
+      const d = Object.assign({}, common[lang] || {}, page[lang] || {});
+      let html = translateHtml(vi, d);
+      const url = 'https://meruva.vn' + mainPath(lang, pg.sub);
+      html = html.replace('<html lang="vi"', '<html lang="' + lang + '"')
+        .replace(/<link rel="canonical" href="[^"]*">/, '<link rel="canonical" href="' + url + '">')
+        .replace(/<meta property="og:url" content="[^"]*">/, '<meta property="og:url" content="' + url + '">')
+        .replace(/<meta property="og:locale" content="[^"]*">/, '<meta property="og:locale" content="' + OG_LOCALE[lang] + '">');
+      if (d.page_title) {
+        html = html.replace(/<title>[^<]*<\/title>/, '<title>' + d.page_title.replace(/&(?!amp;)/g, '&amp;') + '</title>')
+          .replace(/<meta property="og:title" content="[^"]*">/, '<meta property="og:title" content="' + esc(d.page_title.replace(/&amp;/g, '&')) + '">');
+      }
+      if (d.meta_desc) html = html.replace(/<meta property="og:description" content="[^"]*">/,
+        '<meta property="og:description" content="' + esc(d.meta_desc.replace(/&amp;/g, '&')) + '">');
+      /* tin mới trên trang chủ: thẻ theo ngôn ngữ */
+      if (newsRes && pg.file === 'index.html') {
+        html = html.replace(/(<div class="nw-grid" id="newsGrid">)[\s\S]*?(\n\s*<\/div>\s*\n\s*<!-- NEWS:END -->)/,
+          (_, a, b) => a + '\n' + homeItems(newsRes, lang).map(homeCard).join('\n') + b);
+      }
+      /* mô tả trong JSON-LD (Organization / LocalBusiness…) theo ngôn ngữ trang */
+      if (d.meta_desc) html = html.replace(/(<script type="application\/ld\+json">[\s\S]*?"description":")[^"]*(")/,
+        (_, a, b) => a + d.meta_desc.replace(/&amp;/g, '&').replace(/"/g, '\\"') + b);
+      html = localizeLinks(html, lang, newsRes.board);
+      html = setFaq(html);
+      html = html.replace(/(<a class="lang-btn) ?(on)?("[^>]*data-lang="(\w+)"[^>]*)>/g, (all, a, _on, rest, l) =>
+        a + (l === lang ? ' on' : '') + rest.replace(/\saria-current="page"/, '') + (l === lang ? ' aria-current="page"' : '') + '>');
+      const out = path.join(SITE, lang, pg.sub, 'index.html');
+      fs.mkdirSync(path.dirname(out), { recursive: true });
+      fs.writeFileSync(out, html, 'utf8');
+    });
+  });
+  console.log('\n🌐 Trang chính: đã sinh ' + MAIN_PAGES.length * (MAIN_LANGS.length - 1) + ' trang EN/JA tĩnh (/en/, /ja/)');
+}
+
 /* ── chạy toàn bộ ──────────────────────────────────────────── */
 async function main(){
   const template = fs.readFileSync(TEMPLATE, 'utf8');
@@ -599,6 +794,7 @@ async function main(){
   const results = boards.map(slug => buildBoard(slug, template, dbPosts));
   injectHome(results.find(r => r && r.slug === HOME_BOARD));
   injectSitemap(results.filter(Boolean));
+  buildMainPages(results.find(r => r && r.slug === HOME_BOARD));
   console.log('\n✅ Xong. Đã sinh HTML tĩnh cho '+boards.length+' bảng tin.\n');
 }
 main();

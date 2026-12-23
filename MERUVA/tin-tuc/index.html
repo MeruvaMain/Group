@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-i18n-static>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -38,11 +38,11 @@ gtag('config', 'G-FTTBTTNR0R');
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=4">
-<link rel="stylesheet" href="/assets/news.css?v=5">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=8">
+<link rel="stylesheet" href="/assets/news.css?v=7">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Blog","name":"MERUVA News","description":"Tin tức & nhật ký hằng tuần của hệ sinh thái MERUVA.","url":"https://meruva.vn/tin-tuc/","inLanguage":"vi","blogPost":[{"@type":"BlogPosting","headline":"Vì sao chúng tôi rang chậm từng mẻ","datePublished":"2026-06-18","description":"Rang nhanh thì tiện, nhưng đánh mất tầng hương. Câu chuyện về 14 phút mỗi mẻ và lý do MERUVA không vội.","inLanguage":"vi","url":"https://meruva.vn/tin-tuc/coffee-rang-cham/","image":"https://meruva.vn/og/og-news.png","author":{"@type":"Person","name":"Phạm Duy Kha (Bin)"},"publisher":{"@type":"Organization","name":"MERUVA","logo":{"@type":"ImageObject","url":"https://meruva.vn/logo-full.png"}}},{"@type":"BlogPosting","headline":"9 studio mặt tiền Quang Trung đã sẵn sàng","datePublished":"2026-06-18","description":"17m² · 21m² · 24m² — khép kín, tiện nghi đầy đủ, ưu đãi cho khách đặt trước. Một chốn ở \"từ đỉnh cao\".","inLanguage":"vi","url":"https://meruva.vn/tin-tuc/stay-9-studio/","image":"https://meruva.vn/og/og-news.png","author":{"@type":"Person","name":"Phạm Duy Kha (Bin)"},"publisher":{"@type":"Organization","name":"MERUVA","logo":{"@type":"ImageObject","url":"https://meruva.vn/logo-full.png"}}},{"@type":"BlogPosting","headline":"\"Hết là hết\" — triết lý mẻ bánh giới hạn","datePublished":"2026-06-11","description":"Tại sao MERUVA không nướng dư để bán cố? Chuyện về croissant 7h sáng và sự tươi mới không thỏa hiệp.","inLanguage":"vi","url":"https://meruva.vn/tin-tuc/bakery-het-la-het/","image":"https://meruva.vn/og/og-news.png","author":{"@type":"Person","name":"Phạm Duy Kha (Bin)"},"publisher":{"@type":"Organization","name":"MERUVA","logo":{"@type":"ImageObject","url":"https://meruva.vn/logo-full.png"}}},{"@type":"BlogPosting","headline":"Hệ thống cá nhân cho freelancer Việt","datePublished":"2026-06-11","description":"Workflow, automation và thương hiệu cá nhân — gói gọn trong một buổi tư vấn. Dịch vụ đầu tiên kiểu này ở Việt Nam.","inLanguage":"vi","url":"https://meruva.vn/tin-tuc/service-freelancer/","image":"https://meruva.vn/og/og-news.png","author":{"@type":"Person","name":"Phạm Duy Kha (Bin)"},"publisher":{"@type":"Organization","name":"MERUVA","logo":{"@type":"ImageObject","url":"https://meruva.vn/logo-full.png"}}}]}
 </script>
@@ -53,16 +53,16 @@ gtag('config', 'G-FTTBTTNR0R');
      Bấm nút ngôn ngữ thì lưu lựa chọn trước khi chuyển trang. -->
 <script>(function(){var P='vi',F={vi:'index.html',en:'index.en.html',ja:'index.ja.html'};
 try{var bot=/bot|crawl|spider|slurp|facebookexternalhit|zalo/i.test(navigator.userAgent),s=localStorage.getItem('meruva_lang')||(bot?P:'en');
-if(s!==P&&F[s]){location.replace(F[s]+location.hash);return}localStorage.setItem('meruva_lang',P);}catch(e){}
+if(P==='vi'&&s!=='vi'&&F[s]){location.replace(F[s]+location.hash);return}if(!localStorage.getItem('meruva_lang'))localStorage.setItem('meruva_lang',P);}catch(e){}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.lang-btn');if(a)try{localStorage.setItem('meruva_lang',a.getAttribute('data-lang'))}catch(_){}});})();</script>
 </head>
-<body class="pg-news">
+<body class="pg-news" id="top">
 <a class="skip" href="#main" data-i18n="skip">Bỏ qua tới nội dung</a>
 
 <header class="hdr">
   <div class="wrap hdr-in">
     <a class="brand" href="/" aria-label="MERUVA">
-      <img src="/logo-mark-96.png" alt="" width="38" height="38">
+      <img src="/logo-mark-76.webp" alt="" width="38" height="38">
       <span><b>MERUVA</b><i>Tin tức</i></span>
     </a>
     <nav class="nav" id="nav" aria-label="Main">
@@ -94,62 +94,45 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     </div>
   </section>
 
-  <!-- BÀI MỚI NHẤT + BỘ LỌC + DANH SÁCH — news.js vẽ từ kho #posts -->
+  <!-- BÀI MỚI NHẤT + BỘ LỌC + DANH SÁCH — build.js vẽ sẵn; news.js chỉ lo bộ lọc -->
   <section class="sec nw-sec" id="bai-viet">
     <div class="wrap">
-      <div class="nw-feat" id="nwFeat"></div>
-      <div class="nw-bar" id="nwBar" role="group"></div>
-      <div class="nw-list" id="nwList" aria-live="polite"></div>
+      <div class="nw-feat" id="nwFeat"><a class="nw-feat-in ac-coffee" href="/tin-tuc/coffee-rang-cham/"><span class="nw-feat-txt"><span class="nw-feat-k"><span class="nw-new">Mới nhất</span><span class="nw-br">MERUVA Coffee</span><time datetime="2026-06-18">18 · 06 · 2026</time></span><span class="nw-feat-t">Vì sao chúng tôi rang chậm từng mẻ</span><span class="nw-feat-x">Rang nhanh thì tiện, nhưng đánh mất tầng hương. Câu chuyện về 14 phút mỗi mẻ và lý do MERUVA không vội.</span><span class="nw-feat-go">Đọc bài · 1 phút đọc →</span></span></a></div>
+      <div class="nw-bar" id="nwBar" role="group" aria-label="Lọc bài theo mảng"><button class="chip on" type="button" data-f="all" aria-pressed="true">Tất cả<b>4</b></button><button class="chip" type="button" data-f="consult" aria-pressed="false"><i class="dot ac-service" aria-hidden="true"></i>Tư vấn AI<b>1</b></button><button class="chip" type="button" data-f="cafe" aria-pressed="false"><i class="dot ac-coffee" aria-hidden="true"></i>Cafe<b>2</b></button><button class="chip" type="button" data-f="stay" aria-pressed="false"><i class="dot ac-stay" aria-hidden="true"></i>Nhà ở<b>1</b></button></div>
+      <div class="nw-list" id="nwList" aria-live="polite"><a class="entry ac-coffee is-first" data-g="cafe" href="/tin-tuc/coffee-rang-cham/" hidden><span class="in"><span class="meta"><span class="nw-br">MERUVA Coffee</span><time datetime="2026-06-18">18 · 06 · 2026</time></span><span class="tag">Mới</span><span class="et">Vì sao chúng tôi rang chậm từng mẻ</span><span class="ex">Rang nhanh thì tiện, nhưng đánh mất tầng hương. Câu chuyện về 14 phút mỗi mẻ và lý do MERUVA không vội.</span><span class="mn">Đọc bài · 1 phút đọc →</span></span></a>
+<a class="entry ac-stay" data-g="stay" href="/tin-tuc/stay-9-studio/"><span class="in"><span class="meta"><span class="nw-br">MERUVA Stay</span><time datetime="2026-06-18">18 · 06 · 2026</time></span><span class="et">9 studio mặt tiền Quang Trung đã sẵn sàng</span><span class="ex">17m² · 21m² · 24m² — khép kín, tiện nghi đầy đủ, ưu đãi cho khách đặt trước. Một chốn ở &quot;từ đỉnh cao&quot;.</span><span class="mn">Đọc bài · 1 phút đọc →</span></span></a>
+<a class="entry ac-bakery" data-g="cafe" href="/tin-tuc/bakery-het-la-het/"><span class="in"><span class="meta"><span class="nw-br">MERUVA Coffee</span><time datetime="2026-06-11">11 · 06 · 2026</time></span><span class="et">&quot;Hết là hết&quot; — triết lý mẻ bánh giới hạn</span><span class="ex">Tại sao MERUVA không nướng dư để bán cố? Chuyện về croissant 7h sáng và sự tươi mới không thỏa hiệp.</span><span class="mn">Đọc bài · 1 phút đọc →</span></span></a>
+<a class="entry ac-service" data-g="consult" href="/tin-tuc/service-freelancer/"><span class="in"><span class="meta"><span class="nw-br">MERUVA Consulting</span><time datetime="2026-06-11">11 · 06 · 2026</time></span><span class="et">Hệ thống cá nhân cho freelancer Việt</span><span class="ex">Workflow, automation và thương hiệu cá nhân — gói gọn trong một buổi tư vấn. Dịch vụ đầu tiên kiểu này ở Việt Nam.</span><span class="mn">Đọc bài · 1 phút đọc →</span></span></a>
+<p class="nw-empty" hidden>Chưa có bài nào ở mảng này.</p></div>
     </div>
   </section>
 
 </main>
 
-<!-- ╔══════════════════════════════════════════════════════════════╗
-     ║  KHO BÀI (sinh tự động): tiêu đề, tóm tắt, link tới trang riêng của bài ║
-     ╚══════════════════════════════════════════════════════════════╝ -->
-<div id="posts" class="post-store">
-  <article class="post" id="coffee-rang-cham" data-accent="coffee" data-brand="MERUVA Coffee" data-brandsub="Specialty · Đà Lạt" data-date="18 · 06 · 2026" data-week="Tuần 25" data-dateiso="2026-06-18" data-url="/tin-tuc/coffee-rang-cham/" data-min="1" data-tag="Mới" data-link="/cafe/">
-    <h2 class="post-title"><a href="/tin-tuc/coffee-rang-cham/">Vì sao chúng tôi rang chậm từng mẻ</a></h2>
-    <p class="post-excerpt">Rang nhanh thì tiện, nhưng đánh mất tầng hương. Câu chuyện về 14 phút mỗi mẻ và lý do MERUVA không vội.</p>
-  </article>
 
-  <article class="post" id="stay-9-studio" data-accent="stay" data-brand="MERUVA Stay" data-brandsub="Summit Living · For Rent" data-date="18 · 06 · 2026" data-week="Tuần 25" data-dateiso="2026-06-18" data-url="/tin-tuc/stay-9-studio/" data-min="1" data-link="/nha-o/">
-    <h2 class="post-title"><a href="/tin-tuc/stay-9-studio/">9 studio mặt tiền Quang Trung đã sẵn sàng</a></h2>
-    <p class="post-excerpt">17m² · 21m² · 24m² — khép kín, tiện nghi đầy đủ, ưu đãi cho khách đặt trước. Một chốn ở &quot;từ đỉnh cao&quot;.</p>
-  </article>
-
-  <article class="post" id="bakery-het-la-het" data-accent="bakery" data-brand="MERUVA Coffee" data-brandsub="Artisan · Mỗi sáng" data-date="11 · 06 · 2026" data-week="Tuần 24" data-dateiso="2026-06-11" data-url="/tin-tuc/bakery-het-la-het/" data-min="1" data-link="/cafe/">
-    <h2 class="post-title"><a href="/tin-tuc/bakery-het-la-het/">&quot;Hết là hết&quot; — triết lý mẻ bánh giới hạn</a></h2>
-    <p class="post-excerpt">Tại sao MERUVA không nướng dư để bán cố? Chuyện về croissant 7h sáng và sự tươi mới không thỏa hiệp.</p>
-  </article>
-
-  <article class="post" id="service-freelancer" data-accent="service" data-brand="MERUVA Consulting" data-brandsub="Personal System · 1:1" data-date="11 · 06 · 2026" data-week="Tuần 24" data-dateiso="2026-06-11" data-url="/tin-tuc/service-freelancer/" data-min="1" data-link="/">
-    <h2 class="post-title"><a href="/tin-tuc/service-freelancer/">Hệ thống cá nhân cho freelancer Việt</a></h2>
-    <p class="post-excerpt">Workflow, automation và thương hiệu cá nhân — gói gọn trong một buổi tư vấn. Dịch vụ đầu tiên kiểu này ở Việt Nam.</p>
-  </article>
-</div>
 <!-- PAGE:END -->
+
+<a class="totop" href="#top" aria-label="Lên đầu trang" data-i18n-attr="aria-label:to_top">↑</a>
 
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr-grid">
       <div>
-        <a class="brand" href="/"><img src="/logo-mark-96.png" alt="" width="38" height="38"><span><b>MERUVA</b><i>From the summit, we serve.</i></span></a>
+        <a class="brand" href="/"><img src="/logo-mark-76.webp" alt="" width="38" height="38"><span><b>MERUVA</b><i>From the summit, we serve.</i></span></a>
         <p class="ftr-tag" data-i18n="ftr_tag">Từ đỉnh cao — chúng tôi phục vụ. Tư vấn, cà phê và không gian sống tại TP.HCM.</p>
       </div>
-      <div><h4 data-i18n="ftr_pages">Trang</h4><ul>
+      <div><h2 class="ftr-h" data-i18n="ftr_pages">Trang</h2><ul>
         <li><a href="/" data-i18n="nav_consult">Tư vấn AI</a></li>
         <li><a href="/cafe/" data-i18n="nav_cafe">Cafe</a></li>
         <li><a href="/nha-o/" data-i18n="nav_stay">Nhà ở</a></li>
         <li><a href="/tin-tuc/" data-i18n="nav_news">Tin tức</a></li>
       </ul></div>
-      <div><h4 data-i18n="ftr_contact">Liên hệ</h4><ul>
+      <div><h2 class="ftr-h" data-i18n="ftr_contact">Liên hệ</h2><ul>
         <li><a href="mailto:meruva.main@gmail.com">meruva.main@gmail.com</a></li>
         <li data-i18n="ftr_area">TP.HCM · online toàn quốc</li>
         <li data-i18n="ftr_hours">Mỗi ngày · 7:00 – 22:00</li>
       </ul></div>
-      <div><h4 data-i18n="nav_book">Đặt lịch tư vấn</h4><ul>
+      <div><h2 class="ftr-h" data-i18n="nav_book">Đặt lịch tư vấn</h2><ul>
         <li><a href="/#dat-lich" data-i18n="nav_consult">Tư vấn AI</a></li>
         <li><a href="/cafe/#dat-hang" data-i18n="ftr_order">Đặt bánh &amp; cà phê</a></li>
         <li><a href="/nha-o/#dat-lich" data-i18n="ftr_view">Xem phòng studio</a></li>
@@ -162,7 +145,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <!-- NEWSJS:START -->
 <script type="application/json" id="news-ui">{"brandSub":"Tin tức","navAll":"Tất cả bài","navHome":"Trang chủ","filterAria":"Lọc bài theo mảng","all":"Tất cả","latest":"Mới nhất","read":"Đọc bài","min":"phút đọc","share":"Chia sẻ bài này","copied":"Đã copy link ✓","explore":"Khám phá","empty":"Chưa có bài nào ở mảng này.","count":"bài","open":"Mở bài","branches":{"consult":"Tư vấn AI","cafe":"Cafe","stay":"Nhà ở","other":"Khác"}}</script>
 <!-- NEWSJS:END -->
-<script src="/assets/site.js?v=3"></script>
-<!-- NEWSJS2:START --><script src="/tin-tuc/news.js?v=2"></script><!-- NEWSJS2:END -->
+<script src="/assets/site.js?v=7"></script>
+<!-- NEWSJS2:START --><script src="/tin-tuc/news.js?v=3"></script><!-- NEWSJS2:END -->
 </body>
 </html>

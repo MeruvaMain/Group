@@ -127,3 +127,17 @@ từ bảng `posts` trên Supabase và trộn chung (trùng slug → bài databa
 - Ngày hiển thị + số tuần (Tuần N / Week N / 第N週) tự tính từ `date_iso`
 - Ảnh trong `body` dùng `src=` bình thường — build tự đổi sang lazy-load
 - Không có mạng? Build vẫn chạy, chỉ dùng bài `.post` local (có cảnh báo)
+
+## Trang chính tiếng Anh / tiếng Nhật (/en/, /ja/)
+
+`build.js` sinh luôn `/en/`, `/en/cafe/`, `/en/nha-o/`, `/ja/…` từ bản tiếng Việt
+(`index.html`, `cafe/index.html`, `nha-o/index.html`) và bản dịch trong
+`assets/i18n/*.js` + chuỗi chung trong `assets/site.js` (COMMON).
+
+- Muốn sửa nội dung: sửa bản tiếng Việt **và** câu dịch tương ứng, rồi chạy
+  `node tin-tuc/build.js` (Netlify tự chạy khi deploy). **Không sửa tay** file
+  trong `en/` và `ja/` — lần build sau sẽ ghi đè.
+- Khối FAQ cho Google (FAQPage) được sinh tự động từ các câu hỏi `<details>` đang có.
+- Khách mới vào trang tiếng Việt được đưa sang bản tiếng Anh; đã chọn ngôn ngữ
+  thì nhớ lựa chọn. Link `/en/` hoặc `/ja/` luôn mở đúng ngôn ngữ đó. Máy tìm
+  kiếm không bị chuyển hướng.
